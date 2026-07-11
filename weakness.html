@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="English Master - Analisis kelemahan mendalam dan quiz untuk memperbaiki area yang perlu ditingkatkan.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Weakness Analysis - English Master</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/main.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('english-master_theme');if(t&&JSON.parse(t)==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+</head>
+<body class="app">
+  <!-- Global Loader -->
+  <div id="global-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Content Area -->
+  <div class="main">
+    <div class="content">
+      <!-- Page Header -->
+      <div class="page-head">
+        <div class="eyebrow">DIAGNOSIS KELEMAHAN</div>
+        <h1>Weakness Analysis</h1>
+      </div>
+
+      <!-- Mixed Weakness Quiz Card Header -->
+      <div class="card card-pad mb-md" style="background:var(--red-soft);border-color:rgba(220,38,38,0.15)">
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red);flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          <div style="flex:1">
+            <h3 style="color:var(--red);font-size:15px;font-weight:700">Quiz Remedial Campuran</h3>
+            <p style="color:var(--text-soft);font-size:12.5px;margin-top:2px;line-height:1.5">Latih sekaligus kelemahan kosakata, grammar, dan reading dalam satu quiz interaktif berisi 15 soal.</p>
+            <button class="btn btn-red btn-sm mt-sm" onclick="startWeaknessQuiz('mixed')">
+              Mulai Quiz Campuran
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="weakness-tabs" id="weakness-tabs">
+        <button class="weakness-tab-btn active" data-tab="vocab" onclick="switchWeaknessTab('vocab')">Vocab</button>
+        <button class="weakness-tab-btn" data-tab="grammar" onclick="switchWeaknessTab('grammar')">Grammar</button>
+        <button class="weakness-tab-btn" data-tab="reading" onclick="switchWeaknessTab('reading')">Reading</button>
+      </div>
+
+      <!-- Dynamic Content Host -->
+      <div id="weakness-content">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grammar Detail Modal (for clicking grammar inside analysis) -->
+  <div class="modal-overlay" id="grammar-detail-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div id="grammar-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Reading Detail Modal (for clicking reading inside analysis) -->
+  <div class="modal-overlay" id="reading-detail-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div id="reading-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/db.js"></script>
+  <script src="./data/data_fallback.js"></script>
+  <script src="./js/csv-parser.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/grammar.js"></script>
+  <script src="./js/reading.js"></script>
+  <script src="./js/weakness.js"></script>
+</body>
+</html>

@@ -1,0 +1,1149 @@
+id,word,meaning,level
+1,the,itu / tersebut,beginner
+2,be,menjadi / ada,beginner
+3,to,ke / untuk,beginner
+4,of,dari / tentang,beginner
+5,and,dan,beginner
+6,a,sebuah / seorang,beginner
+7,in,di / di dalam,beginner
+8,that,itu / bahwa,beginner
+9,have,mempunyai / memiliki,beginner
+10,i,saya / aku,beginner
+11,it,itu (benda/hewan),beginner
+12,for,untuk / selama,beginner
+13,not,tidak / bukan,beginner
+14,on,di atas / pada,beginner
+15,with,dengan / bersama,beginner
+16,he,dia (laki-laki),beginner
+17,as,sebagai / karena,beginner
+18,you,kamu / anda,beginner
+19,do,melakukan / mengerjakan,beginner
+20,at,di / pada,beginner
+21,this,ini,beginner
+22,but,tetapi / namun,beginner
+23,his,miliknya (laki-laki),beginner
+24,by,oleh / dengan,beginner
+25,from,dari,beginner
+26,they,mereka,beginner
+27,we,kita / kami,beginner
+28,say,mengatakan / berkata,beginner
+29,her,dia / miliknya (perempuan),beginner
+30,she,dia (perempuan),beginner
+31,or,atau,beginner
+32,an,sebuah / seorang,beginner
+33,will,akan,beginner
+34,my,milikku,beginner
+35,one,satu,beginner
+36,all,semua / seluruh,beginner
+37,would,akan (lampau/sopan),beginner
+38,there,di sana / ada,beginner
+39,their,milik mereka,beginner
+40,what,apa,beginner
+41,so,jadi / sangat,beginner
+42,up,atas / ke atas,beginner
+43,out,luar / keluar,beginner
+44,if,jika / kalau,beginner
+45,about,tentang / kira-kira,beginner
+46,who,siapa,beginner
+47,get,mendapatkan / menerima,beginner
+48,which,yang mana,beginner
+49,go,pergi,beginner
+50,me,saya / aku (objek),beginner
+51,when,kapan / ketika,beginner
+52,make,membuat,beginner
+53,can,bisa / dapat,beginner
+54,like,suka / seperti,beginner
+55,time,waktu / kali,beginner
+56,no,tidak / bukan,beginner
+57,just,hanya / baru saja,beginner
+58,him,"dia (laki-laki, objek)",beginner
+59,know,tahu / mengetahui,beginner
+60,take,mengambil / membawa,beginner
+61,people,orang-orang / masyarakat,beginner
+62,into,ke dalam,beginner
+63,year,tahun,beginner
+64,your,milikmu,beginner
+65,good,bagus / baik,beginner
+66,some,beberapa,beginner
+67,could,bisa / dapat (lampau),beginner
+68,them,mereka (objek),beginner
+69,see,melihat,beginner
+70,other,lain / yang lain,beginner
+71,than,daripada,beginner
+72,then,kemudian / lalu,beginner
+73,now,sekarang,beginner
+74,look,melihat / tampak,beginner
+75,only,hanya / saja,beginner
+76,come,datang,beginner
+77,its,miliknya (benda/hewan),beginner
+78,think,berpikir / mengira,beginner
+79,also,juga,beginner
+80,back,kembali / belakang,beginner
+81,use,menggunakan / memakai,beginner
+82,two,dua,beginner
+83,how,bagaimana,beginner
+84,our,milik kita / milik kami,beginner
+85,work,bekerja / pekerjaan,beginner
+86,first,pertama,beginner
+87,well,baik / dengan baik,beginner
+88,way,jalan / cara,beginner
+89,even,bahkan / genap,beginner
+90,new,baru,beginner
+91,want,ingin,beginner
+92,because,karena,beginner
+93,any,apa pun / apa saja,beginner
+94,these,ini (jamak),beginner
+95,give,memberikan,beginner
+96,day,hari,beginner
+97,most,paling / sebagian besar,beginner
+98,us,kami / kita (objek),beginner
+99,find,menemukan,beginner
+100,more,lebih / lagi,beginner
+101,morning,pagi,beginner
+102,afternoon,siang / sore,beginner
+103,evening,malam (menjelang tidur),beginner
+104,night,malam,beginner
+105,hello,halo,beginner
+106,thank,berterima kasih,beginner
+107,please,tolong / silakan,beginner
+108,sorry,maaf,beginner
+109,man,laki-laki dewasa,beginner
+110,woman,perempuan dewasa,beginner
+111,child,anak / anak-anak,beginner
+112,boy,anak laki-laki,beginner
+113,girl,anak perempuan,beginner
+114,friend,teman / sahabat,beginner
+115,family,keluarga,beginner
+116,father,ayah,beginner
+117,mother,ibu,beginner
+118,brother,saudara laki-laki,beginner
+119,sister,saudara perempuan,beginner
+120,house,rumah,beginner
+121,home,rumah / tempat tinggal,beginner
+122,room,ruangan / kamar,beginner
+123,school,sekolah,beginner
+124,teacher,guru,beginner
+125,student,siswa / mahasiswa,beginner
+126,book,buku,beginner
+127,pen,pena / pulpen,beginner
+128,pencil,pensil,beginner
+129,paper,kertas,beginner
+130,water,air,beginner
+131,food,makanan,beginner
+132,drink,minum / minuman,beginner
+133,eat,makan,beginner
+134,bread,roti,beginner
+135,rice,nasi / beras,beginner
+136,fish,ikan,beginner
+137,meat,daging,beginner
+138,fruit,buah,beginner
+139,apple,apel,beginner
+140,banana,pisang,beginner
+141,milk,susu,beginner
+142,coffee,kopi,beginner
+143,tea,teh,beginner
+144,sugar,gula,beginner
+145,salt,garam,beginner
+146,money,uang,beginner
+147,price,harga,beginner
+148,buy,membeli,beginner
+149,sell,menjual,beginner
+150,shop,toko / berbelanja,beginner
+151,store,toko / menyimpan,beginner
+152,market,pasar,beginner
+153,clothes,pakaian / baju,beginner
+154,shirt,kemeja / baju,beginner
+155,pants,celana,beginner
+156,shoes,sepatu,beginner
+157,car,mobil,beginner
+158,bus,bus,beginner
+159,train,kereta api,beginner
+160,bicycle,sepeda,beginner
+161,plane,pesawat terbang,beginner
+162,airport,bandara,beginner
+163,station,stasiun,beginner
+164,road,jalan,beginner
+165,street,jalan (di kota),beginner
+166,city,kota,beginner
+167,country,negara / desa,beginner
+168,animal,hewan / binatang,beginner
+169,dog,anjing,beginner
+170,cat,kucing,beginner
+171,bird,burung,beginner
+172,horse,kuda,beginner
+173,cow,sapi,beginner
+174,sun,matahari,beginner
+175,moon,bulan (langit),beginner
+176,star,bintang,beginner
+177,sky,langit,beginner
+178,weather,cuaca,beginner
+179,rain,hujan,beginner
+180,wind,angin,beginner
+181,cold,dingin,beginner
+182,hot,panas,beginner
+183,warm,hangat,beginner
+184,cool,sejuk / keren,beginner
+185,happy,bahagia / senang,beginner
+186,sad,sedih,beginner
+187,angry,marah,beginner
+188,scared,takut,beginner
+189,tired,lelah / capek,beginner
+190,sleep,tidur,beginner
+191,wake,bangun (tidur),beginner
+192,sit,duduk,beginner
+193,stand,berdiri,beginner
+194,walk,berjalan,beginner
+195,run,berlari,beginner
+196,stop,berhenti,beginner
+197,open,membuka / buka,beginner
+198,close,menutup / tutup,beginner
+199,read,membaca,beginner
+200,write,menulis,beginner
+201,listen,mendengar / menyimak,beginner
+202,speak,berbicara,beginner
+203,talk,berbicara / mengobrol,beginner
+204,understand,mengerti / paham,beginner
+205,learn,belajar,beginner
+206,study,belajar / mempelajari,beginner
+207,ask,bertanya / meminta,beginner
+208,answer,menjawab / jawaban,beginner
+209,question,pertanyaan,beginner
+210,problem,masalah,beginner
+211,help,membantu / bantuan,beginner
+212,play,bermain / memutar,beginner
+213,game,permainan / gim,beginner
+214,song,lagu,beginner
+215,music,musik,beginner
+216,movie,film,beginner
+217,watch,menonton / jam tangan,beginner
+218,live,tinggal / hidup,beginner
+219,die,meninggal / mati,beginner
+220,love,mencintai / cinta,beginner
+221,hate,membenci / benci,beginner
+222,big,besar,beginner
+223,small,kecil,beginner
+224,tall,tinggi (fisik),beginner
+225,short,pendek / singkat,beginner
+226,long,panjang / lama,beginner
+227,old,tua / lama,beginner
+228,young,muda,beginner
+229,beautiful,cantik / indah,beginner
+230,ugly,jelek / buruk rupa,beginner
+231,clean,bersih / membersihkan,beginner
+232,dirty,kotor,beginner
+233,easy,mudah,beginner
+234,difficult,sulit / susah,beginner
+235,fast,cepat,beginner
+236,slow,lambat,beginner
+237,right,benar / kanan,beginner
+238,left,kiri / sisa,beginner
+239,next,berikutnya / sebelah,beginner
+240,early,awal / lebih awal,beginner
+241,late,terlambat / larut,beginner
+242,important,penting,beginner
+243,ready,siap,beginner
+244,busy,sibuk,beginner
+245,different,berbeda,beginner
+246,same,sama,beginner
+247,free,bebas / gratis,beginner
+248,kind,baik hati / jenis,beginner
+249,egg,telur,beginner
+250,juice,jus,beginner
+251,tomato,tomat,beginner
+252,potato,kentang,beginner
+253,onion,bawang bombay,beginner
+254,garlic,bawang putih,beginner
+255,cake,kue,beginner
+256,ice,es,beginner
+257,cream,krim,beginner
+258,soup,sup,beginner
+259,salad,salad,beginner
+260,pepper,merica / lada,beginner
+261,oil,minyak,beginner
+262,cheese,keju,beginner
+263,butter,mentega,beginner
+264,chicken,ayam,beginner
+265,duck,bebek,beginner
+266,pig,babi,beginner
+267,sheep,domba,beginner
+268,goat,kambing,beginner
+269,mouse,tikus,beginner
+270,rat,tikus besar,beginner
+271,monkey,monyet,beginner
+272,elephant,gajah,beginner
+273,lion,singa,beginner
+274,tiger,harimau,beginner
+275,bear,beruang,beginner
+276,snake,ular,beginner
+277,shark,hiu,beginner
+278,whale,paus,beginner
+279,ant,semut,beginner
+280,bee,lebah,beginner
+281,spider,laba-laba,beginner
+282,fly,lalat / terbang,beginner
+283,tree,pohon,beginner
+284,flower,bunga,beginner
+285,grass,rumput,beginner
+286,leaf,daun,beginner
+287,seed,biji,beginner
+288,root,akar,beginner
+289,stone,batu,beginner
+290,rock,batu besar / karang,beginner
+291,sand,pasir,beginner
+292,dust,debu,beginner
+293,mud,lumpur,beginner
+294,sea,laut,beginner
+295,ocean,samudra,beginner
+296,river,sungai,beginner
+297,lake,danau,beginner
+298,pond,kolam,beginner
+299,mountain,gunung,beginner
+300,hill,bukit,beginner
+301,valley,lembah,beginner
+302,forest,hutan,beginner
+303,wood,kayu,beginner
+304,fire,api,beginner
+305,smoke,asap,beginner
+306,ash,abu,beginner
+307,gold,emas,beginner
+308,silver,perak,beginner
+309,iron,besi,beginner
+310,glass,kaca / gelas,beginner
+311,plastic,plastik,beginner
+312,cloth,kain,beginner
+313,leather,kulit (bahan),beginner
+314,skin,kulit (tubuh),beginner
+315,hair,rambut,beginner
+316,head,kepala,beginner
+317,face,wajah,beginner
+318,eye,mata,beginner
+319,ear,telinga,beginner
+320,nose,hidung,beginner
+321,mouth,mulut,beginner
+322,lip,bibir,beginner
+323,tooth,gigi,beginner
+324,tongue,lidah,beginner
+325,neck,leher,beginner
+326,shoulder,bahu / pundak,beginner
+327,arm,lengan,beginner
+328,hand,tangan,beginner
+329,finger,jari,beginner
+330,nail,kuku / paku,beginner
+331,leg,tungkai / kaki,beginner
+332,foot,kaki (bagian bawah),beginner
+333,knee,lutut,beginner
+334,chest,dada,beginner
+335,heart,jantung / hati,beginner
+336,blood,darah,beginner
+337,bone,tulang,beginner
+338,brain,otak,beginner
+339,stomach,lambung / perut,beginner
+340,body,tubuh / badan,beginner
+341,voice,suara (manusia),beginner
+342,sound,suara / bunyi,beginner
+343,dance,tarian / menari,beginner
+344,story,cerita,beginner
+345,news,berita,beginner
+346,letter,surat / huruf,beginner
+347,word,kata,beginner
+348,sentence,kalimat / hukuman,beginner
+349,page,halaman (buku),beginner
+350,line,garis / baris,beginner
+351,map,peta,beginner
+352,picture,gambar / foto,beginner
+353,photo,foto,beginner
+354,clock,jam dinding,beginner
+355,key,kunci,beginner
+356,door,pintu,beginner
+357,window,jendela,beginner
+358,wall,dinding,beginner
+359,floor,lantai,beginner
+360,roof,atap,beginner
+361,ceiling,langit-langit ruangan,beginner
+362,gate,gerbang,beginner
+363,fence,pagar,beginner
+364,garden,taman / kebun,beginner
+365,yard,halaman rumah,beginner
+366,farm,peternakan / perkebunan,beginner
+367,field,lapangan / bidang,beginner
+368,bridge,jembatan,beginner
+369,tower,menara,beginner
+370,hotel,hotel,beginner
+371,restaurant,restoran,beginner
+372,cafe,kafe,beginner
+373,bank,bank,beginner
+374,hospital,rumah sakit,beginner
+375,office,kantor,beginner
+376,factory,pabrik,beginner
+377,church,gereja,beginner
+378,temple,candi / kuil,beginner
+379,mosque,masjid,beginner
+380,theater,bioskop / teater,beginner
+381,cinema,bioskop,beginner
+382,library,perpustakaan,beginner
+383,museum,museum,beginner
+384,zoo,kebun binatang,beginner
+385,park,taman kota / memarkir,beginner
+386,path,jalan setapak,beginner
+387,corner,sudut / pojok,beginner
+388,center,pusat / tengah,beginner
+389,side,sisi / samping,beginner
+390,top,puncak / bagian atas,beginner
+391,bottom,bagian bawah,beginner
+392,front,depan / bagian depan,beginner
+393,inside,di dalam,beginner
+394,outside,di luar,beginner
+395,north,utara,beginner
+396,south,selatan,beginner
+397,east,timur,beginner
+398,west,barat,beginner
+399,summer,musim panas,beginner
+400,winter,musim dingin,beginner
+401,spring,musim semi,beginner
+402,autumn,musim gugur,beginner
+403,fall,musim gugur / jatuh,beginner
+404,season,musim,beginner
+405,month,bulan (kalender),beginner
+406,week,minggu (7 hari),beginner
+407,hour,jam (durasi),beginner
+408,minute,menit,beginner
+409,second,detik / kedua,beginner
+410,today,hari ini,beginner
+411,yesterday,kemarin,beginner
+412,tomorrow,besok,beginner
+413,tonight,nanti malam / malam ini,beginner
+414,midnight,tengah malam,beginner
+415,noon,tengah hari / siang,beginner
+416,future,masa depan,beginner
+417,past,masa lalu,beginner
+418,present,masa kini / hadiah,beginner
+419,age,usia / umur,beginner
+420,birth,kelahiran,beginner
+421,death,kematian,beginner
+422,life,hidup / kehidupan,beginner
+423,health,kesehatan,beginner
+424,mind,pikiran / keberatan,beginner
+425,soul,jiwa,beginner
+426,spirit,semangat / roh,beginner
+427,ghost,hantu,beginner
+428,god,tuhan / dewa,beginner
+429,world,dunia,beginner
+430,earth,bumi,beginner
+431,planet,planet,beginner
+432,space,ruang angkasa / ruang,beginner
+433,cloud,awan,beginner
+434,snow,salju,beginner
+435,storm,badai,beginner
+436,heat,panas,beginner
+437,wave,gelombang / ombak,beginner
+438,light,cahaya / ringan,beginner
+439,dark,gelap,beginner
+440,shadow,bayangan,beginner
+441,color,warna,beginner
+442,red,merah,beginner
+443,blue,biru,beginner
+444,green,hijau,beginner
+445,yellow,kuning,beginner
+446,black,hitam,beginner
+447,white,putih,beginner
+448,orange,oranye / jeruk,beginner
+449,pink,merah muda,beginner
+450,purple,ungu,beginner
+451,brown,cokelat,beginner
+452,gray,abu-abu,beginner
+453,spoon,sendok,beginner
+454,fork,garpu,beginner
+455,knife,pisau,beginner
+456,plate,piring,beginner
+457,cup,cangkir,beginner
+458,bottle,botol,beginner
+459,table,meja,beginner
+460,chair,kursi,beginner
+461,bed,tempat tidur,beginner
+462,pillow,bantal,beginner
+463,blanket,selimut,beginner
+464,soap,sabun,beginner
+465,towel,handuk,beginner
+466,mirror,cermin,beginner
+467,comb,sisir,beginner
+468,bag,tas,beginner
+469,hat,topi,beginner
+470,coat,mantel / jas,beginner
+471,jacket,jaket,beginner
+472,dress,gaun / baju terusan,beginner
+473,skirt,rok,beginner
+474,sock,kaos kaki,beginner
+475,glove,sarung tangan,beginner
+476,pocket,saku / kantong,beginner
+477,wallet,dompet,beginner
+478,ring,cincin,beginner
+479,umbrella,payung,beginner
+480,stair,tangga,beginner
+481,ladder,tangga lipat/bambu,beginner
+482,lamp,lampu,beginner
+483,fan,kipas angin,beginner
+484,phone,telepon,beginner
+485,computer,komputer,beginner
+486,camera,kamera,beginner
+487,radio,radio,beginner
+488,television,televisi / TV,beginner
+489,battery,baterai,beginner
+490,wire,kabel / kawat,beginner
+491,box,kotak,beginner
+492,basket,keranjang,beginner
+493,card,kartu,beginner
+494,ticket,tiket,beginner
+495,stamp,perangko,beginner
+496,coin,koin / uang logam,beginner
+497,gift,hadiah / kado,beginner
+498,toy,mainan,beginner
+499,ball,bola,beginner
+500,doll,boneka,beginner
+501,kite,layangan,beginner
+502,motorcycle,sepeda motor,beginner
+503,truck,truk,beginner
+504,passenger,penumpang,beginner
+505,driver,sopir / pengemudi,beginner
+506,pilot,pilot,beginner
+507,doctor,dokter,beginner
+508,nurse,perawat,beginner
+509,dentist,dokter gigi,beginner
+510,police,polisi,beginner
+511,soldier,tentara / prajurit,beginner
+512,writer,penulis,beginner
+513,singer,penyanyi,beginner
+514,actor,aktor,beginner
+515,cook,koki / memasak,beginner
+516,farmer,petani,beginner
+517,fisherman,nelayan,beginner
+518,worker,pekerja,beginner
+519,boss,atasan / bos,beginner
+520,king,raja,beginner
+521,queen,ratu,beginner
+522,prince,pangeran,beginner
+523,princess,putri raja,beginner
+524,neighbor,tetangga,beginner
+525,guest,tamu,beginner
+526,enemy,musuh,beginner
+527,hero,pahlawan,beginner
+528,baby,bayi,beginner
+529,kid,anak-anak,beginner
+530,parent,orang tua,beginner
+531,uncle,paman,beginner
+532,aunt,bibi,beginner
+533,cousin,sepupu,beginner
+534,nephew,keponakan laki-laki,beginner
+535,niece,keponakan perempuan,beginner
+536,grandpa,kakek,beginner
+537,grandma,nenek,beginner
+538,husband,suami,beginner
+539,wife,istri,beginner
+540,marriage,pernikahan,beginner
+541,wedding,pesta pernikahan,beginner
+542,party,pesta,beginner
+543,holiday,hari libur / liburan,beginner
+544,trip,perjalanan,beginner
+545,journey,perjalanan jauh,beginner
+546,flight,penerbangan,beginner
+547,passport,paspor,beginner
+548,baggage,bagasi / barang bawaan,beginner
+549,suitcase,koper,beginner
+550,pack,mengemas / mengepak,beginner
+551,point,titik / poin,beginner
+552,end,akhir / ujung,beginner
+553,beginning,permulaan / awal,beginner
+554,middle,tengah,beginner
+555,part,bagian,beginner
+556,piece,potongan / keping,beginner
+557,half,setengah,beginner
+558,quarter,seperempat,beginner
+559,whole,seluruh / utuh,beginner
+560,total,jumlah total,beginner
+561,number,nomor / angka,beginner
+562,zero,nol,beginner
+563,three,tiga,beginner
+564,four,empat,beginner
+565,five,lima,beginner
+566,six,enam,beginner
+567,seven,tujuh,beginner
+568,eight,delapan,beginner
+569,nine,sembilan,beginner
+570,ten,sepuluh,beginner
+571,hundred,ratus / seratus,beginner
+572,thousand,ribu / seribu,beginner
+573,million,juta,beginner
+574,third,ketiga,beginner
+575,last,terakhir,beginner
+576,always,selalu,beginner
+577,never,tidak pernah,beginner
+578,sometimes,kadang-kadang,beginner
+579,often,sering,beginner
+580,usually,biasanya,beginner
+581,seldom,jarang,beginner
+582,rarely,jarang sekali,beginner
+583,again,lagi / kembali,beginner
+584,soon,segera,beginner
+585,already,sudah,beginner
+586,yet,belum / namun,beginner
+587,still,masih,beginner
+588,before,sebelum,beginner
+589,after,setelah,beginner
+590,during,selama / sewaktu,beginner
+591,while,sementara / saat,beginner
+592,since,sejak,beginner
+593,until,sampai / hingga,beginner
+594,till,sampai,beginner
+595,far,jauh,beginner
+596,near,dekat,beginner
+597,high,tinggi,beginner
+598,low,rendah,beginner
+599,deep,dalam (adjektiva),beginner
+600,shallow,dangkal,beginner
+601,wide,lebar,beginner
+602,narrow,sempit,beginner
+603,thick,tebal,beginner
+604,thin,tipis,beginner
+605,heavy,berat,beginner
+606,soft,lembut,beginner
+607,hard,keras / sulit,beginner
+608,smooth,halus / lancar,beginner
+609,rough,kasar,beginner
+610,sharp,tajam,beginner
+611,dull,tumpul / membosankan,beginner
+612,sweet,manis,beginner
+613,sour,asam,beginner
+614,bitter,pahit,beginner
+615,salty,asin,beginner
+616,spicy,pedas,beginner
+617,fresh,segar,beginner
+618,rotten,busuk,beginner
+619,delicious,lezat / enak,beginner
+620,tasty,enak / gurih,beginner
+621,hungry,lapar,beginner
+622,thirsty,haus / dahaga,beginner
+623,full,kenyang / penuh,beginner
+624,empty,kosong,beginner
+625,wet,basah,beginner
+626,dry,kering,beginner
+627,bright,terang / cerdas,beginner
+628,loud,keras (suara),beginner
+629,quiet,tenang / sepi,beginner
+630,silent,diam / hening,beginner
+631,noisy,bising / ramai,beginner
+632,safe,aman,beginner
+633,dangerous,berbahaya,beginner
+634,strong,kuat,beginner
+635,weak,lemah,beginner
+636,healthy,sehat,beginner
+637,sick,sakit,beginner
+638,ill,sakit,beginner
+639,dead,mati,beginner
+640,alive,hidup,beginner
+641,rich,kaya,beginner
+642,poor,miskin / kasihan,beginner
+643,expensive,mahal,beginner
+644,cheap,murah,beginner
+645,handsome,tampan / ganteng,beginner
+646,pretty,cantik / cukup,beginner
+647,cute,imut / lucu,beginner
+648,funny,lucu / aneh,beginner
+649,boring,membosankan,beginner
+650,interesting,menarik,beginner
+651,excited,gembira / bersemangat,beginner
+652,bored,bosan,beginner
+653,afraid,takut,beginner
+654,proud,bangga,beginner
+655,brave,berani,beginner
+656,shy,pemalu,beginner
+657,lazy,malas,beginner
+658,smart,pintar / cerdas,beginner
+659,clever,pandai / cerdik,beginner
+660,stupid,bodoh,beginner
+661,foolish,konyol / bodoh,beginner
+662,mean,jahat / berarti,beginner
+663,polite,sopan,beginner
+664,rude,kasar / tidak sopan,beginner
+665,honest,jujur,beginner
+666,friendly,ramah,beginner
+667,lucky,beruntung,beginner
+668,famous,terkenal,beginner
+669,popular,populer,beginner
+670,favorite,favorit / kesukaan,beginner
+671,necessary,perlu / penting,beginner
+672,useful,berguna / bermanfaat,beginner
+673,useless,sia-sia / tidak berguna,beginner
+674,careful,hati-hati,beginner
+675,careless,ceroboh,beginner
+676,correct,benar / betul,beginner
+677,wrong,salah,beginner
+678,true,benar / asli,beginner
+679,false,salah / palsu,beginner
+680,clear,jelas / bersih,beginner
+681,simple,sederhana / simpel,beginner
+682,possible,mungkin,beginner
+683,impossible,tidak mungkin,beginner
+684,certain,pasti / tentu,beginner
+685,sure,yakin / tentu,beginner
+686,strange,aneh / asing,beginner
+687,similar,mirip / serupa,beginner
+688,common,umum / biasa,beginner
+689,special,spesial / khusus,beginner
+690,private,pribadi / privat,beginner
+691,public,umum / publik,beginner
+692,local,lokal / setempat,beginner
+693,national,nasional,beginner
+694,international,internasional,beginner
+695,main,utama,beginner
+696,chief,kepala / utama,beginner
+697,perfect,sempurna,beginner
+698,excellent,unggul / sangat baik,beginner
+699,wonderful,hebat / luar biasa,beginner
+700,terrible,mengerikan / sangat buruk,beginner
+701,awful,mengerikan / jelek sekali,beginner
+702,bad,buruk / jelek,beginner
+703,fine,baik / denda,beginner
+704,great,besar / bagus sekali,beginner
+705,nice,bagus / ramah,beginner
+706,okay,oke / baik-baik saja,beginner
+707,awesome,luar biasa / mengagumkan,beginner
+708,quick,cepat,beginner
+709,sudden,tiba-tiba,beginner
+710,recent,baru-baru ini,beginner
+711,modern,modern,beginner
+712,ancient,kuno / purba,beginner
+713,accept,menerima,beginner
+714,add,menambahkan,beginner
+715,admit,mengakui,beginner
+716,agree,setuju,beginner
+717,allow,mengizinkan,beginner
+718,appear,muncul / tampak,beginner
+719,arrive,tiba / sampai,beginner
+720,attack,menyerang / serangan,beginner
+721,avoid,menghindari,beginner
+722,bake,memanggang (kue),beginner
+723,beat,memukul / mengalahkan,beginner
+724,become,menjadi,beginner
+725,begin,mulai / memulai,beginner
+726,believe,percaya,beginner
+727,belong,termasuk / milik,beginner
+728,bite,menggigit / gigitan,beginner
+729,blow,meniup / embusan,beginner
+730,borrow,meminjam,beginner
+731,break,merusak / memecahkan / istirahat,beginner
+732,bring,membawa,beginner
+733,build,membangun,beginner
+734,burn,membakar / terbakar,beginner
+735,call,memanggil / menelepon,beginner
+736,carry,membawa / memikul,beginner
+737,catch,menangkap,beginner
+738,change,mengubah / berubah / kembalian,beginner
+739,choose,memilih,beginner
+740,climb,memanjat / mendaki,beginner
+741,collect,mengumpulkan,beginner
+742,complain,mengeluh / protes,beginner
+743,complete,menyelesaikan / lengkap,beginner
+744,confirm,mengonfirmasi,beginner
+745,connect,menghubungkan,beginner
+746,consider,mempertimbangkan,beginner
+747,continue,melanjutkan,beginner
+748,control,mengendalikan / kontrol,beginner
+749,copy,menyalin / salinan,beginner
+750,cost,berharga / biaya,beginner
+751,count,menghitung,beginner
+752,cover,menutup / sampul,beginner
+753,create,menciptakan / membuat,beginner
+754,cry,menangis / berteriak,beginner
+755,cut,memotong,beginner
+756,damage,merusak / kerusakan,beginner
+757,decide,memutuskan,beginner
+758,deliver,mengirim / mengantarkan,beginner
+759,depend,bergantung,beginner
+760,describe,menggambarkan / menjelaskan,beginner
+761,destroy,menghancurkan,beginner
+762,develop,mengembangkan,beginner
+763,disappear,menghilang,beginner
+764,discover,menemukan (hal baru),beginner
+765,discuss,mendiskusikan / membahas,beginner
+766,divide,membagi,beginner
+767,draw,menggambar / menarik,beginner
+768,dream,bermimpi / mimpi,beginner
+769,drop,menjatuhkan / tetesan,beginner
+770,earn,menghasilkan (uang/rezeki),beginner
+771,enter,masuk,beginner
+772,escape,melarikan diri / lolos,beginner
+773,examine,memeriksa / menguji,beginner
+774,exist,ada / eksis,beginner
+775,expect,mengharapkan / mengira,beginner
+776,explain,menjelaskan,beginner
+777,express,mengekspresikan / cepat,beginner
+778,fail,gagal,beginner
+779,fear,takut / ketakutan,beginner
+780,feel,merasakan / merasa,beginner
+781,fight,berkelahi / berjuang,beginner
+782,fill,mengisi,beginner
+783,finish,menyelesaikan / selesai,beginner
+784,fit,cocok / pas / bugar,beginner
+785,fix,memperbaiki,beginner
+786,fold,melipat,beginner
+787,follow,mengikuti,beginner
+788,forget,lupa / melupakan,beginner
+789,forgive,memaafkan,beginner
+790,freeze,membeku / membekukan,beginner
+791,grow,tumbuh / berkembang,beginner
+792,guess,menebak / tebakan,beginner
+793,hang,menggantung,beginner
+794,happen,terjadi,beginner
+795,hear,mendengar,beginner
+796,hide,sembunyi / menyembunyikan,beginner
+797,hit,memukul / menabrak,beginner
+798,hold,memegang / menahan,beginner
+799,hope,berharap / harapan,beginner
+800,hurt,menyakiti / terluka,beginner
+801,ignore,mengabaikan,beginner
+802,imagine,membayangkan,beginner
+803,improve,meningkatkan / membaik,beginner
+804,include,termasuk / memasukkan,beginner
+805,increase,meningkat / meningkatkan,beginner
+806,inform,memberitahu / mengabarkan,beginner
+807,introduce,memperkenalkan,beginner
+808,invite,mengundang,beginner
+809,join,bergabung,beginner
+810,jump,melompat,beginner
+811,keep,menjaga / menyimpan,beginner
+812,kick,menendang / tendangan,beginner
+813,kiss,mencium / ciuman,beginner
+814,knock,getok / mengetuk,beginner
+815,laugh,tertawa,beginner
+816,lay,meletakkan / bertelur,beginner
+817,lead,memimpin,beginner
+818,leave,meninggalkan / pergi / izin,beginner
+819,lend,meminjamkan,beginner
+820,let,membiarkan / mengizinkan,beginner
+821,lie,berbohong / berbaring,beginner
+822,lift,mengangkat / lift,beginner
+823,lock,mengunci / gembok,beginner
+824,lose,kehilangan / kalah,beginner
+825,manage,mengelola / mengatur,beginner
+826,matter,berarti / masalah / zat,beginner
+827,meet,bertemu,beginner
+828,mention,menyebutkan,beginner
+829,miss,merindukan / melewatkan,beginner
+830,mix,mencampur,beginner
+831,move,pindah / bergerak,beginner
+832,need,membutuhkan / perlu,beginner
+833,notice,memperhatikan / pemberitahuan,beginner
+834,offer,menawarkan / tawaran,beginner
+835,order,memesan / memerintah / urutan,beginner
+836,own,memiliki / sendiri,beginner
+837,pass,melewati / lulus,beginner
+838,pay,membayar,beginner
+839,perform,menampilkan / melakukan,beginner
+840,pick,memilih / memetik,beginner
+841,plan,merencanakan / rencana,beginner
+842,prefer,lebih suka,beginner
+843,prepare,menyiapkan / bersiap,beginner
+844,press,menekan / pers,beginner
+845,prevent,mencegah,beginner
+846,produce,menghasilkan / memproduksi,beginner
+847,promise,berjanji / janji,beginner
+848,protect,melindungi,beginner
+849,prove,membuktikan,beginner
+850,provide,menyediakan,beginner
+851,publish,menerbitkan,beginner
+852,pull,menarik,beginner
+853,push,mendorong,beginner
+854,put,meletakkan,beginner
+855,reach,mencapai / menjangkau,beginner
+856,receive,menerima,beginner
+857,recognize,mengenali,beginner
+858,record,merekam / catatan / rekor,beginner
+859,reduce,mengurangi,beginner
+860,refuse,menolak,beginner
+861,regret,menyesal / penyesalan,beginner
+862,remember,ingat / mengingat,beginner
+863,remind,mengingatkan,beginner
+864,remove,menghapus / menghilangkan,beginner
+865,repeat,mengulangi,beginner
+866,reply,membalas / jawaban,beginner
+867,report,melaporkan / laporan,beginner
+868,require,memerlukan / mewajibkan,beginner
+869,return,kembali / mengembalikan,beginner
+870,ride,mengendarai / naik,beginner
+871,rise,bangkit / naik,beginner
+872,save,menyimpan / menyelamatkan / menghemat,beginner
+873,search,mencari / pencarian,beginner
+874,seem,tampaknya / sepertinya,beginner
+875,send,mengirim,beginner
+876,separate,memisahkan / terpisah,beginner
+877,serve,melayani / menyajikan,beginner
+878,set,mengatur / memasang / set,beginner
+879,shake,mengocok / berjabat tangan / bergetar,beginner
+880,share,berbagi / bagian saham,beginner
+881,shine,bersinar,beginner
+882,shoot,menembak / memotret,beginner
+883,show,menunjukkan / pertunjukan,beginner
+884,shut,menutup,beginner
+885,sing,bernyanyi,beginner
+886,smile,tersenyum / senyuman,beginner
+887,spend,menghabiskan (waktu/uang),beginner
+888,spread,menyebar / menyebarkan,beginner
+889,start,mulai / memulai,beginner
+890,stay,tinggal / menetap / tinggal sementara,beginner
+891,steal,mencuri,beginner
+892,suggest,menyarankan / mengusulkan,beginner
+893,support,mendukung / dukungan,beginner
+894,suppose,seharusnya / mengira,beginner
+895,surprise,mengejutkan / kejutan,beginner
+896,swim,berenang,beginner
+897,taste,mencicipi / rasa,beginner
+898,teach,mengajar,beginner
+899,tear,merobek / air mata,beginner
+900,tell,memberitahu / menceritakan,beginner
+901,test,menguji / tes,beginner
+902,throw,melempar,beginner
+903,touch,menyentuh / sentuhan,beginner
+904,travel,bepergian / perjalanan,beginner
+905,treat,memperlakukan / mentraktir / mengobati,beginner
+906,try,mencoba,beginner
+907,turn,berputar / belok / giliran,beginner
+908,visit,mengunjungi / kunjungan,beginner
+909,wait,menunggu,beginner
+910,warn,memperingatkan,beginner
+911,wash,mencuci,beginner
+912,waste,menyia-nyiakan / sampah,beginner
+913,wear,memakai (pakaian/aksesoris),beginner
+914,weigh,menimbang,beginner
+915,win,menang,beginner
+916,wish,berharap / keinginan,beginner
+917,wonder,bertanya-tanya / heran,beginner
+918,worry,khawatir,beginner
+919,information,informasi,beginner
+920,secret,rahasia,beginner
+921,message,pesan,beginner
+922,address,alamat,beginner
+923,cash,uang tunai,beginner
+924,bill,tagihan,beginner
+925,receipt,resi / nota / tanda terima,beginner
+926,tax,pajak,beginner
+927,rent,sewa / menyewa,beginner
+928,sale,penjualan / obral,beginner
+929,discount,diskon / potongan harga,beginner
+930,prize,hadiah (lomba/undian),beginner
+931,sport,olahraga,beginner
+932,team,tim / kelompok,beginner
+933,player,pemain,beginner
+934,match,pertandingan / korek api,beginner
+935,race,balapan / ras / suku,beginner
+936,club,klub / perkumpulan,beginner
+937,art,seni,beginner
+938,artist,seniman,beginner
+939,paint,cat / melukis,beginner
+940,film,film,beginner
+941,stage,panggung / tahap,beginner
+942,concert,konser,beginner
+943,instrument,instrumen / alat musik,beginner
+944,guitar,gitar,beginner
+945,piano,piano,beginner
+946,drum,drum / gendang,beginner
+947,video,video,beginner
+948,audio,audio / suara,beginner
+949,internet,internet,beginner
+950,website,situs web,beginner
+951,email,surel / email,beginner
+952,screen,layar,beginner
+953,keyboard,papan ketik,beginner
+954,charger,pengisi daya / charger,beginner
+955,cable,kabel,beginner
+956,plug,steker / colokan listrik,beginner
+957,socket,stopkontak,beginner
+958,switch,saklar / beralih,beginner
+959,power,daya / kekuatan / listrik,beginner
+960,energy,energi,beginner
+961,fuel,bahan bakar,beginner
+962,gas,gas / bensin,beginner
+963,petrol,bensin,beginner
+964,coal,batu bara,beginner
+965,clay,tanah liat,beginner
+966,brick,batu bata,beginner
+967,pipe,pipa,beginner
+968,tool,alat / perkakas,beginner
+969,hammer,palu / martil,beginner
+970,screw,sekrup,beginner
+971,saw,gergaji / melihat (lampau),beginner
+972,chain,rantai,beginner
+973,rope,tali besar / tambang,beginner
+974,string,tali rafia / senar / benang,beginner
+975,tape,pita / selotip,beginner
+976,glue,lem,beginner
+977,brush,sikat / kuas,beginner
+978,scissors,gunting,beginner
+979,bowl,mangkuk,beginner
+980,pot,panci / pot tanaman,beginner
+981,pan,wajan / panci ceper,beginner
+982,oven,oven / pemanggang,beginner
+983,stove,kompor,beginner
+984,fridge,kulkas / lemari es,beginner
+985,sink,wastafel / tenggelam,beginner
+986,bucket,ember,beginner
+987,broom,sapu,beginner
+988,mop,alat pel / mengepel,beginner
+989,sponge,spons / busa,beginner
+990,trash,sampah,beginner
+991,dustbin,tempat sampah,beginner
+992,case,wadah / kasus / kotak,beginner
+993,jar,toples,beginner
+994,tin,kaleng / timah,beginner
+995,packet,bungkus / paket kecil,beginner
+996,parcel,paket / bingkisan,beginner
+997,post,pos / tiang,beginner
+998,envelope,amplop,beginner
+999,advice,nasihat / saran,beginner
+1000,area,daerah / kawasan,beginner
+1001,board,papan,beginner
+1002,building,bangunan / gedung,beginner
+1003,business,bisnis / urusan,beginner
+1004,capital,ibu kota / modal / huruf besar,beginner
+1005,care,perawatan / kepedulian,beginner
+1006,cause,penyebab / menyebabkan,beginner
+1007,centre,pusat / tengah,beginner
+1008,century,abad,beginner
+1009,chance,kesempatan / peluang,beginner
+1010,choice,pilihan,beginner
+1011,circle,lingkaran / kalangan,beginner
+1012,class,kelas / tingkatan,beginner
+1013,company,perusahaan / rombongan,beginner
+1014,connection,hubungan / koneksi,beginner
+1015,course,kursus / mata kuliah / jalur,beginner
+1016,crowd,kerumunan / keramaian,beginner
+1017,danger,bahaya,beginner
+1018,date,tanggal / kurma / kencan,beginner
+1019,decision,keputusan,beginner
+1020,degree,derajat / gelar,beginner
+1021,design,desain / rancangan,beginner
+1022,desk,meja tulis / meja kerja,beginner
+1023,dictionary,kamus,beginner
+1024,direction,arah / petunjuk,beginner
+1025,distance,jarak,beginner
+1026,duty,tugas / kewajiban / bea,beginner
+1027,edge,tepi / pinggiran,beginner
+1028,education,pendidikan,beginner
+1029,effect,efek / akibat,beginner
+1030,effort,usaha / upaya,beginner
+1031,engine,mesin / motor,beginner
+1032,environment,lingkungan,beginner
+1033,example,contoh,beginner
+1034,experience,pengalaman,beginner
+1035,expert,ahli / pakar,beginner
+1036,fact,fakta / kenyataan,beginner
+1037,force,gaya / kekuatan / paksaan,beginner
+1038,form,formulir / bentuk,beginner
+1039,general,umum / jenderal,beginner
+1040,ground,tanah / dasar,beginner
+1041,group,kelompok / grup,beginner
+1042,history,sejarah,beginner
+1043,hole,lubang,beginner
+1044,idea,ide / gagasan,beginner
+1045,island,pulau,beginner
+1046,job,pekerjaan,beginner
+1047,joy,kegembiraan / sukacita,beginner
+1048,knowledge,pengetahuan,beginner
+1049,land,tanah / daratan,beginner
+1050,language,bahasa,beginner
+1051,law,hukum,beginner
+1052,leader,pemimpin,beginner
+1053,length,panjangnya / durasi,beginner
+1054,list,daftar,beginner
+1055,machine,mesin,beginner
+1056,mark,tanda / nilai,beginner
+1057,material,bahan / materi,beginner
+1058,meaning,arti / makna,beginner
+1059,measure,tindakan / ukuran / takaran,beginner
+1060,meeting,rapat / pertemuan,beginner
+1061,member,anggota,beginner
+1062,moment,momen / saat,beginner
+1063,name,nama,beginner
+1064,nation,bangsa / negara,beginner
+1065,nature,alam / sifat dasar,beginner
+1066,note,catatan / nota / uang kertas,beginner
+1067,object,objek / benda,beginner
+1068,opinion,pendapat / opini,beginner
+1069,pain,rasa sakit / nyeri,beginner
+1070,partner,mitra / pasangan,beginner
+1071,person,orang,beginner
+1072,place,tempat,beginner
+1073,plant,tanaman / tumbuhan / pabrik,beginner
+1074,position,posisi / jabatan,beginner
+1075,practice,latihan / praktik,beginner
+1076,product,produk / hasil,beginner
+1077,purpose,tujuan / maksud,beginner
+1078,reason,alasan,beginner
+1079,result,hasil,beginner
+1080,role,peran,beginner
+1081,rule,aturan / peraturan,beginner
+1082,seat,tempat duduk,beginner
+1083,sense,indra / perasaan / akal sehat,beginner
+1084,shape,bentuk / wujud,beginner
+1085,sign,tanda / papan tanda / isyarat,beginner
+1086,size,ukuran,beginner
+1087,society,masyarakat,beginner
+1088,sort,jenis / macam / tipe,beginner
+1089,step,langkah,beginner
+1090,success,kesuksesan / keberhasilan,beginner
+1091,system,sistem,beginner
+1092,task,tugas / pekerjaan,beginner
+1093,term,istilah / masa jabatan / syarat,beginner
+1094,thing,benda / hal / sesuatu,beginner
+1095,thought,pikiran,beginner
+1096,town,kota kecil,beginner
+1097,trade,perdagangan / perdagangan,beginner
+1098,truth,kebenaran,beginner
+1099,type,tipe / jenis / mengetik,beginner
+1100,unit,satuan / unit,beginner
+1101,value,nilai / harga,beginner
+1102,view,pemandangan / pandangan,beginner
+1103,war,perang,beginner
+1104,weight,berat / bobot,beginner
+1105,double,ganda / dua kali lipat,beginner
+1106,twice,dua kali,beginner
+1107,several,beberapa,beginner
+1108,amount,jumlah,beginner
+1109,above,di atas,beginner
+1110,below,di bawah,beginner
+1111,behind,di belakang,beginner
+1112,beside,di samping,beginner
+1113,between,di antara (dua objek),beginner
+1114,among,di antara (banyak objek),beginner
+1115,against,melawan / menentang,beginner
+1116,towards,menuju / ke arah,beginner
+1117,except,kecuali,beginner
+1118,although,meskipun,beginner
+1119,unless,kecuali jika,beginner
+1120,therefore,oleh karena itu,beginner
+1121,however,namun / bagaimanapun,beginner
+1122,instead,sebagai gantinya,beginner
+1123,per,per / setiap,beginner
+1124,maybe,mungkin,beginner
+1125,perhaps,mungkin / barangkali,beginner
+1126,probably,kemungkinan besar,beginner
+1127,almost,hampir,beginner
+1128,enough,cukup,beginner
+1129,quite,cukup / sangat,beginner
+1130,too,terlalu / juga,beginner
+1131,very,sangat,beginner
+1132,together,bersama-sama,beginner
+1133,alone,sendirian,beginner
+1134,else,yang lain,beginner
+1135,anyone,siapa pun,beginner
+1136,anything,apa pun,beginner
+1137,someone,seseorang,beginner
+1138,something,sesuatu,beginner
+1139,everyone,setiap orang / semua orang,beginner
+1140,everything,segala sesuatu,beginner
+1141,nowhere,tidak di mana pun,beginner
+1142,somewhere,di suatu tempat,beginner
+1143,cruel,kejam,beginner
+1144,usual,biasa / lazim,beginner
+1145,exciting,mengasyikkan,beginner
+1146,flat,datar / rata / apartemen,beginner
+1147,round,bulat / bundar,beginner
+1148,square,persegi,beginner

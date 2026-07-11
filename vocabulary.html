@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="English Master - Belajar kosakata, idiom, slang dengan sistem flashcard dan pencarian pintar.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Vocabulary - English Master</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/main.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('english-master_theme');if(t&&JSON.parse(t)==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+</head>
+<body class="app">
+  <!-- Global Loader -->
+  <div id="global-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="content">
+      <!-- Page Header -->
+      <div class="page-head">
+        <div class="eyebrow" id="vocab-level-eyebrow">LEVEL: BEGINNER</div>
+        <h1>Vocabulary Center</h1>
+      </div>
+
+      <!-- Mode Selector (Daftar Kata vs Flashcard) -->
+      <div class="mode-switcher" id="vocab-mode-switcher">
+        <button class="mode-btn active" data-mode="list" onclick="switchVocabMode('list')" id="mode-btn-list">
+          Daftar Kata
+        </button>
+        <button class="mode-btn" data-mode="flashcard" onclick="switchVocabMode('flashcard')" id="mode-btn-flashcard">
+          Flashcard
+        </button>
+      </div>
+
+      <!-- Tab Categories (Vocabulary, Idiom, Slang) -->
+      <div class="tabs" id="vocab-tabs">
+        <button class="tab-btn active" data-tab="vocabulary" onclick="switchVocabTab('vocabulary')">Vocabulary</button>
+        <button class="tab-btn" data-tab="idiom" onclick="switchVocabTab('idiom')">Idioms</button>
+        <button class="tab-btn" data-tab="slang" onclick="switchVocabTab('slang')">Slangs</button>
+      </div>
+
+      <!-- Toolbar Search -->
+      <div class="toolbar" id="vocab-toolbar">
+        <div class="search-wrap">
+          <svg class="s-ico" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);margin-right:8px;flex-shrink:0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="vocab-search" placeholder="Cari kata, idiom, slang atau arti..." oninput="searchVocab(this.value)" autocomplete="off">
+        </div>
+
+        <!-- Filter chips (shown inside toolbar when active) -->
+        <div class="filter-group" id="vocab-filters">
+          <button class="filter-chip active" data-filter="all" onclick="filterVocab('all')">Semua</button>
+          <button class="filter-chip" data-filter="learned" onclick="filterVocab('learned')">Dipelajari</button>
+          <button class="filter-chip" data-filter="mastered" onclick="filterVocab('mastered')">Dikuasai</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Content Host -->
+      <div id="vocab-content">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word Detail Modal Sheet -->
+  <div class="modal-overlay" id="word-detail-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div id="word-detail-content">
+        <!-- Populated by JS -->
+      </div>
+      <button class="btn btn-ghost btn-block mt-md" onclick="closeModal('word-detail-modal'); if (typeof renderVocabList === 'function' && vocabState.vocabMode === 'list') renderVocabList();">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/db.js"></script>
+  <script src="./data/data_fallback.js"></script>
+  <script src="./js/csv-parser.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/vocabulary.js"></script>
+  <script>
+    // Adjust visibility of components depending on tab switching
+    const origSwitch = window.switchVocabTab;
+    window.switchVocabTab = function(tab) {
+      const filters = document.getElementById('vocab-filters');
+      if (filters) {
+        filters.style.display = (tab === 'vocabulary' && vocabState.vocabMode === 'list') ? 'flex' : 'none';
+      }
+      const searchInput = document.getElementById('vocab-search');
+      if (searchInput) {
+        searchInput.value = '';
+        vocabState.searchQuery = '';
+      }
+      origSwitch(tab);
+      
+      const levelNames = { beginner: 'Beginner', english: 'English', toefl: 'TOEFL' };
+      const eyebrow = document.getElementById('vocab-level-eyebrow');
+      if (eyebrow) {
+        eyebrow.textContent = `LEVEL: ${levelNames[APP_STATE.currentLevel].toUpperCase()}`;
+      }
+    };
+  </script>
+</body>
+</html>

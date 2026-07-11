@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="English Master - Belajar bahasa Inggris dari Beginner hingga TOEFL dengan sistem flashcard, grammar, dan reading yang lengkap.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="English Master">
+  <title>English Master - Belajar Bahasa Inggris</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/main.css">
+  <script>
+    // Pre-apply theme before loading CSS to avoid flash
+    (function(){try{var t=localStorage.getItem('english-master_theme');if(t&&JSON.parse(t)==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+</head>
+<body class="app">
+  <!-- Global Loader -->
+  <div id="global-loader">
+    <div class="loader-logo">English Master</div>
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Content Area -->
+  <div class="main">
+    <div class="content">
+      <!-- Page Header -->
+      <div class="page-head" style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:28px;width:100%">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="eyebrow" id="active-level-eyebrow" style="margin: 0 auto;">LEVEL: BEGINNER</div>
+          <h1 style="margin-top:6px;font-size:36px;font-weight:800;text-align:center">Home Dashboard</h1>
+        </div>
+        <!-- Streak Badge -->
+        <div class="streak-badge pulse dashboard-streak-float" id="dashboard-streak" title="Streak Belajar Harian Anda">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="color:var(--orange)"><path d="M12 2c0 0-4.5 3.5-4.5 7.5S10 17 10 17s.5-3 2-4.5c1.5 1.5 2 4.5 2 4.5s2.5-3 2.5-7.5S12 2 12 2z"/></svg>
+          <span id="streak-count-val">0 Hari</span>
+        </div>
+      </div>
+
+      <!-- Install Banner -->
+      <div id="install-banner" class="card card-pad hidden" style="background:var(--primary-soft);border-color:rgba(37,99,235,0.25);margin-bottom:20px;cursor:pointer;display:flex;align-items:center;gap:16px" onclick="triggerInstall()">
+        <span style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(37,99,235,0.1)">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+        </span>
+        <div style="flex:1">
+          <h3 style="color:var(--primary-dark);font-size:15px;font-weight:700">Install English Master</h3>
+          <p style="color:var(--text-soft);font-size:12px;margin-top:2px">Tambahkan ke Home Screen untuk pengalaman belajar offline penuh</p>
+        </div>
+        <span style="font-size:18px;color:var(--primary-dark)">›</span>
+      </div>
+
+      <!-- Dashboard Layout Grid Container -->
+      <div class="dashboard-layout">
+        <!-- Left Column: Challenges & Analytics -->
+        <div class="dashboard-col">
+          <!-- Daily Challenge Card -->
+          <div class="quest-card" id="daily-challenge-card" style="margin-bottom: 0;">
+            <div class="quest-title-row">
+              <h3 style="display:flex;align-items:center;gap:8px">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                Tantangan Hari Ini
+              </h3>
+              <span class="quest-progress-val" id="daily-quest-summary">0 dari 3 selesai</span>
+            </div>
+            <div class="progress-bar-container" style="height:6px;margin-bottom:14px">
+              <div class="progress-bar teal" id="daily-quest-bar" style="width:0%"></div>
+            </div>
+            <div class="quest-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Visual Analytics Grid -->
+          <div class="analytics-grid" style="margin-bottom: 0; width: 100%;">
+            <!-- WPM Line Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3>📈 Kecepatan Membaca (WPM)</h3>
+                <span class="text-xs text-muted" id="wpm-average-val">Avg: 0 WPM</span>
+              </div>
+              <div style="position:relative;height:120px;width:100%" id="wpm-chart-container">
+                <!-- Populated dynamically by SVG chart -->
+              </div>
+            </div>
+            <!-- Study Summary Stats -->
+            <div class="stats-summary-box">
+              <div class="stat-box-mini">
+                <div class="stat-box-mini-left">
+                  <span class="stat-box-mini-lbl">Akurasi Kuis</span>
+                  <span class="stat-box-mini-val" id="summary-accuracy">0%</span>
+                </div>
+                <span class="stat-box-mini-ico" style="display:flex;align-items:center;color:var(--primary)">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                </span>
+              </div>
+              <div class="stat-box-mini">
+                <div class="stat-box-mini-left">
+                  <span class="stat-box-mini-lbl">Total Kesalahan</span>
+                  <span class="stat-box-mini-val" id="summary-mistakes" style="color:var(--red)">0</span>
+                </div>
+                <span class="stat-box-mini-ico" style="display:flex;align-items:center;color:var(--red)">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Weaknesses Section -->
+          <div class="card card-pad" style="margin-top: 0;">
+            <div class="section-title" style="margin-top:0;margin-bottom:12px">
+              <h2>Top Kelemahan Kosakata</h2>
+              <a href="./weakness.html">Lihat Semua →</a>
+            </div>
+            <div id="top-weakness-list">
+              <div class="spinner" style="margin:20px auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Progress & Access -->
+        <div class="dashboard-col">
+          <!-- Progress Section Card -->
+          <div class="card progress-card" style="margin-bottom: 0;">
+            <div class="section-title" style="margin-top:0;margin-bottom:16px">
+              <h2>Ringkasan Progres Level</h2>
+            </div>
+            <div class="fc-progress-bars">
+              <!-- Vocab Progress Row -->
+              <div class="progress-row">
+                <span class="p-label">Vocabulary</span>
+                <div class="p-track progress-track">
+                  <div class="progress-fill violet" id="vocab-progress" style="width:0%"></div>
+                </div>
+                <span class="p-pct" id="vocab-pct">0%</span>
+              </div>
+              <!-- Grammar Progress Row -->
+              <div class="progress-row">
+                <span class="p-label">Grammar</span>
+                <div class="p-track progress-track">
+                  <div class="progress-fill green" id="grammar-progress" style="width:0%"></div>
+                </div>
+                <span class="p-pct" id="grammar-pct">0%</span>
+              </div>
+              <!-- Reading Progress Row -->
+              <div class="progress-row">
+                <span class="p-label">Reading</span>
+                <div class="p-track progress-track">
+                  <div class="progress-fill orange" id="reading-progress" style="width:0%"></div>
+                </div>
+                <span class="p-pct" id="reading-pct">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 0; width: 100%;">
+            <div class="stat-card" style="padding: 14px 16px;">
+              <div class="s-label" style="font-size:11px">DIPELAJARI</div>
+              <div class="s-value" id="total-learned" style="font-size: 24px;">0</div>
+              <div class="s-sub" style="font-size:11px">Total kosakata</div>
+            </div>
+            <div class="stat-card" style="padding: 14px 16px;">
+              <div class="s-label" style="font-size:11px">DIKUASAI</div>
+              <div class="s-value" id="total-mastered" style="color:var(--green); font-size: 24px;">0</div>
+              <div class="s-sub" style="font-size:11px">Kosakata master</div>
+            </div>
+          </div>
+
+          <!-- Quick Access Tiles -->
+          <div class="card card-pad" style="margin-bottom: 0;">
+            <div class="section-title" style="margin-top:0;margin-bottom:12px">
+              <h2 style="font-size:15px">Akses Cepat Fitur</h2>
+            </div>
+            <div class="tiles-compact">
+              <a class="tile" href="vocabulary.html">
+                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:var(--primary)">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </span>
+                <h3>Vocabulary</h3>
+                <p>Materi &amp; Flashcard.</p>
+              </a>
+              <a class="tile amber" href="grammar.html">
+                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:#d97706">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </span>
+                <h3>Grammar</h3>
+                <p>Tata bahasa &amp; kuis.</p>
+              </a>
+              <a class="tile green" href="reading.html">
+                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:var(--green)">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </span>
+                <h3>Reading</h3>
+                <p>Pemahaman teks.</p>
+              </a>
+              <a class="tile violet" href="weakness.html">
+                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:var(--violet)">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </span>
+                <h3>Weakness</h3>
+                <p>Analisis kesalahan.</p>
+              </a>
+            </div>
+            <button class="btn btn-primary btn-block" id="continue-card" style="font-size: 13px; padding: 10px;">
+              <span class="continue-title">Lanjutkan Belajar →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Level Selector Sheet / Modal -->
+  <div class="modal-overlay" id="level-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Pilih Level Aktif</div>
+      <p class="text-soft text-sm mb-md">Level aktif menentukan materi yang akan disajikan di home dashboard, vocabulary, grammar, dan reading.</p>
+      
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div id="beginner-level-item" class="card card-pad card-hover" style="cursor:pointer;display:flex;align-items:center;gap:12px" onclick="changeLevel('beginner')">
+          <div style="flex:1">
+            <h4 style="font-weight:700;font-size:14.5px">Beginner</h4>
+            <span class="text-muted text-xs">Kosakata &amp; grammar dasar</span>
+          </div>
+          <span id="beginner-check" style="display:none;color:var(--primary);font-weight:800">✓</span>
+        </div>
+
+        <div id="english-level-item" class="card card-pad card-hover" style="cursor:pointer;display:flex;align-items:center;gap:12px" onclick="changeLevel('english')">
+          <div style="flex:1">
+            <h4 style="font-weight:700;font-size:14.5px">English</h4>
+            <span class="text-muted text-xs">Menengah ke atas, lancar &amp; luwes</span>
+          </div>
+          <span id="english-check" style="display:none;color:var(--primary);font-weight:800">✓</span>
+        </div>
+
+        <div id="toefl-level-item" class="card card-pad card-hover" style="cursor:pointer;display:flex;align-items:center;gap:12px" onclick="changeLevel('toefl')">
+          <div style="flex:1">
+            <h4 style="font-weight:700;font-size:14.5px">TOEFL</h4>
+            <span class="text-muted text-xs">Kosakata akademik &amp; grammar advance</span>
+          </div>
+          <span id="toefl-lock-icon" style="display:flex;align-items:center">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted)"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </span>
+          <span id="toefl-check" style="display:none;color:var(--primary);font-weight:800">✓</span>
+        </div>
+      </div>
+      
+      <button class="btn btn-ghost btn-block mt-md" onclick="closeModal('level-modal')">Batal</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/db.js"></script>
+  <script src="./data/data_fallback.js"></script>
+  <script src="./js/csv-parser.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    // Hook renderHome to update dynamic home layout details
+    const origRenderHome = window.renderHome;
+    window.renderHome = async function() {
+      await origRenderHome();
+      
+      // Update Level label
+      const activeLvl = APP_STATE.currentLevel;
+      const levelNames = { beginner: 'Beginner', english: 'English', toefl: 'TOEFL' };
+      const eyebrow = document.getElementById('active-level-eyebrow');
+      if (eyebrow) {
+        eyebrow.textContent = `LEVEL AKTIF: ${levelNames[activeLvl].toUpperCase()}`;
+      }
+
+      // Check marks in modal sheet
+      ['beginner', 'english', 'toefl'].forEach(lv => {
+        const check = document.getElementById(lv + '-check');
+        if (check) check.style.display = (activeLvl === lv) ? 'block' : 'none';
+      });
+    };
+  </script>
+</body>
+</html>

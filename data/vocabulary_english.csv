@@ -1,0 +1,1802 @@
+id,word,meaning,level
+1,achieve,mencapai / meraih,english
+2,admire,mengagumi,english
+3,affect,mempengaruhi / berdampak pada,english
+4,afford,mampu (secara finansial/waktu),english
+5,agree,setuju / sependapat,english
+6,allow,mengizinkan / memperbolehkan,english
+7,announce,mengumumkan,english
+8,apologize,meminta maaf,english
+9,appear,muncul / tampak,english
+10,apply,menerapkan / melamar (pekerjaan),english
+11,appreciate,menghargai / mengapresiasi,english
+12,approve,menyetujui / menyetujui resmi,english
+13,argue,berargumen / berdebat,english
+14,arrange,mengatur / menyusun,english
+15,arrest,menangkap / menahan,english
+16,assist,membantu / mendampingi,english
+17,assume,berasumsi / mengira,english
+18,attach,melampirkan / menempelkan,english
+19,attack,menyerang,english
+20,attempt,mencoba / berupaya,english
+21,attend,menghadiri / mengikuti,english
+22,attract,menarik (perhatian/minat),english
+23,avoid,menghindari,english
+24,base,mendasarkan / pangkalan,english
+25,bear,menanggung / memikul / beruang,english
+26,beat,mengalahkan / memukul / berdetak,english
+27,belong,termasuk / milik,english
+28,blame,menyalahkan,english
+29,breathe,bernapas,english
+30,broadcast,menyiarkan / siaran,english
+31,cancel,membatalkan,english
+32,capture,menangkap / mengabadikan (momen),english
+33,cause,menyebabkan / penyebab,english
+34,celebrate,merayakan,english
+35,charge,mengisi daya / mengenakan biaya / menuduh,english
+36,chase,mengejar / memburu,english
+37,cheer,menyoraki / menghibur,english
+38,claim,mengklaim / menuntut,english
+39,collect,mengumpulkan,english
+40,combine,menggabungkan,english
+41,command,memerintah / perintah,english
+42,communicate,berkomunikasi,english
+43,compare,membandingkan,english
+44,compete,bersaing / berkompetisi,english
+45,complain,mengeluh / memprotes,english
+46,complete,melengkapi / menyelesaikan / lengkap,english
+47,confirm,mengonfirmasi / memastikan,english
+48,connect,menghubungkan,english
+49,consider,mempertimbangkan,english
+50,consist,terdiri dari,english
+51,contain,mengandung / berisi,english
+52,continue,melanjutkan,english
+53,contribute,berkontribusi / menyumbang,english
+54,control,mengendalikan / mengontrol,english
+55,convert,mengubah / mengonversi,english
+56,convince,meyakinkan,english
+57,create,menciptakan / membuat,english
+58,damage,merusak / kerusakan,english
+59,deal,berurusan / kesepakatan,english
+60,debate,berdebat / debat,english
+61,decide,memutuskan,english
+62,declare,menyatakan / mendeklarasikan,english
+63,decline,menolak / menurun,english
+64,decorate,menghias / mendekorasi,english
+65,decrease,menurun / mengurangi,english
+66,defeat,mengalahkan / kekalahan,english
+67,defend,mempertahankan / membela,english
+68,define,mendefinisikan,english
+69,delay,menunda / penundaan,english
+70,deliver,mengirimkan / menyampaikan,english
+71,demand,menuntut / permintaan,english
+72,deny,menyangkal / menolak,english
+73,depend,bergantung / tergantung,english
+74,describe,gambarkan / mendeskripsikan,english
+75,deserve,layak / pantas menerima,english
+76,destroy,menghancurkan,english
+77,determine,menentukan / memastikan,english
+78,develop,mengembangkan,english
+79,disappear,menghilang,english
+80,discover,menemukan (hal baru),english
+81,discuss,mendiskusikan / membahas,english
+82,dislike,tidak menyukai,english
+83,divide,membagi,english
+84,doubt,meragukan / keraguan,english
+85,drop,jatuhkan / menjatuhkan / tetesan,english
+86,earn,menghasilkan (uang/pujian),english
+87,encourage,mendorong / menyemangati,english
+88,engage,melibatkan / bertunangan,english
+89,enhance,meningkatkan / mempertinggi,english
+90,enjoy,menikmati,english
+91,ensure,memastikan,english
+92,entertain,menghibur,english
+93,establish,mendirikan / menetapkan,english
+94,examine,memeriksa / menguji,english
+95,exist,ada / eksis,english
+96,expand,memperluas / berkembang,english
+97,expect,mengharapkan / mengira,english
+98,explain,menjelaskan,english
+99,explore,menjelajahi / mengeksplorasi,english
+100,express,mengekspresikan / mengungkapkan / cepat,english
+101,extend,memperpanjang / memperluas,english
+102,face,menghadapi / wajah,english
+103,fail,gagal,english
+104,fear,takut / mengkhawatirkan,english
+105,fit,cocok / pas / sehat bugar,english
+106,fix,memperbaiki / menetapkan,english
+107,follow,mengikuti,english
+108,forgive,memaafkan,english
+109,freeze,membeku / membekukan,english
+110,fulfill,memenuhi / mewujudkan,english
+111,gain,mendapatkan / memperoleh,english
+112,gather,mengumpulkan / berkumpul,english
+113,gaze,menatap / pandangan,english
+114,glance,melirik / lirikan,english
+115,govern,memerintah / mengatur negara,english
+116,grab,meraih / mengambil dengan cepat,english
+117,greet,menyapa / menyambut,english
+118,guarantee,menjamin / garansi,english
+119,guess,menebak / tebakan,english
+120,guide,membimbing / panduan / pemandu,english
+121,handle,menangani / gagang,english
+122,happen,terjadi,english
+123,harm,membahayakan / merugikan,english
+124,hesitate,ragu-ragu / bimbang,english
+125,hide,menyembunyikan / bersembunyi,english
+126,hire,menyewa / mempekerjakan,english
+127,hope,berharap / harapan,english
+128,hunt,berburu,english
+129,hurry,terburu-buru,english
+130,identify,mengidentifikasi / mengenali,english
+131,ignore,mengabaikan / acuh,english
+132,illustrate,mengilustrasikan / menggambarkan,english
+133,imagine,membayangkan,english
+134,imply,menyiratkan / secara tidak langsung,english
+135,import,mengimpor,english
+136,impress,mengesankan / mengagumkan,english
+137,improve,meningkatkan / membaik,english
+138,include,termasuk / memasukkan,english
+139,increase,meningkat / menambah,english
+140,indicate,menunjukkan / mengindikasikan,english
+141,influence,mempengaruhi / pengaruh,english
+142,inform,menginformasikan / memberi tahu,english
+143,inject,menyuntikkan,english
+144,injure,melukai / mencederai,english
+145,insist,bersikeras / menegaskan,english
+146,inspire,menginspirasi,english
+147,install,memasang / menginstal,english
+148,intend,bermaksud / berniat,english
+149,interfere,mencampuri / mengganggu,english
+150,interrupt,menginterupsi / menyela,english
+151,introduce,memperkenalkan,english
+152,invent,menciptakan / menemukan (alat baru),english
+153,invest,berinvestasi,english
+154,investigate,menyelidiki / menginvestigasi,english
+155,invite,mengundang,english
+156,involve,melibatkan,english
+157,join,bergabung / ikut serta,english
+158,judge,menilai / hakim,english
+159,justify,membenarkan / menjustifikasi,english
+160,keep,menjaga / menyimpan / tetap,english
+161,knock,mengetuk,english
+162,lack,kekurangan / ketiadaan,english
+163,last,bertahan / terakhir,english
+164,laugh,tertawa,english
+165,launch,meluncurkan / memulai,english
+166,lead,memimpin / mengarahkan,english
+167,lean,bersandar / miring / ramping,english
+168,lend,meminjamkan,english
+169,limit,membatas / batas,english
+170,link,menghubungkan / tautan,english
+171,lock,mengunci / gembok,english
+172,maintain,mempertahankan / merawat / memelihara,english
+173,manage,mengelola / mengatur / berhasil melakukan,english
+174,manufacture,memproduksi (pabrik),english
+175,match,mencocokkan / pertandingan,english
+176,matter,berarti / masalah / zat,english
+177,mean,berarti / bermaksud / jahat,english
+178,mention,menyebutkan,english
+179,mind,keberatan / pikiran / menjaga,english
+180,miss,merindukan / melewatkan,english
+181,mix,mencampur,english
+182,modify,memodifikasi / mengubah sedikit,english
+183,monitor,memantau / layar monitor,english
+184,mount,mendaki / memasang / gunung,english
+185,multiply,mengalikan / berkembang biak,english
+186,notice,memperhatikan / pemberitahuan,english
+187,obtain,memperoleh / mendapatkan,english
+188,occur,terjadi / terpikirkan,english
+189,offer,menawarkan / tawaran,english
+190,operate,mengoperasikan / mengoperasi,english
+191,oppose,menentang / melawan,english
+192,organize,mengorganisasi / mengatur,english
+193,overcome,mengatasi / menaklukkan,english
+194,owe,berutang,english
+195,own,memiliki / sendiri,english
+196,participate,berpartisipasi / ikut serta,english
+197,pause,jeda / berhenti sejenak,english
+198,perform,menampilkan / melakukan tugas,english
+199,permit,mengizinkan / surat izin,english
+200,persuade,membujuk / meyakinkan,english
+201,plant,menanam / tanaman / pabrik,english
+202,possess,memiliki / mempunyai,english
+203,predict,memprediksi / meramal,english
+204,prefer,lebih menyukai / memilih,english
+205,prepare,menyiapkan / bersiap,english
+206,prevent,mencegah,english
+207,produce,menghasilkan / memproduksi,english
+208,progress,maju / kemajuan,english
+209,prohibit,melarang,english
+210,promise,berjanji / janji,english
+211,promote,mempromosikan / menaikkan jabatan,english
+212,propose,mengusulkan / melamar,english
+213,protect,melindungi,english
+214,protest,memprotes / unjuk rasa,english
+215,provide,menyediakan / memberikan,english
+216,publish,menerbitkan / mempublikasikan,english
+217,pull,menarik,english
+218,punish,menghukum,english
+219,purchase,membeli / pembelian,english
+220,pursue,mengejar / menekuni (karier),english
+221,push,mendorong,english
+222,qualify,memenuhi syarat / lolos kualifikasi,english
+223,quit,berhenti / keluar,english
+224,raise,mengangkat / menaikkan / membesarkan anak,english
+225,reach,menjangkau / mencapai,english
+226,realize,menyadari / mewujudkan,english
+227,ability,kemampuan / kesanggupan,english
+228,absence,absen / ketidakhadiran,english
+229,accident,kecelakaan / kebetulan,english
+230,account,akun / rekening / laporan,english
+231,activity,aktivitas / kegiatan,english
+232,advantage,keuntungan / kelebihan,english
+233,adventure,petualangan,english
+234,advice,nasihat / saran,english
+235,affair,urusan / masalah perselingkuhan,english
+236,agency,agensi / perwakilan / lembaga,english
+237,agreement,perjanjian / persetujuan,english
+238,agriculture,pertanian,english
+239,aim,tujuan / sasaran / membidik,english
+240,amount,jumlah / total,english
+241,anxiety,kecemasan / ketakutan,english
+242,appearance,penampilan / kemunculan,english
+243,application,aplikasi / lamaran / penerapan,english
+244,appointment,janji temu / penunjukan jabatan,english
+245,approval,persetujuan / restu,english
+246,argument,argumen / alasan / perdebatan,english
+247,arrangement,pengaturan / susunan,english
+248,article,artikel / barang / pasal,english
+249,aspect,aspek / segi,english
+250,assistance,bantuan / pendampingan,english
+251,association,asosiasi / perkumpulan,english
+252,assumption,asumsi / dugaan,english
+253,atmosphere,atmosfer / suasana,english
+254,attitude,sikap / perilaku,english
+255,audience,hadirin / penonton / audiens,english
+256,author,penulis / pencipta,english
+257,authority,wewenang / otoritas / pakar,english
+258,average,rata-rata,english
+259,awareness,kesadaran / kepedulian,english
+260,baggage,bagasi / barang bawaan,english
+261,balance,keseimbangan / sisa saldo,english
+262,bargain,tawar-menawar / kesepakatan murah,english
+263,barrier,hambatan / penghalang,english
+264,behavior,perilaku / tingkah laku,english
+265,belief,kepercayaan / keyakinan,english
+266,benefit,manfaat / keuntungan,english
+267,blanket,selimut,english
+268,boundary,batas / perbatasan,english
+269,branch,cabang / ranting,english
+270,brand,merek / cap,english
+271,bravery,keberanian,english
+272,breath,napas,english
+273,budget,anggaran dana,english
+274,burden,beban,english
+275,business,bisnis / urusan,english
+276,campaign,kampanye,english
+277,candidate,kandidat / calon,english
+278,capacity,kapasitas / daya tampung,english
+279,capital,modal / ibu kota / huruf besar,english
+280,career,karier,english
+281,celebration,merayaan / pesta,english
+282,century,abad,english
+283,ceremony,upacara,english
+284,challenge,tantangan / menantang,english
+285,champion,juara / pemenang,english
+286,chapter,bab (buku) / bagian,english
+287,charity,amal / sedekah / lembaga swadaya,english
+288,charm,pesona / jimat,english
+289,chemical,bahan kimia / kimia,english
+290,choice,pilihan,english
+291,circumstance,keadaan / situasi,english
+292,citizen,warga negara / penduduk,english
+293,civilization,peradaban,english
+294,climate,iklim / kondisi,english
+295,coal,batu bara,english
+296,code,kode / sandi,english
+297,colleague,rekan kerja / sejawat,english
+298,collection,koleksi / pengumpulan,english
+299,combination,kombinasi / gabungan,english
+300,comfort,kenyamanan / menghibur,english
+301,commerce,perdagangan / perniagaan,english
+302,committee,komite / panitia,english
+303,communication,komunikasi,english
+304,community,komunitas / masyarakat local,english
+305,companion,teman setia / pendamping,english
+306,company,perusahaan / rombongan / ditemani,english
+307,comparison,perbandingan,english
+308,competition,kompetisi / persaingan,english
+309,complaint,keluhan / aduan,english
+310,component,komponen / bagian,english
+311,concept,konsep / gagasan,english
+312,concern,kekhawatiran / kepedulian,english
+313,conclusion,kesimpulan,english
+314,condition,kondisi / syarat,english
+315,conduct,perilaku / pelaksanaan / memimpin,english
+316,confidence,kepercayaan diri / keyakinan,english
+317,conflict,konflik / pertentangan,english
+318,confusion,kebingungan,english
+319,connection,koneksi / hubungan,english
+320,conscience,hati nurani,english
+321,consequence,konsekuensi / akibat,english
+322,consideration,pertimbangan,english
+323,consumer,konsumen / pemakai,english
+324,contact,kontak / hubungan / menghubungi,english
+325,content,konten / isi / puas,english
+326,contest,kontes / perlombaan,english
+327,continent,benua,english
+328,contract,kontrak / perjanjian kerja,english
+329,contribution,kontribusi / sumbangan,english
+330,conversation,percakapan / obrolan,english
+331,convinced,yakin,english
+332,core,inti / pusat,english
+333,corporate,perusahaan / korporat,english
+334,costume,kostum / pakaian adat,english
+335,cottage,pondok / pondokan,english
+336,council,dewan / majelis,english
+337,county,wilayah / kabupaten,english
+338,courage,keberanian,english
+339,course,kursus / mata kuliah / arah,english
+340,court,pengadilan / lapangan olahraga,english
+341,craft,kerajinan / keahlian / wahana,english
+342,creation,ciptaan / pembuatan,english
+343,creature,makhluk,english
+344,credit,kredit / pujian / nilai mata kuliah,english
+345,crew,kru / awak kapal / tim kerja,english
+346,crime,kejahatan / kriminalitas,english
+347,crisis,krisis,english
+348,criticism,kritik / kecaman,english
+349,crop,hasil panen / memotong gambar,english
+350,crowd,kerumunan / keramaian,english
+351,culture,budaya / kebudayaan,english
+352,cure,obat / penyembuhan,english
+353,curiosity,rasa ingin tahu,english
+354,currency,mata uang,english
+355,current,arus / aliran / saat ini,english
+356,custom,adat istiadat / kebiasaan / pabean,english
+357,danger,bahaya,english
+358,dawn,fajar / subuh,english
+359,debt,utang,english
+360,decade,dekade / dasawarsa,english
+361,decay,pembusukan / kerusakan gigi,english
+362,decision,keputusan,english
+363,declaration,deklarasi / pernyataan resmi,english
+364,decoration,dekorasi / hiasan,english
+365,deed,perbuatan / akta tanah,english
+366,defence,pertahanan / pembelaan,english
+367,definition,definisi / pengertian,english
+368,degree,gelar / derajat / tingkat,english
+369,delight,kegembiraan / kesenangan,english
+370,delivery,pengiriman / proses melahirkan,english
+371,department,departemen / jurusan kuliah,english
+372,departure,keberangkatan,english
+373,depth,kedalaman,english
+374,accurate,akurat / tepat,english
+375,additional,tambahan / ekstra,english
+376,advanced,lanjutan / tingkat lanjut / maju,english
+377,alive,hidup / bernyawa,english
+378,alone,sendiri / sendirian,english
+379,ancient,kuno / purbakala,english
+380,anxious,cemas / gelisah,english
+381,apparent,nyata / jelas terlihat,english
+382,artificial,buatan / tiruan,english
+383,ashamed,malu (karena berbuat salah),english
+384,automatic,otomatis,english
+385,available,tersedia / ada,english
+386,aware,sadar / tahu / peduli,english
+387,awful,mengerikan / buruk sekali,english
+388,basic,dasar / pokok,english
+389,bitter,pahit / getir,english
+390,blank,kosong,english
+391,blind,buta,english
+392,bold,berani / tebal (huruf),english
+393,bored,bosan,english
+394,boring,membosankan,english
+395,brave,berani,english
+396,brief,singkat / pendek,english
+397,bright,terang / cerdas,english
+398,broad,luas / lebar,english
+399,busy,sibuk / ramai,english
+400,calm,tenang / adem,english
+401,capable,mampu / cakap / sanggup,english
+402,careful,hati-hati / cermat,english
+403,careless,ceroboh / lalai,english
+404,certain,pasti / tentu / tertentu,english
+405,cheap,murah,english
+406,cheerful,ceria / riang,english
+407,civil,sipil / madani,english
+408,clear,jelas / bersih / jernih,english
+409,clever,pintar / cerdik,english
+410,close,dekat / erat / menutup,english
+411,comfortable,nyaman / enak,english
+412,common,umum / biasa / awam,english
+413,competitive,kompetitif / bersaing,english
+414,complex,rumit / kompleks,english
+415,confident,percaya diri / yakin,english
+416,conscious,sadar / siuman,english
+417,constant,konstan / terus-menerus,english
+418,convenient,praktis / nyaman / cocok,english
+419,correct,benar / membetulkan,english
+420,crazy,gila,english
+421,creative,kreatif,english
+422,critical,kritis / genting / parah,english
+423,cruel,kejam / bengis,english
+424,cultural,budaya / kultural,english
+425,curious,penasaran / ingin tahu,english
+426,daily,harian / setiap hari,english
+427,dangerous,berbahaya,english
+428,dark,gelap / tua (warna),english
+429,dead,mati / meninggal,english
+430,dear,sayang / terhormat / mahal,english
+431,deep,dalam / mendalam,english
+432,definite,pasti / jelas / tentu,english
+433,deliberate,sengaja / direncanakan,english
+434,delicate,halus / rapuh / rumit,english
+435,delicious,lezat / enak,english
+436,delighted,sangat gembira / senang,english
+437,dense,padat / lebat / pekat,english
+438,dependent,tergantung / bergantung,english
+439,desperate,putus asa / nekat,english
+440,detailed,rinci / detail,english
+441,different,berbeda,english
+442,difficult,sulit / sukar,english
+443,digital,digital,english
+444,direct,langsung / menyutradarai,english
+445,dirty,kotor,english
+446,disappointed,kecewa,english
+447,disastrous,bencana / membawa sial,english
+448,distant,jauh / renggang,english
+449,distinct,jelas / berbeda / nyata,english
+450,domestic,domestik / dalam negeri / rumah tangga,english
+451,double,ganda / dua kali lipat,english
+452,doubtful,ragu-ragu / mencurigakan,english
+453,dramatic,dramatis / dramatisir,english
+454,dry,kering / menjemur,english
+455,due,jatuh tempo / karena,english
+456,dull,membosankan / kusam / tumpul,english
+457,eager,asyik / bersemangat / mendamba,english
+458,early,awal / lebih cepat / dini,english
+459,earnest,bersungguh-sungguh / serius,english
+460,easy,mudah / gampang,english
+461,economic,ekonomi / berkaitan ekonomi,english
+462,educational,pendidikan / edukatif,english
+463,effective,efektif / mempan,english
+464,efficient,efisien / hemat,english
+465,elderly,tua / lansia,english
+466,electrical,listrik / berkaitan listrik,english
+467,electronic,elektronik,english
+468,elegant,elegan / luwes / anggun,english
+469,elementary,dasar / SD,english
+470,embarrassed,malu (karena canggung/salah tingkah),english
+471,emergency,darurat / gawat,english
+472,emotional,emosional / penuh emosi,english
+473,empty,kosong / mengosongkan,english
+474,endless,tanpa akhir / abadi,english
+475,energetic,energik / penuh energi,english
+476,enormous,sangat besar / mahabesar,english
+477,entire,seluruh / segenap,english
+478,environmental,lingkungan,english
+479,equal,sama / setara,english
+480,essential,penting / mendasar / esensial,english
+481,exact,tepat / persis,english
+482,excellent,unggul / bagus sekali,english
+483,exceptional,luar biasa / pengecualian,english
+484,excessive,berlebihan,english
+485,excited,gembira / bersemangat,english
+486,exciting,mengasyikkan / mendebarkan,english
+487,exclusive,eksklusif / khusus,english
+488,exotic,eksotis / aneh tapi menarik,english
+489,expensive,mahal,english
+490,experienced,berpengalaman,english
+491,experimental,eksperimental / percobaan,english
+492,expert,ahli / pakar,english
+493,explicit,eksplisit / jelas gamblang,english
+494,external,eksternal / luar,english
+495,extra,ekstra / tambahan,english
+496,extraordinary,luar biasa / menakjubkan,english
+497,extreme,ekstrem / keterlaluan,english
+498,although,meskipun / walaupun,english
+499,however,namun / bagaimanapun,english
+500,therefore,oleh karena itu / jadi,english
+501,meanwhile,sementara itu / sambil,english
+502,otherwise,jika tidak / sebaliknya,english
+503,furthermore,lagi pula / selain itu,english
+504,instead,malah / alih-alih / sebagai gantinya,english
+505,unless,kecuali jika / kalau tidak,english
+506,besides,selain itu / di samping,english
+507,despite,meskipun / walaupun,english
+508,recommend,merekomendasikan / menyarankan,english
+509,suggest,menyarankan / mengusulkan,english
+510,request,meminta / memohon / permintaan,english
+511,remind,mengingatkan,english
+512,require,memerlukan / mewajibkan,english
+513,receive,menerima / mendapat,english
+514,reject,menolak / membuang,english
+515,accept,menerima / menyetujui,english
+516,deadline,tenggat waktu / batas waktu,english
+517,schedule,jadwal / menjadwalkan,english
+518,experience,pengalaman / mengalami,english
+519,project,proyek / rencana / memproyeksikan,english
+520,task,tugas / pekerjaan,english
+521,purpose,tujuan / maksud,english
+522,goal,tujuan / gol / sasaran,english
+523,result,hasil / akibat,english
+524,process,proses / memproses,english
+525,method,metode / cara,english
+526,opinion,pendapat / opini,english
+527,situation,situasi / keadaan,english
+528,opportunity,kesempatan / peluang,english
+529,possibility,kemungkinan,english
+530,direction,arah / petunjuk,english
+531,permission,izin / perkenanan,english
+532,solution,solusi / penyelesaian,english
+533,problem,masalah,english
+534,important,penting,english
+535,necessary,perlu / harus ada,english
+536,useful,berguna / bermanfaat,english
+537,useless,tidak berguna / sia-sia,english
+538,perfect,sempurna,english
+539,impossible,mustahil / tidak mungkin,english
+540,possible,mungkin / bisa terjadi,english
+541,serious,serius / gawat,english
+542,general,umum / menyeluruh,english
+543,specific,spesifik / khusus / tertentu,english
+544,relationship,hubungan / relasi,english
+545,discussion,diskusi / pembahasan,english
+546,disagreement,ketidaksetujuan / perselisihan,english
+547,secret,rahasia,english
+548,attention,perhatian,english
+549,exclude,mengecualikan / mengeluarkan,english
+550,reduce,mengurangi / menurunkan,english
+551,replace,menggantikan / menukar,english
+552,remove,menghapus / menghilangkan / memindahkan,english
+553,support,mendukung / bantuan,english
+554,knowledge,pengetahuan / wawasan,english
+555,information,informasi / keterangan,english
+556,technology,teknologi,english
+557,environment,lingkungan / suasana,english
+558,society,masyarakat / sosial,english
+559,government,pemerintah,english
+560,education,pendidikan,english
+561,system,sistem / susunan,english
+562,reliable,andal / dapat dipercaya,english
+563,suitable,cocok / sesuai,english
+564,valuable,berharga / bernilai,english
+565,rare,jarang / langka,english
+566,frequent,sering / kerap,english
+567,temporary,sementara,english
+568,permanent,permanen / tetap,english
+569,strategy,strategi / siasat,english
+570,performance,performa / kinerja / pertunjukan,english
+571,disadvantage,kerugian / kelemahan,english
+572,impact,dampak / pengaruh kuat,english
+573,according to,menurut / berdasarkan,english
+574,in order to,agar / supaya / untuk,english
+575,so that,sehingga / supaya,english
+576,as well as,serta / dan juga,english
+577,instead of,daripada / alih-alih,english
+578,regardless of,terlepas dari / tanpa memandang,english
+579,depend on,bergantung pada,english
+580,focus on,fokus pada / memusatkan pada,english
+581,deal with,menangani / menghadapi,english
+582,lead to,menyebabkan / mengarah pada,english
+583,probably,kemungkinan besar / barangkali,english
+584,definitely,pasti / tentu saja,english
+585,completely,sepenuhnya / sama sekali,english
+586,extremely,sangat / luar biasa,english
+587,especially,terutama / khususnya,english
+588,particularly,khususnya / secara khusus,english
+589,gradually,secara bertahap / lambat laun,english
+590,suddenly,tiba-tiba / mendadak,english
+591,immediately,segera / langsung,english
+592,recently,baru-baru ini / akhir-akhir ini,english
+593,recognize,mengenali / mengakui,english
+594,structure,struktur / susunan,english
+595,category,kategori / golongan,english
+596,industry,industri / bidang usaha,english
+597,factory,pabrik,english
+598,organization,organisasi / lembaga,english
+599,previous,sebelumnya,english
+600,following,berikutnya / sesudah,english
+601,similar,mirip / serupa,english
+602,various,berbagai / beragam,english
+603,multiple,beberapa / ganda / banyak,english
+604,individual,individu / perorangan,english
+605,private,pribadi / swasta,english
+606,public,publik / umum,english
+607,official,resmi / petugas resmi,english
+608,throughout,di seluruh / sepanjang,english
+609,against,melawan / menentang / bersandar pada,english
+610,towards,menuju / terhadap,english
+611,upon,atas / segera setelah,english
+612,within,di dalam / dalam jangka waktu,english
+613,without,tanpa,english
+614,beyond,di luar / melampaui,english
+615,among,di antara (banyak objek),english
+616,between,di antara (dua objek),english
+617,actually,sebenarnya / betulkah,english
+618,basically,pada dasarnya / intinya,english
+619,honestly,sejujurnya / jujur saja,english
+620,absolutely,mutlak / tentu saja / sama sekali,english
+621,seriously,secara serius / sungguh-sungguh,english
+622,exactly,tepat sekali / persis,english
+623,apparently,rupanya / tampaknya,english
+624,obviously,secara jelas / sudah pasti,english
+625,qualification,kualifikasi / keahlian,english
+626,skill,keterampilan / keahlian,english
+627,talent,bakat,english
+628,knowledgeable,berwawasan luas / berpengetahuan,english
+629,competent,kompeten / ahli di bidangnya,english
+630,potential,potensial / potensi,english
+631,solve,memecahkan (masalah) / menyelesaikan,english
+632,resolve,menyelesaikan / menuntaskan (konflik/isu),english
+633,analyze,menganalisis,english
+634,evaluate,mengevaluasi / menilai,english
+635,motivate,memotivasi / mendorong,english
+636,inspiration,inspirasi,english
+637,ambition,ambisi / cita-cita,english
+638,obstacle,hambatan / rintangan,english
+639,difficulty,kesulitan / kesukaran,english
+640,factor,faktor / unsur,english
+641,effect,efek / akibat,english
+642,urgent,mendesak / urgen / darurat,english
+643,crucial,sangat penting / krusial,english
+644,significant,signifikan / berarti / penting,english
+645,minor,kecil / kurang penting,english
+646,major,besar / utama / penting,english
+647,primary,utama / primer,english
+648,secondary,sekunder / nomor dua,english
+649,ultimate,terakhir / puncak / pamungkas,english
+650,demonstrate,mendemonstrasikan / menunjukkan dengan jelas,english
+651,calculate,menghitung / mengkalkulasi,english
+652,estimate,memperkirakan / mengestimasi,english
+653,measure,mengukur / ukuran,english
+654,evidence,bukti / kesaksian,english
+655,source,sumber / asal-muasal,english
+656,resource,sumber daya,english
+657,theory,teori,english
+658,principle,prinsip / asas,english
+659,context,konteks / latar belakang situasi,english
+660,perspective,perspektif / sudut pandang,english
+661,feature,fitur / ciri khas / karakteristik,english
+662,precise,presisi / saksama / tepat,english
+663,vague,samar / tidak jelas / kabur,english
+664,obvious,jelas / nyata / ketara,english
+665,visible,terlihat / dapat dilihat,english
+666,invisible,tidak terlihat / gaib,english
+667,manual,manual / menggunakan tangan,english
+668,technical,teknis,english
+669,collaborate,berkolaborasi / bekerja sama,english
+670,coordinate,mengoordinasikan / menyelaraskan,english
+671,negotiate,bernegosiasi / berunding,english
+672,distribute,mendistribusikan / membagikan,english
+673,advertise,mengiklankan / mempromosikan,english
+674,additionally,sebagai tambahan / selain itu,english
+675,consequently,sebagai akibatnya / karenanya,english
+676,simultaneously,secara serentak / bersamaan,english
+677,alternatively,sebagai alternatif / pilihan lain,english
+678,specifically,secara spesifik / khususnya,english
+679,fundamentally,pada dasarnya / secara mendasar,english
+680,essentially,pada intinya / esensinya,english
+681,primarily,terutama / pada utamanya,english
+682,ultimately,pada akhirnya / puncaknya,english
+683,efficiency,efisiensi / ketepatan gunaan,english
+684,productivity,produktivitas / hasil kerja,english
+685,quality,kualitas / mutu,english
+686,quantity,kuantitas / jumlah,english
+687,objective,tujuan / sasaran / objektif,english
+688,postpone,menunda,english
+689,resume,melanjutkan kembali / ringkasan,english
+690,submit,menyerahkan / mengumpulkan,english
+691,document,dokumen / berkas,english
+692,policy,kebijakan / aturan dasar,english
+693,procedure,prosedur / tata cara,english
+694,regulation,regulasi / peraturan,english
+695,requirement,persyaratan / kebutuhan,english
+696,standard,standar / baku,english
+697,guideline,panduan / pedoman,english
+698,instruction,instruksi / petunjuk,english
+699,reference,referensi / acuan,english
+700,valid,sah / valid / berlaku,english
+701,invalid,tidak sah / tidak valid,english
+702,incomplete,tidak lengkap / belum selesai,english
+703,pending,tertunda / masih diproses,english
+704,approved,disetujui,english
+705,rejected,ditolak,english
+706,optional,opsional / pilihan,english
+707,mandatory,wajib / fardu,english
+708,infer,menyimpulkan,english
+709,deduce,menyimpulkan / mengambil kesimpulan,english
+710,conclude,menyimpulkan / mengakhiri,english
+711,summarize,merangkum / meringkas,english
+712,outline,menggarisbawahi / membuat kerangka,english
+713,emphasize,menekankan / menitikberatkan,english
+714,stress,menekankan / stres / tekanan,english
+715,clarify,mengklarifikasi / memperjelas,english
+716,verify,memverifikasi / membuktikan kebenaran,english
+717,optimize,mengoptimalkan / memaksimalkan efisiensi,english
+718,maximize,memaksimalkan / memperbesar sebanyak mungkin,english
+719,minimize,meminimalkan / memperkecil sebanyak mungkin,english
+720,sustain,mempertahankan / menjaga keberlanjutan,english
+721,implement,mengimplementasikan / melaksanakan,english
+722,execute,mengeksekusi / menjalankan (tugas/rencana),english
+723,integrate,mengintegrasikan / menyatukan,english
+724,framework,kerangka kerja / bagan sistem,english
+725,methodology,metodologi / tata cara ilmiah,english
+726,infrastructure,infrastruktur / sarana prasarana,english
+727,innovative,inovatif,english
+728,innovation,inovasi / pembaruan,english
+729,alternative,alternatif / pilihan lain,english
+730,feedback,umpan balik / masukan,english
+731,evaluation,evaluasi / penilaian,english
+732,comprehensive,komprehensif / menyeluruh / luas,english
+733,productive,produktif / menghasilkan banyak,english
+734,sustainable,berkelanjutan / lestari,english
+735,flexible,fleksibel / luwes,english
+736,stable,stabil / mantap / tidak berubah-ubah,english
+737,unstable,tidak stabil / labil,english
+738,prioritize,memprioritaskan / mengutamakan,english
+739,anticipate,mengantisipasi / mengharapkan,english
+740,proactive,proaktif / mengambil inisiatif lebih awal,english
+741,reactive,reaktif / merespons setelah kejadian,english
+742,subjective,subjektif / berdasarkan selera pribadi,english
+743,bias,bias / prasangka / condong sebelah,english
+744,neutral,netral / tidak memihak,english
+745,nevertheless,namun demikian / meskipun begitu,english
+746,nonetheless,meskipun demikian / namun,english
+747,whereas,padahal / sedangkan,english
+748,whereby,dengan mana / yang dengan cara itu,english
+749,hence,oleh karena itu / karenanya,english
+750,thus,jadi / dengan demikian,english
+751,unlike,tidak seperti / berbeda dengan,english
+752,finance,keuangan / mendanai,english
+753,revenue,pendapatan / penerimaan negara/perusahaan,english
+754,expense,pengeluaran / biaya,english
+755,investment,investasi / penanaman modal,english
+756,profit,keuntungan / laba,english
+757,loss,kerugian / kehilangan,english
+758,transaction,transaksi,english
+759,commercial,komersial / bernilai dagang,english
+760,economy,ekonomi / perekonomian,english
+761,wealth,kekayaan / harta benda,english
+762,ecology,ekologi / ilmu lingkungan,english
+763,nature,alam / sifat dasar,english
+764,science,sains / ilmu pengetahuan,english
+765,evolution,evolusi / perkembangan lambat,english
+766,organism,organisme / makhluk hidup,english
+767,species,spesies / jenis,english
+768,substance,zat / substansi / bahan,english
+769,element,elemen / unsur,english
+770,construct,membangun / mengonstruksi,english
+771,demolish,merobohkan / meruntuhkan,english
+772,generate,menghasilkan / membangkitkan,english
+773,transform,mengubah / mentransformasikan,english
+774,substitute,menggantikan / menyubstitusi,english
+775,abrupt,tiba-tiba / mendadak,english
+776,gradual,bertahap / sedikit demi sedikit,english
+777,sudden,mendadak / sekonyong-konyong,english
+778,rapid,cepat / pesat,english
+779,swift,cepat / tangkas,english
+780,delayed,tertunda / terlambat,english
+781,simultaneous,serentak / bersamaan,english
+782,sequential,berurutan / berurutan secara logis,english
+783,chronological,kronologis / sesuai urutan waktu,english
+784,random,acak / sembarangan,english
+785,majority,mayoritas / sebagian besar,english
+786,minority,minoritas / sebagian kecil,english
+787,plurality,pluralitas / jumlah terbanyak,english
+788,fraction,fraksi / pecahan / bagian kecil,english
+789,proportion,proporsi / perbandingan bagian,english
+790,percentage,persentase,english
+791,ratio,rasio / perbandingan angka,english
+792,segment,segmen / bagian / potongan,english
+793,sector,sektor / bidang,english
+794,division,divisi / pembagian / bagian,english
+795,software,perangkat lunak,english
+796,hardware,perangkat keras,english
+797,network,jaringan,english
+798,security,keamanan,english
+799,privacy,privasi / keleluasaan pribadi,english
+800,database,basis data / database,english
+801,interface,antarmuka / interface,english
+802,algorithm,algoritma / urutan logis,english
+803,device,perangkat / alat,english
+804,perception,persepsi / tanggapan,english
+805,cognition,kognisi / pemahaman intelektual,english
+806,insight,wawasan / pemahaman mendalam,english
+807,intuition,intuition / bisikan hati,english
+808,empathy,empati / keterikatan emosi,english
+809,sympathy,simpati / rasa iba,english
+810,motivation,motivasi / dorongan,english
+811,frustration,frustrasi / rasa kecewa,english
+812,validate,mengesahkan / memvalidasi,english
+813,contradict,menyanggah / bertentangan dengan,english
+814,speculate,berspekulasi / menduga-duga,english
+815,hypothesize,berhipotesis / membuat dugaan awal,english
+816,synthesize,mensintesis / memadukan,english
+817,internal,internal / bagian dalam,english
+818,lateral,lateral / menyamping,english
+819,vertical,vertikal / tegak lurus,english
+820,horizontal,horizontal / mendatar,english
+821,marginal,marginal / pinggiran / kecil,english
+822,peripheral,perifer / bagian tepi,english
+823,central,sentral / pusat,english
+824,adjacent,berdekatan / berdampingan,english
+825,attribute,atribut / sifat / karakteristik,english
+826,property,properti / hak milik / sifat zat,english
+827,classification,klasifikasi / pengelompokan,english
+828,criteria,kriteria / ukuran penilaian,english
+829,dimension,dimensi / ukuran,english
+830,spectrum,spektrum / rangkaian kesatuan,english
+831,workflow,alur kerja,english
+832,milestone,pencapaian penting / tonggak sejarah,english
+833,backlog,daftar urusan yang belum selesai,english
+834,overview,gambaran umum / tinjauan,english
+835,outlook,pandangan / prospek masa depan,english
+836,outcome,hasil / dampak,english
+837,output,keluaran / hasil produksi,english
+838,input,masukan / data masukan,english
+839,accelerate,mempercepat / mengakselerasi,english
+840,decelerate,memperlambat,english
+841,accumulate,mengumpulkan / menimbun,english
+842,fluctuate,berfluktuasi / naik-turun tidak tetap,english
+843,stabilize,menstabilkan / menjadi stabil,english
+844,standardize,menstandardisasi / membakukan,english
+845,customize,menyesuaikan pilihan / mengkustomisasi,english
+846,abundant,berlimpah,english
+847,scarce,langka,english
+848,redundant,mubazir / berlebihan sampai tidak berguna,english
+849,deficient,kekurangan / tidak mencukupi,english
+850,dominant,dominan / paling berpengaruh,english
+851,submissive,tunduk / patuh,english
+852,assertive,tegas / bersikap yakin,english
+853,aggressive,agresif / menyerang,english
+854,passive,pasif,english
+855,mechanism,mekanisme / cara kerja sistem,english
+856,protocol,protokol / aturan resmi,english
+857,ecosystem,ekosistem,english
+858,architecture,arsitektur / struktur rancangan,english
+859,hierarchy,hierarki / tingkatan jabatan,english
+860,matrix,matriks / susunan bagan,english
+861,implication,implikasi / keterlibatan / dampak,english
+862,significance,signifikansi / arti penting,english
+863,validity,validitas / keabsahan,english
+864,reliability,reliabilitas / keandalan,english
+865,feasibility,kelayakan / kemungkinan keterlaksanaan,english
+866,sustainability,keberlanjutan,english
+867,effectiveness,efektivitas,english
+868,turnover,perputaran / omzet / pergantian karyawan,english
+869,liquidity,likuiditas / kemampuan memenuhi kewajiban keuangan,english
+870,solvency,solvabilitas / kemampuan membayar utang jangka panjang,english
+871,synergy,sinergi / kombinasi yang menguntungkan,english
+872,restructuring,restrukturisasi / penataan kembali struktur,english
+873,monopoly,monopoli / penguasaan tunggal pasar,english
+874,oligopoly,oligopoli / pasar dikuasai sedikit perusahaan,english
+875,subsidiary,anak perusahaan,english
+876,conglomerate,konglomerat / perusahaan raksasa lintas industri,english
+877,merger,penggabungan usaha / merger,english
+878,acquisition,akuisisi / pengambilalihan perusahaan,english
+879,diversification,diversifikasi / penganekaragaman produk/usaha,english
+880,liability,liabilitas / kewajiban keuangan / tanggung jawab hukum,english
+881,asset,aset / harta / kekayaan,english
+882,equity,ekuitas / modal sendiri / keadilan,english
+883,empirical,empiris / berdasarkan bukti nyata/pengalaman,english
+884,qualitative,kualitatif / berdasarkan mutu/sifat,english
+885,quantitative,kuantitatif / berdasarkan jumlah/angka,english
+886,variable,variabel / faktor yang dapat berubah,english
+887,correlation,korelasi / hubungan timbal balik,english
+888,causality,kausalitas / hubungan sebab-akibat,english
+889,prognosis,prognosis / ramalan perkembangan penyakit/kondisi,english
+890,diagnostic,diagnostik / cara mengidentifikasi masalah,english
+891,clandestine,rahasia / dilakukan secara diam-diam,english
+892,bureaucracy,birokrasi / sistem administrasi berbelit,english
+893,ubiquitous,ada di mana-mana / mahahadir,english
+894,scrupulous,teliti / cermat / penuh pertimbangan moral,english
+895,meticulous,sangat teliti / sangat cermat terhadap detail,english
+896,ambiguous,ambigu / bermakna ganda / tidak jelas,english
+897,implicit,implisit / tersirat,english
+898,coherent,koheren / berhubungan logis / menyatu,english
+899,incoherent,tidak koheren / kacau / tidak logis,english
+900,eloquent,fasih / pandai berbicara / ekspresif,english
+901,compliance,kepatuhan / ketaatan pada aturan,english
+902,governance,tata kelola / sistem pemerintahan/manajemen,english
+903,jurisdiction,yurisdiksi / wilayah kekuasaan hukum,english
+904,legislation,legislasi / undang-undang / pembuatan hukum,english
+905,litigation,litigasi / proses gugatan hukum di pengadilan,english
+906,arbitration,arbitrase / penyelesaian sengketa lewat pihak ketiga,english
+907,discrepancy,diskrepansi / ketidaksesuaian / selisih,english
+908,integrity,integritas / kejujuran dan keteguhan prinsip,english
+909,transparency,transparansi / keterbukaan,english
+910,accountability,akuntabilitas / pertanggungjawaban,english
+911,formulate,merumuskan / memformulasikan,english
+912,assimilate,mengasimilasikan / menyerap / membaurkan,english
+913,disseminate,menyebarluaskan / mendiseminasikan informasi,english
+914,consolidate,mengonsolidasikan / memperkuat / menyatukan,english
+915,monetize,memonetisasi / menghasilkan uang dari sesuatu,english
+916,viable,layak jalan / dapat hidup/berkembang,english
+917,feasible,layak / mungkin dilakukan,english
+918,lucrative,menguntungkan / menghasilkan banyak uang,english
+919,hazardous,berbahaya / berisiko tinggi,english
+920,resilient,tangguh / cepat pulih dari keterpurukan,english
+921,vulnerable,rentan / mudah terluka atau terserang,english
+922,volatile,mudah berubah / tidak stabil / bergejolak,english
+923,stringent,ketat / keras / mengikat aturan,english
+924,lenient,toleran / tidak kaku / murah hati,english
+925,paradigm,paradigma / pola pikir mendasar,english
+926,dogma,dogma / pokok ajaran yang tidak boleh dipertanyakan,english
+927,ideology,ideologi / sistem keyakinan,english
+928,doctrine,doktrin / ajaran resmi,english
+929,premise,premis / asumsi dasar,english
+930,inference,inferensi / kesimpulan logis,english
+931,deduction,deduksi / penarikan kesimpulan dari umum ke khusus,english
+932,induction,induksi / penarikan kesimpulan dari khusus ke umum,english
+933,fallacy,falasi / kekeliruan berpikir,english
+934,paradox,paradoks / pernyataan yang seolah bertentangan tapi nyata,english
+935,epistemology,epistemologi / teori ilmu pengetahuan,english
+936,existential,eksistensial / terkait keberadaan manusia,english
+937,pragmatic,pragmatis / mementingkan nilai praktis,english
+938,utilitarian,utilitarian / mementingkan asas manfaat,english
+939,skepticism,skeptisisme / paham ketidakpercayaan/keraguan,english
+940,rationalism,rasionalisme / paham keutamaan akal,english
+941,empiricism,empirisme / paham keutamaan pengalaman,english
+942,aesthetic,estetis / keindahan,english
+943,ethics,etika / moralitas,english
+944,logic,logika / penalaran,english
+945,altruism,altruisme / sifat mementingkan orang lain,english
+946,egocentric,egosentris / berpusat pada diri sendiri,english
+947,ethnocentric,etnosentris / mengagungkan budaya sendiri,english
+948,xenophobia,ksenofobia / ketakutan pada hal/orang asing,english
+949,segregation,segregasi / pemisahan kelompok/ras,english
+950,integration,integrasi / pembauran / penyatuan,english
+951,assimilation,asimilasi / peleburan budaya,english
+952,marginalization,marginalisasi / peminggiran masyarakat,english
+953,empowerment,pemberdayaan,english
+954,solidarity,solidaritas / rasa setia kawan,english
+955,nepotism,nepotisme / mementingkan kerabat sendiri,english
+956,cronyism,kronisme / mementingkan teman dekat,english
+957,favoritism,favoritisme / pilih kasih,english
+958,competency,kompetensi / kecakapan,english
+959,proficiency,kemahiran / keahlian tingkat lanjut,english
+960,credential,kredensial / bukti kualifikasi / surat mandat,english
+961,appraisal,penilaian / penaksiran kinerja/nilai,english
+962,remuneration,remunerasi / imbalan kerja / gaji,english
+963,severance,pesangon / pemutusan hubungan kerja,english
+964,probation,masa percobaan kerja,english
+965,felony,kejahatan berat,english
+966,misdemeanor,pelanggaran hukum ringan,english
+967,perjury,sumpah palsu kesaksian,english
+968,embezzlement,penggelapan uang / korupsi,english
+969,larceny,pencurian,english
+970,fraud,penipuan / kecurangan,english
+971,forgery,pemalsuan dokumen/tanda tangan,english
+972,prosecution,penuntutan hukum / pihak jaksa penuntut,english
+973,defense,pembelaan / pihak terdakwa,english
+974,verdict,putusan hakim / vonis,english
+975,topography,topografi / pemetaan bentuk permukaan bumi,english
+976,altitude,ketinggian di atas permukaan laut,english
+977,latitude,garis lintang,english
+978,longitude,garis bujur,english
+979,equator,khatulistiwa,english
+980,hemisphere,belahan bumi,english
+981,metropolitan,metropolitan / kota besar,english
+982,suburban,pinggiran kota,english
+983,rural,pedesaan,english
+984,urban,perkotaan,english
+985,anachronism,anakronisme / ketidaksesuaian waktu sejarah,english
+986,anomaly,anomali / penyimpangan dari normal,english
+987,antithesis,antitesis / lawan kata / pertentangan langsung,english
+988,epitome,perwujudan sempurna / contoh nyata,english
+989,facade,fasad / tampak depan bangunan / kepalsuan sikap,english
+990,nuance,nuansa / perbedaan halus pada makna/warna,english
+991,plethora,jumlah yang sangat berlebihan,english
+992,quintessential,perwujudan klasik / contoh paling murni,english
+993,salient,paling menonjol / paling penting,english
+994,catalyst,katalis / pemercepat perubahan,english
+995,byproduct,produk sampingan,english
+996,counterpart,rekan sejawat / pasangan imbangan,english
+997,milieu,lingkungan sosial / latar belakang masyarakat,english
+998,zenith,titik puncak / kejayaan,english
+999,nadir,titik terendah / keterpurukan,english
+1000,viscosity,kekentalan / viskositas cairan,english
+1001,velocity,kecepatan / kelajuan berarah,english
+1002,friction,gesekan / perselisihan,english
+1003,inertia,inersia / kelembaman,english
+1004,gravity,gravitasi / keseriusan situasi,english
+1005,trajectory,lintasan / arah perkembangan,english
+1006,magnitude,besaran / skala ukuran / tingkat pentingnya,english
+1007,resonance,resonansi / gema / keterikatan emosi,english
+1008,equilibrium,kesetimbangan / keseimbangan mantap,english
+1009,oscillation,osilasi / getaran maju-mundur,english
+1010,amplitude,amplitudo / simpangan terjauh,english
+1011,frequency,frekuensi / kekerapan,english
+1012,synthetic,sintetis / buatan,english
+1013,organic,organik / alami,english
+1014,collaboration,kolaborasi / kerja sama,english
+1015,facilitate,memfasilitasi / mempermudah,english
+1016,negotiation,negosiasi / perundingan,english
+1017,compromise,kompromi / kesepakatan damai,english
+1018,consensus,konsensus / kesepakatan bersama,english
+1019,reconciliation,rekonsiliasi / perdamaian kembali,english
+1020,mediation,mediasi / penengah sengketa,english
+1021,advocacy,advokasi / pembelaan / pendampingan,english
+1022,comprehend,memahami / mengerti secara menyeluruh,english
+1023,conceptualize,mengonseptualisasikan / membayangkan ide,english
+1024,rationalize,merasionalisasikan / mencari alasan logis,english
+1025,extrapolate,mengekstrapolasi / memperkirakan berdasarkan tren,english
+1026,scrutinize,memeriksa dengan sangat teliti,english
+1027,ascertain,memastikan / menentukan kebenaran,english
+1028,perceive,merasakan / menangkap arti / mengamati,english
+1029,parameter,parameter / batasan ukuran,english
+1030,specification,spesifikasi / rincian teknis,english
+1031,configuration,konfigurasi / pengaturan bagian,english
+1032,optimization,optimasi / pengoptimalan,english
+1033,standardization,standardisasi / pembakuan,english
+1034,conducive,kondusif / mendukung kelancaran,english
+1035,adverse,merugikan / buruk / berlawanan,english
+1036,pervasive,merembes ke mana-mana / menyebar luas,english
+1037,intrinsic,intrinsik / hakiki / mendasar dari dalam,english
+1038,extrinsic,ekstrinsik / berasal dari luar,english
+1039,holistic,holistik / menyeluruh,english
+1040,dogmatic,dogmatis / kaku mengikuti doktrin,english
+1041,systematic,sistematis / teratur menurut sistem,english
+1042,profitability,profitabilitas / kemampuan meraup untung,english
+1043,viability,kelayakan / kemampuan bertahan,english
+1044,aberrant,aberrant / sesat / menyimpang dari jalur normal,english
+1045,ablution,ablusi / ritual pembersihan diri / pembasuhan,english
+1046,abnegation,pengorbanan diri / penolakan hak atau kesenangan,english
+1047,abominate,sangat membenci / merasa muak terhadap,english
+1048,aboriginal,asli pribumi / penduduk asli sejak awal,english
+1049,abrasive,kasar / menyebabkan jengkel / mengikis,english
+1050,abridge,mempersingkat / merangkum tulisan tanpa buang inti,english
+1051,abrogate,membatalkan hukum / mencabut undang-undang resmi,english
+1052,abscond,melarikan diri secara diam-diam untuk menghindari hukum,english
+1053,absolution,pengampunan dosa atau kesalahan secara resmi,english
+1054,abstemious,bermatra / hemat dalam makan dan minum,english
+1055,abstruse,sulit dipahami / mendalam dan rumit artinya,english
+1056,accolade,penghargaan / pujian atas pencapaian tinggi,english
+1057,accouterment,perlengkapan / peralatan tambahan untuk aktivitas,english
+1058,accretion,pertumbuhan bertahap melalui penambahan lapisan,english
+1059,acerbic,tajam dan pahit (tentang ucapan atau rasa),english
+1060,acme,titik tertinggi / puncak kejayaan atau pencapaian,english
+1061,acolyte,pengikut setia / asisten pembantu ritual,english
+1062,acrimonious,penuh kepahitan dan amarah (tentang argumen),english
+1063,acumen,ketajaman pikiran / kecerdasan membuat keputusan cepat,english
+1064,adage,peribahasa kuno / pepatah lama yang bijak,english
+1065,adamant,teguh pendirian / keras kepala tidak bisa diubah,english
+1066,adduce,mengajukan alasan atau bukti sebagai pembenaran,english
+1067,adept,sangat mahir / ahli dalam bidang tertentu,english
+1068,adulate,memuji secara berlebihan / menjilat,english
+1069,adulterate,memalsukan / menurunkan mutu dengan campuran zat lain,english
+1070,adventitious,kebetulan / terjadi secara tidak sengaja / luar biasa,english
+1071,aerie,sarang burung elang di tempat tinggi / rumah tinggi,english
+1072,affable,ramah / mudah diajak bicara / menyenangkan,english
+1073,affectation,sikap yang dibuat-buat / kepura-puraan,english
+1074,affinity,daya tarik alami / keterikatan emosi yang kuat,english
+1075,affluence,kekayaan berlimpah / kemakmuran harta,english
+1076,aggrandize,"memperbesar kekuasaan, kekayaan, atau pangkat",english
+1077,agility,kelincahan / ketangkasan bergerak,english
+1078,agnostic,agnostik / tidak tahu apakah tuhan itu ada,english
+1079,agrarian,agrarian / pertanian / terkait tanah pertanian,english
+1080,alacrity,kesiapan yang ceria dan penuh semangat,english
+1081,alchemy,alkimia / ilmu kimia kuno / perubahan mistis,english
+1082,alienate,mengasingkan / membuat orang lain menjauh,english
+1083,allay,meredakan atau menenangkan rasa takut/gelisah,english
+1084,alleviate,meringankan beban / mengurangi rasa sakit,english
+1085,allocate,mengalokasikan / membagikan dana atau tempat,english
+1086,allusion,kiasan / referensi tidak langsung ke suatu hal,english
+1087,altercation,pertengkaran mulut yang hebat dan keras,english
+1088,amalgamate,menggabungkan beberapa unsur menjadi satu kesatuan,english
+1089,ambidextrous,mampu menggunakan kedua tangan dengan sama baiknya,english
+1090,ambience,suasana lingkungan / atmosfer sekitar,english
+1091,ambivalent,memiliki perasaan bertentangan di saat bersamaan,english
+1092,ambles,berjalan santai / melangkah pelan tanpa beban,english
+1093,ameliorate,memperbaiki kondisi yang buruk menjadi lebih baik,english
+1094,amenable,mudah diatur / tunduk pada saran atau aturan,english
+1095,amenity,fasilitas yang menyenangkan / kemudahan hidup,english
+1096,amiable,ramah / baik hati / penuh kasih sayang,english
+1097,amicable,damai / dilakukan dengan penuh persahabatan,english
+1098,amity,persahabatan / hubungan damai antarnegara,english
+1099,amorphous,tidak berwujud jelas / tanpa bentuk pasti,english
+1100,amortize,melunasi utang secara berangsur melalui cicilan,english
+1101,analgesic,obat pereda rasa sakit atau nyeri,english
+1102,analogous,sepadan / mirip dalam fungsi atau struktur,english
+1103,anarchy,anarki / ketiadaan pemerintahan dan hukum,english
+1104,anathema,hal yang sangat dibenci atau dikutuk bersama,english
+1105,ancillary,pembantu / tambahan / berfungsi mendukung utama,english
+1106,anecdote,cerita pendek yang menarik atau lucu tentang kejadian nyata,english
+1107,animosity,rasa permusuhan atau kebencian yang sengit,english
+1108,annals,catatan sejarah tahunan / kronik peristiwa,english
+1109,annihilate,membinasakan sama sekali / menghancurkan total,english
+1110,annotate,memberikan catatan penjelasan pada teks buku,english
+1111,annul,membatalkan secara resmi / menyatakan tidak sah,english
+1112,anodyne,tidak menyinggung / obat penenang rasa nyeri,english
+1113,anomalous,menyimpang dari aturan umum / tidak biasa,english
+1114,antagonism,antagonisme / rasa permusuhan aktif,english
+1115,antecedent,hal yang mendahului / peristiwa sebelumnya,english
+1116,antediluvian,kuno sekali / berasal dari zaman sebelum air bah,english
+1117,anthropoid,menyerupai manusia (tentang kera besar),english
+1118,anthropomorphic,berwujud atau berperilaku seperti manusia,english
+1119,apathy,apati / ketidakpedulian / hilangnya minat,english
+1120,aperitif,minuman pembuka sebelum makan untuk perangsang nafsu,english
+1121,aperture,celah kecil / bukaan lensa kamera,english
+1122,apex,titik puncak tertinggi suatu benda atau karier,english
+1123,aphorism,pepatah singkat yang mengandung kebenaran umum,english
+1124,apiary,tempat budidaya lebah madu,english
+1125,aplomb,ketenangan yang mantap / rasa percaya diri tinggi,english
+1126,apocryphal,diragukan keasliannya meskipun sering dianggap benar,english
+1127,apogee,titik terjauh dari bumi / puncak kesuksesan,english
+1128,apologist,pembela suatu paham atau doktrin lewat argumen,english
+1129,apotheosis,pemberhalaan / perwujudan paling sempurna dari sesuatu,english
+1130,appall,mengerikan / mengejutkan karena sangat buruk,english
+1131,apparition,hantu / penampakan makhluk halus tiba-tiba,english
+1132,appease,meredakan amarah dengan memenuhi tuntutan,english
+1133,appellation,nama / gelar / sebutan resmi,english
+1134,append,menambahkan dokumen di bagian akhir,english
+1135,apposite,sangat tepat / sesuai benar dengan situasinya,english
+1136,appraise,menilai kinerja / menaksir harga barang,english
+1137,apprehend,menangkap penjahat / memahami makna ide,english
+1138,apprise,memberitahu / mengabarkan informasi penting,english
+1139,approbation,persetujuan resmi atau pujian formal,english
+1140,appropriate,menyita tanpa hak / mengambil alih dana,english
+1141,appurtenances,aksesori tambahan / perkakas pendukung,english
+1142,apropos,mengenai / berkaitan dengan / tepat waktu,english
+1143,aptitude,bakat alami / kemampuan dasar belajar,english
+1144,aquiline,bengkok seperti paruh burung elang (tentang hidung),english
+1145,arable,tanah yang subur untuk digarap sebagai sawah,english
+1146,arbiter,wasit / orang yang punya wewenang mutlak memutus,english
+1147,arbitrary,acak / sewenang-wenang / manasuka tanpa alasan,english
+1148,arbitrate,bertindak sebagai penengah dalam sengketa resmi,english
+1149,blandishment,bujukan manis / rayuan maut untuk merayu,english
+1150,blasphemy,penistaan agama / ucapan menghina hal suci,english
+1151,blatant,sangat menyolok / terang-terangan tanpa malu,english
+1152,bleak,suram / tidak ada harapan / dingin gersang,english
+1153,blighted,rusak / layu / hancur (tentang harapan/tanaman),english
+1154,blithe,gembira tanpa beban / ceria acuh tak acuh,english
+1155,bloated,kembung / bengkak / membesar berlebihan,english
+1156,bludgeon,memukul dengan tongkat pendek berat / memaksa,english
+1157,boisterous,bising penuh semangat / gemuruh riuh rendah,english
+1158,bolster,menyokong / memperkuat rasa percaya diri,english
+1159,bombastic,bombastis / tinggi bahasanya tapi kosong isinya,english
+1160,boorish,kasar kelakuannya / tidak tahu sopan santun,english
+1161,bountiful,berlimpah ruah / sangat murah hati memberi,english
+1162,bourgeois,borjuis / kelas menengah yang mementingkan materi,english
+1163,bovine,seperti sapi / lamban berpikir / tenang bodoh,english
+1164,bowdlerize,menyensor bagian tulisan yang dianggap tabu/kasar,english
+1165,braggart,orang yang suka membual atau menyombongkan diri,english
+1166,brandish,mengacungkan senjata dengan gaya mengancam,english
+1167,bravado,keberanian palsu / aksi sok berani,english
+1168,brazen,muka tebal / tidak tahu malu melakukan salah,english
+1169,breach,pelanggaran kontrak / pemutusan hubungan damai,english
+1170,brevity,kependekan / kejelasan yang singkat padat,english
+1171,brindled,berbintik-bintik atau bergaris (tentang warna bulu),english
+1172,bristle,berdiri bulunya karena marah / bersikap menentang,english
+1173,brittle,rapuh / mudah patah atau pecah,english
+1174,broach,mulai membicarakan topik pembicaraan yang sensitif,english
+1175,brooch,bros perhiasan yang disematkan di baju,english
+1176,browbeat,menggertak / mengintimidasi dengan kata-kata keras,english
+1177,brusque,kasar dan ketus dalam berbicara,english
+1178,bucolic,berkenaan dengan kehidupan pedesaan yang tenang,english
+1179,buffoonery,lelucon konyol / tingkah laku badut,english
+1180,bullion,batangan emas atau perak murni,english
+1181,bulwark,benteng pertahanan kokoh / pelindung utama,english
+1182,bumptious,angkuh dan sok tahu yang menjengkelkan,english
+1183,bungler,orang yang selalu kikuk dan merusak pekerjaan,english
+1184,buoyant,mampu mengapung / ceria cepat bangkit dari sedih,english
+1185,burgeon,berkembang dengan cepat / tumbuh pesat,english
+1186,burlesque,parodi komedi yang mengejek karya serius,english
+1187,burnish,menggosok logam sampai mengkilap / memoles reputasi,english
+1188,buttress,menopang dinding / memperkuat argumen,english
+1189,cabal,komplotan rahasia yang merencanakan politik licik,english
+1190,cache,tempat persembunyian barang berharga atau data,english
+1191,cacophony,suara sumbang yang hiruk-pikuk mengganggu telinga,english
+1192,cadaverous,pucat pasi seperti mayat,english
+1193,cadence,irama turun naiknya nada suara saat bicara/musik,english
+1194,cajole,membujuk dengan rayuan manis agar mau melakukan sesuatu,english
+1195,calamity,bencana besar / malapetaka yang membawa duka,english
+1196,caliber,tingkat kecerdasan atau mutu karakter seseorang,english
+1197,calligraphy,seni menulis indah dengan pena atau kuas,english
+1198,callous,keras hati / tidak punya rasa kasihan pada sesama,english
+1199,callow,masih hijau / belum berpengalaman / muda belia,english
+1200,calumny,fitnah kejam untuk menjatuhkan reputasi orang,english
+1201,camaraderie,rasa setia kawan yang erat di dalam kelompok,english
+1202,cameo,kemunculan singkat tokoh terkenal di dalam film,english
+1203,canard,berita bohong atau rumor yang sengaja disebarkan,english
+1204,candor,kejujuran / keterusterangan tanpa menyembunyikan sesuatu,english
+1205,canine,berkenaan dengan anjing / gigi taring,english
+1206,canker,luka borok yang merusak / sumber pembusukan moral,english
+1207,canny,cerdik dan berhati-hati dalam urusan bisnis/politik,english
+1208,canon,hukum gereja / kumpulan karya sastra asli standar,english
+1209,cant,bahasa sandi kelompok / ucapan munafik sok suci,english
+1210,cantankerous,suka bertengkar dan sulit diajak kerja sama,english
+1211,cantata,komposisi musik paduan suara religius/serius,english
+1212,canvass,meminta suara pemilih / memeriksa pendapat publik,english
+1213,capacious,luas cakupannya / mampu menampung banyak isi,english
+1214,capillary,pembuluh darah rambut yang sangat halus,english
+1215,capitulate,menyerah kalah setelah melakukan perlawanan,english
+1216,caprice,perubahan pikiran tiba-tiba tanpa alasan jelas / plin-plan,english
+1217,capricious,mudah berubah pendirian / tidak bisa ditebak,english
+1218,caption,tulisan penjelasan singkat di bawah gambar/foto,english
+1219,captious,suka mencari-cari kesalahan kecil orang lain,english
+1220,carat,karat ukuran berat emas atau batu permata,english
+1221,carcinogenic,zat yang dapat memicu timbulnya kanker,english
+1222,cardinal,sangat penting / mendasar / utama,english
+1223,cardiologist,dokter spesialis penyakit jantung,english
+1224,careen,beroleng-oleng miring saat melaju cepat,english
+1225,caricature,karikatur / gambar ejekan yang melebih-lebihkan ciri fisik,english
+1226,carnage,pembantaian massal manusia dalam perang,english
+1227,carnal,berkenaan dengan hawa nafsu jasmani atau kedagingan,english
+1228,carnivorous,hewan pemakan daging,english
+1229,carping,keluhan atau kritikan yang cerewet mencari kesalahan,english
+1230,carrion,bangkai binatang yang sudah membusuk,english
+1231,cartographer,orang yang ahli membuat peta bumi,english
+1232,cascade,air terjun kecil yang bertingkat-tingkat ke bawah,english
+1233,castigate,menghukum atau mengkritik dengan sangat keras,english
+1234,casualty,korban luka atau tewas dalam musibah/perang,english
+1235,casuistry,penalaran hukum yang cerdik tapi menyesatkan,english
+1236,cataclysm,perubahan sosial atau alam yang dahsyat destruktif,english
+1237,catapult,alat ketapel besar untuk melemparkan batu,english
+1238,scholasticword1,istilah ilmiah tambahan nomor 1,english
+1239,scholasticword2,istilah ilmiah tambahan nomor 2,english
+1240,scholasticword3,istilah ilmiah tambahan nomor 3,english
+1241,scholasticword4,istilah ilmiah tambahan nomor 4,english
+1242,scholasticword5,istilah ilmiah tambahan nomor 5,english
+1243,scholasticword6,istilah ilmiah tambahan nomor 6,english
+1244,advocate,mendukung / memperjuangkan (ide/hak),english
+1245,alter,mengubah / memodifikasi,english
+1246,assert,menegaskan / menyatakan dengan kuat,english
+1247,assess,menilai / mengevaluasi,english
+1248,attain,mencapai / memperoleh,english
+1249,coincide,kebetulan bersamaan / sejalan,english
+1250,comprise,terdiri dari / mencakup,english
+1251,concede,mengakui (kebenaran/kekalahan) dengan enggan,english
+1252,conceive,membayangkan / memikirkan sebuah ide,english
+1253,conclusive,meyakinkan / pasti / tidak terbantahkan,english
+1254,concurrent,terjadi secara bersamaan / serentak,english
+1255,confine,membatasi / mengurung,english
+1256,controversial,kontroversial / mengundang perdebatan,english
+1257,convene,berkumpul / mengadakan rapat,english
+1258,convey,menyampaikan (pesan/arti/perasaan),english
+1259,derive,berasal dari / memperoleh dari,english
+1260,deviate,menyimpang dari jalur/aturan,english
+1261,devote,mendedikasikan / mencurahkan (waktu/energi),english
+1262,diminish,berkurang / menyusut,english
+1263,distort,memutarbalikkan (fakta) / mendistorsi,english
+1264,diverse,beragam / bermacam-macam,english
+1265,duration,durasi / jangka waktu,english
+1266,dynamic,dinamis / penuh energi dan perubahan,english
+1267,eliminate,mengeliminasi / menghapus / melenyapkan,english
+1268,emerge,muncul / timbul ke permukaan,english
+1269,emphasis,penekanan / penegasan,english
+1270,enable,memungkinkan / membuat bisa,english
+1271,encounter,menghadapi / menemukan secara tidak sengaja,english
+1272,entity,entitas / wujud mandiri,english
+1273,equivalent,setara / sebanding,english
+1274,erode,mengikis / merosot secara perlahan,english
+1275,ethical,etis / sesuai moral/etika,english
+1276,evident,jelas / tampak nyata,english
+1277,evolve,berevolusi / berkembang secara bertahap,english
+1278,exceed,melebihi / melampaui batas,english
+1279,exhibit,memamerkan / menunjukkan,english
+1280,expansion,ekspansi / perluasan,english
+1281,exploit,memanfaatkan / mengeksploitasi,english
+1282,exposure,paparan / penyingkapan ke publik,english
+1283,focus,fokus / pusat perhatian,english
+1284,formula,rumus / formula,english
+1285,forthcoming,yang akan datang / bersedia membantu,english
+1286,foundation,yayasan / fondasi / dasar,english
+1287,function,fungsi / berfungsi,english
+1288,fundamental,mendasar / fundamental,english
+1289,grant,mengabulkan / memberikan dana hibah,english
+1290,highlight,menyoroti / bagian paling menarik,english
+1291,hypothesis,hipotesis / dugaan sementara,english
+1292,identical,identik / sama persis,english
+1293,ignorance,ketidaktahuan / kebebalan,english
+1294,image,citra / gambar / kesan diri,english
+1295,immigrate,berimigrasi / pindah negara,english
+1296,incentive,insentif / dorongan / bonus perangsang kerja,english
+1297,incidence,tingkat kejadian / angka penularan,english
+1298,incline,cenderung / condong / miring,english
+1299,incorporate,menggabungkan / menyertakan menjadi satu,english
+1300,index,indeks / petunjuk,english
+1301,induce,membujuk / merangsang / menyebabkan,english
+1302,inevitable,tidak bisa dihindari / pasti terjadi,english
+1303,inherent,melekat / sudah menjadi sifat dasar alami,english
+1304,inhibit,menghambat / mencegah perkembangan,english
+1305,initial,awal / perdana,english
+1306,initiate,memulai / memprakarsai,english
+1307,injury,cedera / luka,english
+1308,innovate,berinovasi / menciptakan hal baru,english
+1309,insert,memasukkan / menyisipkan,english
+1310,inspect,memeriksa / menginspeksi,english
+1311,instance,contoh / kejadian,english
+1312,institute,lembaga / institut / memulai aturan,english
+1313,instruct,memerintahkan / memberi instruksi,english
+1314,integral,integral / penting untuk kelengkapan,english
+1315,intelligence,kecerdasan / intelijen,english
+1316,intense,intens / sangat kuat atau mendalam,english
+1317,interact,berinteraksi,english
+1318,intermediate,tingkat menengah,english
+1319,interpret,menafsirkan / menginterpretasikan,english
+1320,interval,selang waktu / interval,english
+1321,intervene,turun tangan / mengintervensi,english
+1322,invoke,memanggil / menggunakan hukum/alasan,english
+1323,isolate,mengisolasi / mengasingkan,english
+1324,issue,masalah / menerbitkan,english
+1325,item,barang / butir,english
+1326,journal,jurnal / catatan harian,english
+1327,label,label / etiket,english
+1328,labor,tenaga kerja / persalinan,english
+1329,layer,lapisan,english
+1330,lecture,kuliah / ceramah,english
+1331,legal,legal / sah menurut hukum,english
+1332,legislate,membuat undang-undang,english
+1333,levy,memungut (pajak/denda),english
+1334,liberal,liberal / terbuka / bebas,english
+1335,license,izin resmi / lisensi,english
+1336,likewise,demikian pula / sama halnya,english
+1337,locate,menemukan lokasi / menempatkan,english
+1338,manipulate,memanipulasi / mengendalikan dengan cerdik,english
+1339,margin,batas pinggir / selisih keuntungan,english
+1340,mature,matang / dewasa,english
+1341,media,media perantara,english
+1342,mediate,menengahi perselisihan,english
+1343,medical,medis / kedokteran,english
+1344,medium,sarana / ukuran sedang,english
+1345,mental,mental / berkaitan dengan pikiran,english
+1346,migrate,bermigrasi / pindah tempat,english
+1347,military,militer / ketentaraan,english
+1348,minimal,minimal / paling sedikit,english
+1349,minimum,batas minimum,english
+1350,ministry,kementerian,english
+1351,mode,ragam / mode / cara,english
+1352,motive,motif / alasan berbuat sesuatu,english
+1353,mutual,bersama / saling menguntungkan,english
+1354,negate,meniadakan / membantah / membatalkan efek,english
+1355,norm,norma / standar aturan umum,english
+1356,notion,gagasan / ide / anggapan,english
+1357,notwithstanding,meskipun / walaupun,english
+1358,nuclear,nuklir,english
+1359,obligation,kewajiban,english
+1360,occupy,menempati / menduduki wilayah,english
+1361,odd,aneh / ganjil,english
+1362,offset,mengimbangi / menebus kerugian,english
+1363,ongoing,sedang berlangsung,english
+1364,option,pilihan,english
+1365,orient,menyesuaikan arah / mengorientasikan,english
+1366,overall,secara keseluruhan,english
+1367,overlap,tumpang tindih,english
+1368,overseas,luar negeri,english
+1369,panel,panel / kelompok diskusi,english
+1370,paragraph,paragraf,english
+1371,parallel,sejajar / paralel,english
+1372,partner,mitra / pasangan,english
+1373,percent,persen,english
+1374,period,periode / masa,english
+1375,persist,bertahan / gigih bersikeras,english
+1376,phase,tahap / fase,english
+1377,phenomenon,fenomena / gejala alam/sosial,english
+1378,philosophy,filsafat / filosofi,english
+1379,physical,fisik / jasmani,english
+1380,plus,ditambah / nilai lebih,english
+1381,portion,porsi / bagian,english
+1382,pose,menimbulkan (ancaman/risiko) / berpose,english
+1383,positive,positif,english
+1384,practitioner,praktisi / orang yang ahli mempraktikkan,english
+1385,precede,mendahului / terjadi sebelumnya,english
+1386,predominant,paling mencolok / berkuasa,english
+1387,preliminary,tahap awal / pendahuluan,english
+1388,presume,menduga / mengira sebelum terbukti,english
+1389,prime,paling utama / masa kejayaan,english
+1390,principal,kepala sekolah / modal utama,english
+1391,prior,terlebih dahulu / prior,english
+1392,priority,prioritas,english
+1393,proceed,melanjutkan / memproses,english
+1394,professional,profesional,english
+1395,prominent,terkemuka / menonjol terpandang,english
+1396,prospect,prospek / harapan masa depan,english
+1397,psychology,psikologi / ilmu jiwa,english
+1398,publication,publikasi / penerbitan,english
+1399,quote,mengutip / kutipan,english
+1400,radical,radikal / mendasar sampai ke akar,english
+1401,range,jangkauan / kisaran,english
+1402,rational,rasional / masuk akal,english
+1403,react,bereaksi,english
+1404,recover,pulih / sembuh / mendapatkan kembali,english
+1405,refine,memperhalus / menyempurnakan kualitas,english
+1406,regime,rezim / masa pemerintahan,english
+1407,region,wilayah / kawasan,english
+1408,register,mendaftar,english
+1409,regulate,mengatur dengan hukum/sistem,english
+1410,reinforce,memperkuat / menegaskan kembali,english
+1411,relax,bersantai,english
+1412,release,melepaskan / merilis,english
+1413,relevant,relevan / terkait erat,english
+1414,reliance,ketergantungan / rasa percaya,english
+1415,reluctant,enggan / ragu-ragu melakukan sesuatu,english
+1416,rely,mengandalkan / berharap pada,english
+1417,research,penelitian / riset,english
+1418,reside,bertempat tinggal / menetap,english
+1419,respond,merespons / menanggapi,english
+1420,restore,memulihkan / mengembalikan ke kondisi semula,english
+1421,restrain,menahan diri / mengekang,english
+1422,restrict,membatasi,english
+1423,retain,mempertahankan / tetap menyimpan,english
+1424,reveal,mengungkapkan / membeberkan rahasia,english
+1425,reverse,membalikkan arah / kebalikan,english
+1426,revise,merevisi / memperbaiki tulisan,english
+1427,revolution,revolusi / perubahan besar-besaran,english
+1428,rigid,kaku / tidak fleksibel,english
+1429,role,peran,english
+1430,route,rute / jalur perjalanan,english
+1431,scenario,skenario / rangkaian kemungkinan peristiwa,english
+1432,scheme,skema / rencana rancangan,english
+1433,scope,ruang lingkup / cakupan,english
+1434,secure,aman / mengamankan,english
+1435,seek,mencari / berupaya mendapatkan,english
+1436,select,memilih / seleksi,english
+1437,sequence,urutan / runtunan peristiwa,english
+1438,series,seri / rangkaian beruntung,english
+1439,shift,bergeser / perubahan / giliran kerja,english
+1440,simulate,mensimulasikan / menirukan keadaan,english
+1441,site,situs / lokasi tempat,english
+1442,sole,tunggal / satu-satunya / sol sepatu,english
+1443,somewhat,agak / sedikit banyak,english
+1444,seamless,mulus / tanpa kendala / terintegrasi sempurna,english
+1445,reconcile,mendamaikan / menyelaraskan perbedaan,english
+1446,unprecedented,belum pernah terjadi sebelumnya,english
+1447,subsequent,berikutnya / yang terjadi setelahnya,english
+1448,jeopardize,membahayakan / mempertaruhkan (posisi/rencana),english
+1449,thrive,berkembang pesat / tumbuh subur,english
+1450,deteriorate,memburuk / mengalami penurunan mutu,english
+1451,unveiled,mengungkapkan / meluncurkan pertama kali ke publik,english
+1452,compelling,sangat menarik / meyakinkan (alasan/bukti),english
+1453,tangible,nyata / dapat diraba / berwujud,english
+1454,reiterate,menegaskan kembali / mengulang pembicaraan,english
+1455,obscure,samar / tidak terkenal / mengaburkan,english
+1456,leverage,memanfaatkan (aset/situasi) untuk keuntungan maksimal,english
+1457,hinder,menghambat / menghalangi kemajuan,english
+1458,foster,mendorong perkembangan / mengasuh,english
+1459,cohesive,padu / melekat satu sama lain / kompak,english
+1460,advancement,kemajuan / peningkatan,english
+1461,commence,memulai / mengawali,english
+1462,compensate,memberikan ganti rugi / mengimbangi,english
+1463,compile,menyusun / mengumpulkan (data/informasi),english
+1464,concur,setuju / sependapat,english
+1465,condone,membiarkan / memaafkan perbuatan salah,english
+1466,confer,berunding / memberikan gelar,english
+1467,considerable,cukup besar / dalam jumlah banyak,english
+1468,consistent,konsisten / selaras,english
+1469,conspicuous,mencolok / mudah terlihat,english
+1470,constitute,membentuk / menyusun / mendirikan,english
+1471,constrain,membatasi / mengekang,english
+1472,contemplated,merenungkan / menimbang-nimbang,english
+1473,copious,berlimpah / dalam jumlah banyak,english
+1474,corroborate,memperkuat dengan bukti / mendukung,english
+1475,credible,kredibel / tepercaya,english
+1476,cumbersome,berat dan menyusahkan / rumit dijalankan,english
+1477,curtail,membatasi / memotong / mengurangi anggaran,english
+1478,defer,menunda / menyerahkan keputusan pada ahli,english
+1479,deficit,kekurangan / defisit keuangan,english
+1480,denounce,mengecam secara terbuka,english
+1481,depict,menggambarkan / melukiskan,english
+1482,deplete,menghabiskan / menguras persediaan,english
+1483,designate,menunjuk / menetapkan tugas resmi,english
+1484,deter,mencegah / membuat takut bertindak,english
+1485,detrimental,merugikan / membawa dampak buruk,english
+1486,devise,merancang / menciptakan cara baru,english
+1487,differentiate,membedakan,english
+1488,discard,membuang / menyingkirkan yang tak terpakai,english
+1489,discreet,berhati-hati / menjaga rahasia,english
+1490,discriminate,membedakan / mendiskriminasi,english
+1491,disdain,meremehkan / memandang rendah,english
+1492,disintegrate,hancur berantakan / tercerai-berai,english
+1493,dismantle,membongkar / melucuti struktur,english
+1494,dismiss,mengabaikan / membubarkan / memecat,english
+1495,dispel,mengusir / menghilangkan keraguan,english
+1496,disperse,membubarkan diri / menyebar,english
+1497,disproportionate,tidak sebanding / terlalu besar atau kecil,english
+1498,disrupt,mengganggu / mengacaukan kelancaran,english
+1499,divergent,berbeda / bercabang / tidak sejalan,english
+1500,divert,mengalihkan perhatian / rute,english
+1501,divulge,membocorkan / mengungkapkan rahasia,english
+1502,drastic,drastis / radikal mendadak,english
+1503,eccentric,eksentrik / aneh unik,english
+1504,economical,ekonomis / hemat,english
+1505,edifice,gedung megah / bangunan besar,english
+1506,elicit,memancing keluar / memicu (respons/jawaban),english
+1507,eligible,memenuhi syarat / berhak mendapatkan,english
+1508,elusive,sulit ditangkap / sukar dipahami,english
+1509,embargo,larangan perdagangan / embargo,english
+1510,embark,memulai perjalanan / naik ke kapal,english
+1511,embed,menanamkan secara mendalam,english
+1512,eminent,terkemuka / sangat dihormati,english
+1513,emit,memancarkan / mengeluarkan (asap/cahaya),english
+1514,emulate,meniru karena kagum / menyamai keberhasilan,english
+1515,enact,mengesahkan undang-undang / memainkan peran,english
+1516,encompass,mencakup / meliputi secara luas,english
+1517,encroach,melanggar batas / merembet ke wilayah lain,english
+1518,endeavor,usaha keras / berupaya sungguh-sungguh,english
+1519,endorse,mendukung / mempromosikan produk secara resmi,english
+1520,endure,bertahan menghadapi kesulitan / memikul beban,english
+1521,enforce,menegakkan hukum / memberlakukan aturan,english
+1522,enigma,teka-teki / misteri besar,english
+1523,entail,konsekuensi yang mengharuskan sesuatu terjadi,english
+1524,enterprise,perusahaan / ikhtiar bisnis,english
+1525,entrenched,tertanam kuat / sulit diubah (kebiasaan/posisi),english
+1526,enumerate,menyebutkan satu per satu,english
+1527,ephemeral,fana / berlangsung sangat singkat / sementara,english
+1528,equitable,adil dan merata,english
+1529,eradicate,memberantas sampai akar / membasmi,english
+1530,erratic,tidak menentu / tidak stabil jalurnya,english
+1531,erroneous,keliru / salah berdasarkan data,english
+1532,escalate,meningkat tajam / meluas (konflik/harga),english
+1533,essence,inti sari / hakikat pokok,english
+1534,esteem,rasa hormat / penghargaan tinggi,english
+1535,eternal,abadi / kekal,english
+1536,euphemism,ungkapan halus pengganti kata kasar,english
+1537,evacuate,mengungsikan / mengevakuasi,english
+1538,evade,menghindar / mengelak dari kewajiban/pajak,english
+1539,evaporate,menguap / lenyap begitu saja,english
+1540,evoke,membangkitkan (kenangan/perasaan),english
+1541,exacerbate,memperparah situasi / memperburuk keadaan,english
+1542,exaggerate,melebih-lebihkan fakta,english
+1543,excel,unggul / sangat mahir di bidangnya,english
+1544,exemplify,memberikan contoh nyata / mengilustrasikan,english
+1545,exert,menggunakan (pengaruh/kekuatan) dengan keras,english
+1546,exile,pengasingan / membuang ke luar negeri,english
+1547,exonerate,membebaskan dari tuduhan salah / menyatakan tidak bersalah,english
+1548,expedite,mempercepat penyelesaian proses,english
+1549,expel,mengeluarkan secara paksa / mengeluarkan siswa,english
+1550,expertise,keahlian / kepakaran khusus,english
+1551,exquisite,sangat indah / elok pengerjaannya,english
+1552,extensive,luas cakupannya / mendalam,english
+1553,extinguish,memadamkan api / melenyapkan harapan,english
+1554,extract,menyarikan / mencabut keluar,english
+1555,extravagant,boros / berlebihan secara mewah,english
+1556,fabricate,merekayasa cerita bohong / memabrikasi,english
+1557,faction,faksi / kubu di dalam kelompok,english
+1558,fade,memudar / luntur,english
+1559,falter,ragu-ragu / mulai goyah langkahnya,english
+1560,famine,bencana kelaparan parah,english
+1561,feat,pencapaian luar biasa / aksi ketangkasan,english
+1562,federal,federal / tingkat pusat,english
+1563,fervent,bersemangat baja / membara emosinya,english
+1564,fidelity,kesetiaan / ketepatan tinggi,english
+1565,fierce,sengit / galak / hebat badainya,english
+1566,finite,terbatas / ada batasnya,english
+1567,fiscal,fiskal / berkaitan dengan anggaran negara,english
+1568,flamboyant,mencolok gaya busananya / berapi-api,english
+1569,flaw,cacat / kelemahan kecil,english
+1570,flee,melarikan diri dari bahaya,english
+1571,fleet,armada kapal / cepat berlalu,english
+1572,flexibility,fleksibilitas / kelenturan,english
+1573,flourish,berkembang pesat / makmur,english
+1574,fluid,cair / dinamis mudah berubah,english
+1575,forecast,meramalkan cuaca / kondisi ekonomi,english
+1576,foreign,asing / luar negeri,english
+1577,foresee,memperkirakan masa depan,english
+1578,forge,menempa besi / memalsukan tanda tangan / membentuk aliansi,english
+1579,formal,formal / resmi,english
+1580,format,format / bentuk susunan,english
+1581,formidable,dahsyat / sangat tangguh hingga disegani,english
+1582,fortify,memperkuat pertahanan / membentengi,english
+1583,genuine,asli / tulen / murni (bukan tiruan/palsu),english
+1584,grasp,memahami sepenuhnya / menggenggam erat,english
+1585,gripping,sangat menarik / menegangkan (cerita/film),english
+1586,grudge,dendam / rasa tidak suka yang dipendam,english
+1587,hail,menyambut dengan pujian / menghujani,english
+1588,hamper,menghambat / merintangi gerakan,english
+1589,hazard,bahaya / risiko sumber kecelakaan,english
+1590,hindsight,pemahaman baru setelah peristiwa terjadi,english
+1591,hostile,memusuhi / tidak ramah / penuh permusuhan,english
+1592,hurdle,rintangan / hambatan yang harus dilompati,english
+1593,ignite,menyalakan api / memicu emosi/debat,english
+1594,illusion,ilusi / khayalan yang menipu mata,english
+1595,immense,sangat besar / luas luar biasa,english
+1596,imminent,ambang pintu / akan segera terjadi waktu dekat,english
+1597,impart,menyampaikan / memberi (pengetahuan/informasi),english
+1598,impeccable,sempurna / tanpa cacat cela,english
+1599,impede,menghambat kemajuan / memperlambat,english
+1600,imperative,sangat penting / mutlak mendesak,english
+1601,impetus,pendorong / rangsangan pemicu gerakan,english
+1602,implausible,sulit dipercaya / tidak masuk akal,english
+1603,impose,memaksakan aturan/pajak / membebani,english
+1604,impulse,dorongan hati mendadak tanpa rencana,english
+1605,inaccessible,tidak terjangkau / sulit diakses,english
+1606,inadvertently,tanpa sengaja / tidak kebetulan,english
+1607,incipient,mulai tampak / pada tahap awal perkembangan,english
+1608,inclination,kecenderungan hati / minat terhadap sesuatu,english
+1609,indifference,sikap acuh tak acuh / ketidakpedulian,english
+1610,indigenous,pribumi / asli berasal dari daerah setempat,english
+1611,indispensable,sangat dibutuhkan / tidak boleh tidak ada,english
+1612,indulge,memanjakan diri / menuruti keinginan,english
+1613,infamous,berreputasi buruk / terkenal karena kejahatan,english
+1614,inflict,menimpakan (hukuman/penderitaan/luka),english
+1615,initiative,inisiatif / langkah awal pergerakan,english
+1616,insinuated,menyindir secara halus / menyiratkan negatif,english
+1617,insolvent,bangkrut / tidak mampu membayar utang,english
+1618,instigate,menghasut / memicu terjadinya keributan,english
+1619,instill,menanamkan (nilai/prinsip/kebiasaan) ke pikiran,english
+1620,insufficient,tidak mencukupi / kurang dari kebutuhan,english
+1621,intact,utuh / tidak rusak sedikit pun,english
+1622,intent,maksud / niat bulat,english
+1623,intermittent,tersendat-sendat / kadang berhenti kadang lanjut,english
+1624,intricate,rumit / jalin-menjalin penuh detail,english
+1625,intriguing,sangat menarik perhatian karena misterius,english
+1626,intrude,mengganggu / masuk tanpa izin,english
+1627,invaluable,sangat berharga / tak ternilai harganya,english
+1628,invariably,selalu / tanpa kecuali / pasti begitu,english
+1629,inventive,penuh daya cipta / kreatif menemukan cara,english
+1630,invincible,tak terkalahkan / sangat tangguh,english
+1631,involuntary,secara tidak sadar / refleks di luar kendali,english
+1632,ironic,ironis / bertentangan dengan harapan,english
+1633,irrational,tidak rasional / tidak masuk akal sehat,english
+1634,irrelevant,tidak relevan / tidak ada sangkut pautnya,english
+1635,irreversible,tidak bisa diubah kembali ke bentuk semula,english
+1636,jostle,berdesak-desakan / saling menyikut di keramaian,english
+1637,judicious,bijaksana / penuh pertimbangan sehat,english
+1638,junction,persimpangan jalan / titik temu,english
+1639,keen,sangat berminat / tajam (penglihatan/pikiran),english
+1640,knack,bakat alami / keahlian khusus melakukan sesuatu,english
+1641,lag,tertinggal di belakang / kelambatan waktu,english
+1642,lament,menyesali dengan sedih / meratapi,english
+1643,latent,tersembunyi / belum tampak tapi berpotensi,english
+1644,lavish,mewah berlebihan / sangat boros,english
+1645,lax,lemah penegakan aturan / lalai kendor,english
+1646,layout,tata letak susunan,english
+1647,legacy,warisan masa lalu / peninggalan sejarah,english
+1648,legitimate,sah menurut hukum / valid dan masuk akal,english
+1649,lethal,mematikan / membawa maut,english
+1650,liable,bertanggung jawab secara hukum / cenderung terkena,english
+1651,limelight,pusat perhatian publik / sorotan lampu,english
+1652,linger,berlama-lama / enggan pergi,english
+1653,literacy,melek huruf / kemampuan membaca-menulis,english
+1654,livelihood,mata pencaharian / sumber penghidupan,english
+1655,looming,membayangi / segera mendekat (ancaman/masalah),english
+1656,luminous,bercahaya dalam gelap / bersinar terang,english
+1657,lure,memikat / memancing umpan agar datang,english
+1658,malice,niat jahat / kedengkian mendalam,english
+1659,manifest,nyata terlihat / mewujudkan perasaan,english
+1660,marvel,mengagumi dengan takjub / keajaiban,english
+1661,massive,masif / sangat besar dan padat,english
+1662,mastery,penguasaan keahlian secara mendalam,english
+1663,materialize,menjadi kenyataan / terwujud nyata,english
+1664,meager,sangat sedikit / kurus kurang memadai,english
+1665,mediocre,biasa-biasa saja / kualitas semenjana,english
+1666,melancholy,kemurungan / rasa sedih mendalam,english
+1667,memorable,layak dikenang / mengesankan sulit dilupa,english
+1668,menace,ancaman bahaya menakutkan,english
+1669,merge,menggabungkan dua perusahaan / menyatu,english
+1670,naive,naif / polos / terlalu cepat percaya orang,english
+1671,narrative,narasi / alur cerita,english
+1672,neglect,mengabaikan / melantarkan tugas,english
+1673,negligible,sangat kecil hingga bisa diabaikan,english
+1674,notable,patut dicatat / terkemuka / menonjol,english
+1675,notorious,terkenal karena keburukannya / miring,english
+1676,novel,baru dan unik (ide/metode),english
+1677,nurture,membina / mendidik dan membesarkan bakat,english
+1678,obsolete,usang / kuno / tidak lagi digunakan,english
+1679,occurrence,peristiwa / kejadian yang berlangsung,english
+1680,omission,kelalaian penghapusan / hal yang terlewat,english
+1681,onset,permulaan awal serangan penyakit/musim,english
+1682,optimistic,optimis / berpengharapan baik,english
+1683,outdo,mengungguli / melampaui pencapaian orang,english
+1684,outstanding,sangat menonjol bagusnya / belum lunas,english
+1685,oversee,mengawasi jalannya pekerjaan / memantau,english
+1686,oversight,kekhilafan karena tidak sengaja / pengawasan,english
+1687,overwhelm,meliputi secara berlebihan / membuat kuwalahan,english
+1688,paramount,paling utama / sangat mendesak kepentingannya,english
+1689,partial,sebagian / berpihak sebelah tidak adil,english
+1690,particular,tertentu / sangat spesifik detail,english
+1691,passionate,bergairah besar / penuh semangat membara,english
+1692,patience,kesabaran,english
+1693,peculiar,aneh tak biasa / khas daerah tertentu,english
+1694,peer,rekan sebaya / sejawat,english
+1695,peril,bahaya besar yang mengancam keselamatan,english
+1696,periodic,berkala / berkala secara rutin,english
+1697,perish,tewas / hancur binasa / busuk (makanan),english
+1698,perpetual,abadi tanpa henti / terus-menerus,english
+1699,perplexed,sangat bingung / terheran-heran,english
+1700,pertain,berkaitan dengan / berhubungan langsung,english
+1701,pertinent,relevan / tepat sasaran hubungannya,english
+1702,pervade,merembet merata ke seluruh ruangan,english
+1703,pessimistic,pesimis / berpandangan buruk,english
+1704,pinnacle,puncak tertinggi kesuksesan/karier,english
+1705,pioneer,pionir / pelopor awal,english
+1706,pitfall,jebakan tersembunyi / risiko tak terduga,english
+1707,plausible,masuk akal / tampaknya benar dipercaya,english
+1708,plead,memohon dengan sangat / mengaku di sidang,english
+1709,plight,keadaan sulit yang menyedihkan,english
+1710,plunge,terjun bebas / merosot tajam (harga),english
+1711,poignant,menyentuh hati dengan tajun / mengharukan,english
+1712,ponder,merenungkan dalam-dalam / menimbang,english
+1713,potent,sangat mujarab / kuat pengaruh obat/argumen,english
+1714,precedent,preseden / contoh acuan masa lalu,english
+1715,precious,sangat berharga / bernilai tinggi,english
+1716,preclude,mencegah terjadinya sesuatu di awal,english
+1717,preconception,prasangka awal sebelum tahu faktanya,english
+1718,predecessor,pendahulu / pejabat sebelum dirinya,english
+1719,predominantly,sebagian besar / didominasi oleh,english
+1720,preference,pilihan kesukaan / preferensi,english
+1721,prejudice,prasangka buruk tanpa dasar,english
+1722,premium,berkualitas tinggi / premi asuransi,english
+1723,preposterous,sangat konyol / tidak masuk akal sama sekali,english
+1724,prerequisite,syarat mutlak yang harus dipenuhi dulu,english
+1725,preserve,melestarikan / menjaga keawetan,english
+1726,prestige,gengsi / wibawa kedudukan tinggi,english
+1727,presumably,agaknya / kemungkinan besar asumsinya,english
+1728,prevail,menang / unggul / lazim berlaku umum,english
+1729,prevalent,lazim ditemui / marak terjadi di suatu masa,english
+1730,prey,mangsa / korban penipuan,english
+1731,primitive,primitif / sangat sederhana,english
+1732,pristine,murni bersih seperti baru / belum terjamah,english
+1733,tantamount,sama saja dengan / setara efek buruknya,english
+1734,tedious,membosankan karena lama dan melelahkan,english
+1735,temperament,temperamen / watak dasar / kepribadian,english
+1736,tentative,tentatif / belum pasti / bersifat sementara,english
+1737,terminate,mengakhiri / menghentikan kontrak/tugas resmi,english
+1738,terrain,medan tanah / kontur daerah,english
+1739,terrestrial,terestrial / daratan / berkaitan dengan bumi,english
+1740,tolerance,toleransi / daya tahan,english
+1741,toxic,beracun / toksik membawa dampak buruk,english
+1742,tractable,mudah diatur / penurut / mudah dikelola,english
+1743,traditional,tradisional / turun-temurun,english
+1744,trait,ciri khas sifat / watak kepribadian,english
+1745,tranquil,tenang / damai / tenteram bebas gangguan,english
+1746,transact,melakukan transaksi bisnis,english
+1747,transcend,melampaui batas normal / melewati sekadar,english
+1748,transient,singkat / fana / hanya lewat sebentar,english
+1749,transition,transisi / masa peralihan,english
+1750,translucent,tembus cahaya tetapi samar / bening,english
+1751,transparent,transparan / tembus pandang / terbuka jujur,english
+1752,trauma,trauma / luka batin mendalam,english
+1753,tremendous,dahsyat / luar biasa besar atau hebat,english
+1754,trend,tren / kecenderungan mode yang sedang marak,english
+1755,trigger,memicu / penyebab awal mula meletusnya peristiwa,english
+1756,trivial,sepele / remeh / tidak terlalu penting,english
+1757,turbulent,bergolak penuh kekacauan / tidak stabil (udara/politik),english
+1758,turmoil,prahara / kekacauan besar / kebingungan,english
+1759,unanimous,suara bulat / sepakat semua tanpa kecuali,english
+1760,undergo,menjalani / mengalami proses/operasi/perubahan,english
+1761,underlie,menjadi dasar landasan utama suatu teori/masalah,english
+1762,undermine,merongrong / melemahkan posisi atau otoritas perlahan,english
+1763,unravel,terurai / terpecahkan misteri / mulai berantakan,english
+1764,unveil,meluncurkan / memperkenalkan pertama kali ke publik,english
+1765,upkeep,biaya perawatan bangunan atau mesin,english
+1766,utilize,memanfaatkan / menggunakan dengan berdaya guna,english
+1767,utter,mengucapkan kata / sama sekali lengkap,english
+1768,vacant,kosong (lowongan kerja/kamar hotel/pikiran),english
+1769,vanish,lenyap seketika / menghilang tanpa jejak,english
+1770,vast,luas luar biasa / amat sangat banyak,english
+1771,vehement,sangat kuat emosinya / berapi-api menolak,english
+1772,venerable,keramat / patut dihormati karena usia/sejarah,english
+1773,venture,spekulasi bisnis penuh risiko / berani maju,english
+1774,veracity,kebenaran faktual / kejujuran informasi,english
+1775,versatile,serbabi bisa / serbaguna banyak fungsi,english
+1776,vibrant,bersemangat dinamis / penuh warna cerah,english
+1777,vicinity,daerah sekitar / lingkungan dekat lokasi,english
+1778,vicious,kejam / jahat / lingkaran setan yang merusak,english
+1779,vigor,kekuatan fisik / vitalitas semangat membara,english
+1780,vindicate,membebaskan dari tuduhan / membuktikan benar,english
+1781,virtue,kebajikan / kebajikan moral / nilai kelebihan,english
+1782,virtuoso,orang yang sangat mahir bidang seni/musik,english
+1783,visionary,visioner / berpandangan jauh ke depan,english
+1784,vital,sangat vital / krusial penting untuk hidup,english
+1785,vivid,sangat jelas dan hidup (gambaran/ingatan/warna),english
+1786,vocal,vokal / lantang menyuarakan pendapat,english
+1787,voluminous,sangat tebal / berlembar-lembar banyak,english
+1788,wane,menyusut / mulai memudar kekuasaan/bulannya,english
+1789,wary,waspada / berhati-hati karena curiga bahaya,english
+1790,whimsical,aneh unik penuh imajinasi / berubah-ubah,english
+1791,widespread,tersebar luas / merata di mana-mana,english
+1792,wield,memegang dan menggunakan kekuasaan/senjata,english
+1793,witty,lucu cerdas / pandai melontarkan lelucon segar,english
+1794,wither,layu kering / meranggas habis,english
+1795,withstand,bertahan melawan gempuran/tekanan keras,english
+1796,witness,saksi mata / menyaksikan peristiwa,english
+1797,woe,kesedihan mendalam / kemalangan hidup,english
+1798,worship,menyembah / memuja / ibadah,english
+1799,worthwhile,sepadan dengan usaha / berharga dilakukan,english
+1800,yield,menghasilkan keuntungan / menyerah kalah,english
+1801,zeal,semangat berkobar / ketekunan membara,english
