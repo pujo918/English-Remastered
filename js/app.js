@@ -263,9 +263,6 @@ async function initApp() {
     // Initialize page-specific logic
     await initCurrentPage(currentPage);
 
-    APP_STATE.isLoading = false;
-    hideGlobalLoader();
-
     // Initialize CloudSync silently in background (non-blocking, offline-safe)
     if (window.CloudSync) {
       CloudSync.init().catch(() => {});
@@ -273,6 +270,9 @@ async function initApp() {
   } catch (err) {
     console.error('App init error:', err);
     showToast('Gagal memuat aplikasi. Coba refresh.', 'error');
+  } finally {
+    APP_STATE.isLoading = false;
+    hideGlobalLoader();
   }
 }
 

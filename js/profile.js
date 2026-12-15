@@ -62,6 +62,15 @@ async function saveUserProfile(updates) {
   if (typeof hydrateSidebarProfile === 'function') {
     hydrateSidebarProfile();
   }
+  // Sync profile (including PP & BG upload to user-media bucket) immediately if signed in
+  if (window.CloudSync && CloudSync.user && navigator.onLine) {
+    CloudSync.pushProfileToCloud(profileState.profile)
+      .then(() => {
+        if (typeof hydrateSidebarProfile === 'function') hydrateSidebarProfile();
+        CloudSync.scheduleAutoSync();
+      })
+      .catch(() => {});
+  }
 }
 
 function getInitials(name) {
@@ -85,8 +94,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-async function renderProfile() {
-  if (window.CloudSync) await CloudSync.init();
+async function renderProfile({ skipCloudInit = false } = {}) {
   await loadUserProfile();
   profileState.evalData = await evaluateUserStatsAndAchievements(APP_STATE.currentLevel);
 
@@ -94,6 +102,15 @@ async function renderProfile() {
   renderProfileQuickStats();
   renderActivityHeatmap();
   renderAchievementsSection();
+
+  // Never block page load on CloudSync; refresh header once CloudSync is ready
+  if (!skipCloudInit && window.CloudSync) {
+    CloudSync.init()
+      .then(() => {
+        renderProfileHeader();
+      })
+      .catch(() => {});
+  }
 }
 
 function renderProfileHeader() {

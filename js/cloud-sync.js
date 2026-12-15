@@ -1,7 +1,9 @@
 /**
- * English Master - Cloud Sync & Anti-Double Push Notifications (Supabase)
- * - Offline-first: IndexedDB remains primary storage; auto-syncs to Supabase when signed in & online
- * - Mandatory email verification on signup
+ * English Master - Hardened Cloud Sync, Profile Sync & Anti-Double Push (Supabase)
+ * - Deadlock-free PKCE Auth (never calls DB inside onAuthStateChange lock)
+ * - Strict Email Verification enforced both client-side & DB RLS (private.is_verified_user)
+ * - Full Cross-Device Sync: Avatar & Cover (user-media bucket), Profile (user_profiles table),
+ *   and smart merge of Vocab, Grammar, Reading, Listening, Heatmap, Achievements & Streak
  * - Anti-Double Push: Installed PWA App automatically supersedes browser push on the same device
  */
 
@@ -10,12 +12,48 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KFI-kc9jj3r_4a5bnNpaSA_Io3G12iC
 const VAPID_PUBLIC_KEY = 'BI3yF06MmZDJiNp1EGqHbIw_W0bSSrhRwkP01TPYlA7OQoWqMkoXcbsYUadjVE2LvHdcGtqejmq4X3_b6Wx4ifo';
 const SUPABASE_CDN_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js';
 
+function _withTimeout(promise, ms, fallbackValue = null) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((resolve) => {
+      timer = setTimeout(() => resolve(fallbackValue), ms);
+    })
+  ]).finally(() => clearTimeout(timer));
+}
+
+function _isVerifiedSessionUser(user) {
+  if (!user) return false;
+  // OAuth providers (Google) or confirmed email accounts always have email_confirmed_at / confirmed_at
+  return Boolean(user.email_confirmed_at || user.confirmed_at || user.app_metadata?.provider === 'google');
+}
+
+function _validateStrongPassword(pw) {
+  if (!pw || pw.length < 8) return 'Kata sandi minimal 8 karakter.';
+  if (!/[a-z]/.test(pw)) return 'Kata sandi wajib mengandung minimal 1 huruf kecil (a-z).';
+  if (!/[A-Z]/.test(pw)) return 'Kata sandi wajib mengandung minimal 1 huruf besar (A-Z).';
+  if (!/[0-9]/.test(pw)) return 'Kata sandi wajib mengandung minimal 1 angka (0-9).';
+  return null;
+}
+
+function _dataUrlToBlob(dataUrl) {
+  const parts = String(dataUrl).split(',');
+  const mimeMatch = parts[0].match(/:(.*?);/);
+  const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+  const binary = atob(parts[1]);
+  const arr = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) arr[i] = binary.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
 const CloudSync = {
   client: null,
   user: null,
   _sdkPromise: null,
+  _initPromise: null,
   _syncTimer: null,
   _isSyncing: false,
+  _initialSyncDone: false,
   lastSyncAt: null,
 
   getDeviceId() {
@@ -38,55 +76,155 @@ const CloudSync = {
     }
     if (this._sdkPromise) return this._sdkPromise;
 
-    this._sdkPromise = new Promise((resolve) => {
-      const script = document.createElement('script');
-      script.src = SUPABASE_CDN_URL;
-      script.async = true;
-      script.onload = () => resolve(window.supabase || null);
-      script.onerror = () => resolve(null);
-      document.head.appendChild(script);
-    });
+    this._sdkPromise = _withTimeout(
+      new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = SUPABASE_CDN_URL;
+        script.async = true;
+        script.onload = () => resolve(window.supabase || null);
+        script.onerror = () => resolve(null);
+        document.head.appendChild(script);
+      }),
+      6000,
+      null
+    );
     return this._sdkPromise;
   },
 
   async init() {
     if (this.client) return this.client;
-    const sdk = await this._loadSdk();
-    if (!sdk || typeof sdk.createClient !== 'function') return null;
+    if (this._initPromise) return this._initPromise;
 
-    this.client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
+    this._initPromise = (async () => {
+      const sdk = await this._loadSdk();
+      if (!sdk || typeof sdk.createClient !== 'function') {
+        this._initPromise = null;
+        return null;
       }
-    });
 
-    try {
-      const { data } = await this.client.auth.getSession();
-      this.user = data?.session?.user || null;
-      this.lastSyncAt = await getSetting('cloud_last_sync', null);
-
-      this.client.auth.onAuthStateChange(async (event, session) => {
-        this.user = session?.user || null;
-        if (event === 'SIGNED_IN' && this.user) {
-          await this._hydrateProfileFromOAuth(this.user);
-          await this.smartSync();
+      this.client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: 'pkce'
         }
-        if (typeof renderCloudSyncSettings === 'function') renderCloudSyncSettings();
-        if (typeof renderProfile === 'function') renderProfile();
-        if (typeof hydrateSidebarProfile === 'function') hydrateSidebarProfile();
       });
 
-      // If opened inside Installed App while logged in, ensure any old browser push sub on this device is disabled (anti-double)
-      if (this.user && this.isStandaloneApp()) {
-        this._enforceAntiDoubleForApp().catch(() => {});
-      }
-    } catch (e) {
-      console.warn('CloudSync init warning:', e);
-    }
+      try {
+        // Detect if returning from email verification or OAuth callback
+        const urlParams = new URLSearchParams(window.location.search);
+        const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+        const hasAuthCallback = Boolean(
+          urlParams.get('code') ||
+          hashParams.get('access_token') ||
+          urlParams.get('type') === 'signup' ||
+          hashParams.get('type') === 'signup'
+        );
 
-    return this.client;
+        const sessionRes = await _withTimeout(this.client.auth.getSession(), 5000, { data: { session: null } });
+        const rawUser = sessionRes?.data?.session?.user || null;
+
+        if (rawUser && !_isVerifiedSessionUser(rawUser)) {
+          // Strict enforcement: reject unverified sessions
+          await this.client.auth.signOut().catch(() => {});
+          this.user = null;
+        } else {
+          this.user = rawUser;
+        }
+
+        if (hasAuthCallback && this.user) {
+          // Clean sensitive auth tokens/codes from browser URL bar
+          try {
+            const cleanUrl = window.location.origin + window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+          } catch (e) {}
+          if (typeof showToast === 'function') {
+            showToast('Email terverifikasi! Menyinkronkan data Cloud kamu...', 'success', 4000);
+          }
+        }
+
+        this.lastSyncAt = await getSetting('cloud_last_sync', null);
+
+        // CRITICAL: onAuthStateChange callback MUST be synchronous!
+        // Never await Supabase DB queries directly inside onAuthStateChange (causes v2 Web Lock deadlock).
+        this.client.auth.onAuthStateChange((event, session) => {
+          const nextUser = session?.user || null;
+          if (nextUser && !_isVerifiedSessionUser(nextUser)) {
+            this.user = null;
+            return;
+          }
+          this.user = nextUser;
+
+          if (event === 'SIGNED_IN' && this.user) {
+            // Defer async sync outside the auth lock to prevent deadlocks
+            setTimeout(() => {
+              this._onSignedInDeferred(this.user).catch((e) => console.warn('Deferred sync error:', e));
+            }, 50);
+          } else if (event === 'SIGNED_OUT') {
+            this._initialSyncDone = false;
+            setTimeout(() => this._refreshAllVisibleUI(), 0);
+          }
+        });
+
+        // If already signed in on page load, do a silent background sync once (non-blocking!)
+        if (this.user && !this._initialSyncDone) {
+          this._initialSyncDone = true;
+          setTimeout(() => {
+            this.smartSync({ silent: true })
+              .then((changed) => {
+                if (changed) this._refreshAllVisibleUI();
+              })
+              .catch(() => {});
+            if (this.isStandaloneApp()) {
+              this._enforceAntiDoubleForApp().catch(() => {});
+            }
+          }, 150);
+        }
+      } catch (e) {
+        console.warn('CloudSync init warning:', e);
+      }
+
+      return this.client;
+    })();
+
+    return this._initPromise;
+  },
+
+  async _onSignedInDeferred(user) {
+    if (!user) return;
+    await this._handleAccountSwitchIfNeeded(user.id);
+    await this._hydrateProfileFromOAuth(user);
+    await this.smartSync({ silent: true });
+    if (this.isStandaloneApp()) {
+      this._enforceAntiDoubleForApp().catch(() => {});
+    }
+    this._refreshAllVisibleUI();
+  },
+
+  async _handleAccountSwitchIfNeeded(newUserId) {
+    try {
+      const prevUserId = localStorage.getItem('em_last_user_id');
+      if (prevUserId && prevUserId !== newUserId) {
+        // Different account signed in on this browser: clear previous user's local data first
+        await dbClear(STORES.VOCAB_PROGRESS);
+        await dbClear(STORES.GRAMMAR_PROGRESS);
+        await dbClear(STORES.READING_PROGRESS);
+        await dbClear(STORES.SETTINGS);
+      }
+      localStorage.setItem('em_last_user_id', newUserId);
+    } catch (e) {}
+  },
+
+  _refreshAllVisibleUI() {
+    try {
+      if (typeof hydrateSidebarProfile === 'function') hydrateSidebarProfile();
+      if (typeof renderCloudSyncSettings === 'function') renderCloudSyncSettings();
+      if (typeof renderPushNotificationSettings === 'function') renderPushNotificationSettings();
+      if (typeof renderAppStats === 'function') renderAppStats();
+      if (typeof renderProfile === 'function') renderProfile({ skipCloudInit: true });
+      if (typeof renderHome === 'function') renderHome();
+    } catch (e) {}
   },
 
   async _hydrateProfileFromOAuth(user) {
@@ -107,13 +245,17 @@ const CloudSync = {
     } catch (e) {}
   },
 
+  // ─── Authentication ────────────────────────────────────────────────────────
   async signInWithGoogle() {
     const sb = await this.init();
     if (!sb) throw new Error('Tidak dapat terhubung ke server Cloud. Cek koneksi internet.');
     const redirectUrl = window.location.origin + window.location.pathname;
     const { data, error } = await sb.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: redirectUrl }
+      options: {
+        redirectTo: redirectUrl,
+        queryParams: { access_type: 'offline', prompt: 'select_account' }
+      }
     });
     if (error) throw error;
     return data;
@@ -122,25 +264,50 @@ const CloudSync = {
   async signUp(email, password) {
     const sb = await this.init();
     if (!sb) throw new Error('Tidak dapat terhubung ke server Cloud. Cek koneksi internet.');
-    const redirectUrl = window.location.origin + (typeof getAppBase === 'function' ? getAppBase() : '/') + 'settings.html';
+
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      throw new Error('Format email tidak valid.');
+    }
+    const pwErr = _validateStrongPassword(password);
+    if (pwErr) throw new Error(pwErr);
+
+    const redirectUrl = window.location.origin + (typeof getAppBase === 'function' ? getAppBase() : '/') + 'profile.html';
     const { data, error } = await sb.auth.signUp({
-      email,
+      email: cleanEmail,
       password,
       options: { emailRedirectTo: redirectUrl }
     });
     if (error) throw error;
+    // Supabase returns empty identities array if email is already registered (anti-enumeration)
+    if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      throw new Error('Email ini sudah terdaftar. Silakan langsung Masuk atau klik Lupa Kata Sandi.');
+    }
     return data;
   },
 
   async resendVerification(email) {
     const sb = await this.init();
     if (!sb) throw new Error('Tidak dapat terhubung ke server Cloud.');
-    const redirectUrl = window.location.origin + (typeof getAppBase === 'function' ? getAppBase() : '/') + 'settings.html';
+    const redirectUrl = window.location.origin + (typeof getAppBase === 'function' ? getAppBase() : '/') + 'profile.html';
     const { error } = await sb.auth.resend({
       type: 'signup',
-      email,
+      email: String(email || '').trim().toLowerCase(),
       options: { emailRedirectTo: redirectUrl }
     });
+    if (error) throw error;
+    return true;
+  },
+
+  async sendPasswordReset(email) {
+    const sb = await this.init();
+    if (!sb) throw new Error('Tidak dapat terhubung ke server Cloud.');
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      throw new Error('Masukkan alamat email terlebih dahulu.');
+    }
+    const redirectUrl = window.location.origin + (typeof getAppBase === 'function' ? getAppBase() : '/') + 'settings.html';
+    const { error } = await sb.auth.resetPasswordForEmail(cleanEmail, { redirectTo: redirectUrl });
     if (error) throw error;
     return true;
   },
@@ -148,11 +315,22 @@ const CloudSync = {
   async signIn(email, password) {
     const sb = await this.init();
     if (!sb) throw new Error('Tidak dapat terhubung ke server Cloud. Cek koneksi internet.');
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: String(email || '').trim().toLowerCase(),
+      password
+    });
     if (error) throw error;
+
+    if (!_isVerifiedSessionUser(data.user)) {
+      await sb.auth.signOut().catch(() => {});
+      throw new Error('Email not confirmed');
+    }
+
     this.user = data.user;
-    // Smart sync on login: pull if cloud has data, else push local data
-    await this.smartSync();
+    this._initialSyncDone = true;
+    await this._handleAccountSwitchIfNeeded(this.user.id);
+    await this.smartSync({ silent: true });
+    this._refreshAllVisibleUI();
     return data;
   },
 
@@ -161,14 +339,95 @@ const CloudSync = {
     if (!sb) return;
     await sb.auth.signOut();
     this.user = null;
+    this._initialSyncDone = false;
   },
 
+  // ─── Profile Media Upload (user-media Storage bucket) ──────────────────────
+  async uploadProfileImage(kind, dataUrl) {
+    if (!dataUrl || !String(dataUrl).startsWith('data:image/')) return dataUrl;
+    const sb = await this.init();
+    if (!sb || !this.user || !navigator.onLine) return dataUrl;
+
+    try {
+      const blob = _dataUrlToBlob(dataUrl);
+      const ext = blob.type === 'image/webp' ? 'webp' : (blob.type === 'image/png' ? 'png' : 'jpg');
+      const filePath = `${this.user.id}/${kind}.${ext}`;
+      const { error } = await sb.storage
+        .from('user-media')
+        .upload(filePath, blob, {
+          contentType: blob.type,
+          upsert: true,
+          cacheControl: '3600'
+        });
+
+      if (error) {
+        console.warn('user-media upload fallback to base64:', error.message);
+        return dataUrl;
+      }
+
+      const { data: pub } = sb.storage.from('user-media').getPublicUrl(filePath);
+      if (pub?.publicUrl) {
+        return `${pub.publicUrl}?v=${Date.now()}`;
+      }
+      return dataUrl;
+    } catch (e) {
+      return dataUrl;
+    }
+  },
+
+  async pushProfileToCloud(profileObj) {
+    const sb = await this.init();
+    if (!sb || !this.user || !navigator.onLine) return false;
+    try {
+      const p = profileObj || (await getSetting('user_profile')) || {};
+      let avatarUrl = p.avatar || null;
+      let coverUrl = p.cover || null;
+
+      // Migrate base64 images to Supabase Storage user-media bucket automatically
+      if (avatarUrl && avatarUrl.startsWith('data:image/')) {
+        const uploaded = await this.uploadProfileImage('avatar', avatarUrl);
+        if (uploaded !== avatarUrl) {
+          avatarUrl = uploaded;
+          p.avatar = uploaded;
+          await setSetting('user_profile', p);
+        }
+      }
+      if (coverUrl && coverUrl.startsWith('data:image/')) {
+        const uploaded = await this.uploadProfileImage('cover', coverUrl);
+        if (uploaded !== coverUrl) {
+          coverUrl = uploaded;
+          p.cover = uploaded;
+          await setSetting('user_profile', p);
+        }
+      }
+
+      const allowedStyles = ['default', 'cyan', 'violet', 'gold', 'emerald', 'rose'];
+      const payload = {
+        user_id: this.user.id,
+        display_name: String(p.name || 'Pelajar English Master').trim().slice(0, 80) || 'Pelajar English Master',
+        headline: String(p.headline || '').slice(0, 160),
+        bio: String(p.bio || '').slice(0, 500),
+        bio_style: allowedStyles.includes(p.bioStyle) ? p.bioStyle : 'default',
+        avatar_url: avatarUrl,
+        cover_url: coverUrl
+      };
+
+      const { error } = await sb.from('user_profiles').upsert(payload, { onConflict: 'user_id' });
+      if (error) throw error;
+      return true;
+    } catch (err) {
+      console.warn('pushProfileToCloud error:', err);
+      return false;
+    }
+  },
+
+  // ─── Progress & Settings Sync ──────────────────────────────────────────────
   scheduleAutoSync() {
     if (!this.user || !navigator.onLine) return;
     clearTimeout(this._syncTimer);
     this._syncTimer = setTimeout(() => {
       this.pushToCloud({ silent: true }).catch(() => {});
-    }, 3500);
+    }, 2500);
   },
 
   async pushToCloud({ silent = false } = {}) {
@@ -177,6 +436,13 @@ const CloudSync = {
     this._isSyncing = true;
 
     try {
+      // 1. Push normalized profile first (also migrates any base64 avatar/cover to user-media CDN)
+      const localProfile = await getSetting('user_profile');
+      if (localProfile) {
+        await this.pushProfileToCloud(localProfile);
+      }
+
+      // 2. Push learning progress + lightweight settings
       const [vocabProgress, grammarProgress, readingProgress, settings, streakCount, activityLog] = await Promise.all([
         getAllVocabProgress(),
         getAllGrammarProgress(),
@@ -186,10 +452,11 @@ const CloudSync = {
         getActivityLog()
       ]);
 
-      // Exclude huge dictionary audio metadata cache from cloud payload
-      const cleanSettings = (settings || []).filter(s => s.key !== 'audio_dict_meta');
+      // Exclude huge audio_dict_meta & redundant cloud_last_sync; keep user_profile lightweight (URLs)
+      const cleanSettings = (settings || []).filter(
+        (s) => s.key !== 'audio_dict_meta' && s.key !== 'cloud_last_sync'
+      );
 
-      // Find latest active date from activity_log
       const activeDates = Object.entries(activityLog || {})
         .filter(([, v]) => (v?.total || 0) > 0)
         .map(([d]) => d)
@@ -204,7 +471,7 @@ const CloudSync = {
         reading_progress: readingProgress || [],
         settings: cleanSettings,
         last_active_date: lastActiveDate,
-        streak_count: streakCount || 0,
+        streak_count: Math.max(0, Number(streakCount) || 0),
         updated_at: nowIso
       }, { onConflict: 'user_id' });
 
@@ -213,10 +480,11 @@ const CloudSync = {
       this.lastSyncAt = nowIso;
       await setSetting('cloud_last_sync', nowIso);
       if (!silent && typeof showToast === 'function') {
-        showToast('Progres berhasil disinkronkan ke Cloud!', 'success');
+        showToast('Profil & progres berhasil disimpan ke Cloud!', 'success');
       }
       return true;
     } catch (err) {
+      console.warn('pushToCloud error:', err);
       if (!silent && typeof showToast === 'function') {
         showToast('Gagal sinkronisasi ke Cloud: ' + (err.message || err), 'error');
       }
@@ -226,49 +494,93 @@ const CloudSync = {
     }
   },
 
+  async _applyProfileFromCloudRow(cloudProfileRow) {
+    if (!cloudProfileRow) return false;
+    const localProf = (await getSetting('user_profile')) || {};
+    const mergedProfile = {
+      ...localProf,
+      name: cloudProfileRow.display_name || localProf.name || 'Pelajar English Master',
+      headline: cloudProfileRow.headline ?? localProf.headline ?? 'Membangun kebiasaan belajar Bahasa Inggris setiap hari',
+      bio: cloudProfileRow.bio ?? localProf.bio ?? 'Fokus meningkatkan kosakata, grammar, reading, dan listening secara konsisten.',
+      bioStyle: cloudProfileRow.bio_style || localProf.bioStyle || 'default',
+      avatar: cloudProfileRow.avatar_url || localProf.avatar || null,
+      cover: cloudProfileRow.cover_url || localProf.cover || null
+    };
+    await setSetting('user_profile', mergedProfile);
+    return true;
+  },
+
+  async _applySettingsSideEffects() {
+    try {
+      const theme = await getSetting('theme');
+      if (theme) {
+        localStorage.setItem('english-master_theme', JSON.stringify(theme));
+        if (typeof setTheme === 'function') setTheme(theme);
+      }
+      const lvl = await getSetting('currentLevel');
+      if (lvl && window.APP_STATE) {
+        window.APP_STATE.currentLevel = lvl;
+      }
+    } catch (e) {}
+  },
+
   async pullFromCloud({ silent = false } = {}) {
     const sb = await this.init();
     if (!sb || !this.user) return false;
 
     try {
-      const { data, error } = await sb
-        .from('user_sync_state')
-        .select('*')
-        .eq('user_id', this.user.id)
-        .maybeSingle();
+      const [syncRes, profRes] = await Promise.all([
+        sb.from('user_sync_state').select('*').eq('user_id', this.user.id).maybeSingle(),
+        sb.from('user_profiles').select('*').eq('user_id', this.user.id).maybeSingle()
+      ]);
 
-      if (error) throw error;
-      if (!data) {
+      if (syncRes.error) throw syncRes.error;
+      const data = syncRes.data;
+      const cloudProfile = profRes.data;
+
+      if (!data && !cloudProfile) {
         if (!silent && typeof showToast === 'function') {
-          showToast('Belum ada data tersimpan di Cloud. Mengunggah data lokal...', 'info');
+          showToast('Belum ada data di Cloud. Mengunggah data lokal...', 'info');
         }
         return await this.pushToCloud({ silent });
       }
 
-      if (Array.isArray(data.vocab_progress) && data.vocab_progress.length > 0) {
-        await dbClear(STORES.VOCAB_PROGRESS);
-        await dbPutAll(STORES.VOCAB_PROGRESS, data.vocab_progress);
-      }
-      if (Array.isArray(data.grammar_progress) && data.grammar_progress.length > 0) {
-        await dbClear(STORES.GRAMMAR_PROGRESS);
-        await dbPutAll(STORES.GRAMMAR_PROGRESS, data.grammar_progress);
-      }
-      if (Array.isArray(data.reading_progress) && data.reading_progress.length > 0) {
-        await dbClear(STORES.READING_PROGRESS);
-        await dbPutAll(STORES.READING_PROGRESS, data.reading_progress);
-      }
-      if (Array.isArray(data.settings) && data.settings.length > 0) {
-        await dbPutAll(STORES.SETTINGS, data.settings);
+      if (data) {
+        if (Array.isArray(data.vocab_progress)) {
+          await dbClear(STORES.VOCAB_PROGRESS);
+          if (data.vocab_progress.length > 0) await dbPutAll(STORES.VOCAB_PROGRESS, data.vocab_progress);
+        }
+        if (Array.isArray(data.grammar_progress)) {
+          await dbClear(STORES.GRAMMAR_PROGRESS);
+          if (data.grammar_progress.length > 0) await dbPutAll(STORES.GRAMMAR_PROGRESS, data.grammar_progress);
+        }
+        if (Array.isArray(data.reading_progress)) {
+          await dbClear(STORES.READING_PROGRESS);
+          if (data.reading_progress.length > 0) await dbPutAll(STORES.READING_PROGRESS, data.reading_progress);
+        }
+        if (Array.isArray(data.settings) && data.settings.length > 0) {
+          await dbPutAll(STORES.SETTINGS, data.settings);
+        }
       }
 
-      this.lastSyncAt = data.updated_at || new Date().toISOString();
+      // Dedicated user_profiles table is authoritative for PP, BG, Name, Headline, Bio
+      if (cloudProfile) {
+        await this._applyProfileFromCloudRow(cloudProfile);
+      }
+
+      await this._applySettingsSideEffects();
+
+      this.lastSyncAt = (data?.updated_at || cloudProfile?.updated_at || new Date().toISOString());
       await setSetting('cloud_last_sync', this.lastSyncAt);
 
+      this._refreshAllVisibleUI();
+
       if (!silent && typeof showToast === 'function') {
-        showToast('Data berhasil dipulihkan dari Cloud!', 'success');
+        showToast('Profil & progres berhasil dipulihkan dari Cloud!', 'success');
       }
       return true;
     } catch (err) {
+      console.warn('pullFromCloud error:', err);
       if (!silent && typeof showToast === 'function') {
         showToast('Gagal mengambil data dari Cloud: ' + (err.message || err), 'error');
       }
@@ -276,20 +588,159 @@ const CloudSync = {
     }
   },
 
-  async smartSync() {
+  async smartSync({ silent = true } = {}) {
     const sb = await this.init();
-    if (!sb || !this.user) return;
-    const { data } = await sb
-      .from('user_sync_state')
-      .select('updated_at, vocab_progress')
-      .eq('user_id', this.user.id)
-      .maybeSingle();
+    if (!sb || !this.user || this._isSyncing) return false;
 
-    const localVocab = await getAllVocabProgress();
-    if (data && (data.vocab_progress?.length || 0) >= localVocab.length) {
-      await this.pullFromCloud({ silent: true });
-    } else {
-      await this.pushToCloud({ silent: true });
+    try {
+      const [syncRes, profRes] = await Promise.all([
+        sb.from('user_sync_state').select('*').eq('user_id', this.user.id).maybeSingle(),
+        sb.from('user_profiles').select('*').eq('user_id', this.user.id).maybeSingle()
+      ]);
+
+      const cloudSync = syncRes.data;
+      const cloudProfile = profRes.data;
+
+      // Brand-new cloud account -> push everything local up to Cloud
+      if (!cloudSync && !cloudProfile) {
+        await this.pushToCloud({ silent });
+        return true;
+      }
+
+      // 1. Merge Vocab Progress (keep higher mastery / newer review)
+      const localVocab = await getAllVocabProgress();
+      const vocabMap = new Map();
+      for (const item of (cloudSync?.vocab_progress || [])) {
+        if (item?.word_id) vocabMap.set(item.word_id, item);
+      }
+      let localHadNewer = false;
+      for (const item of localVocab) {
+        if (!item?.word_id) continue;
+        const existing = vocabMap.get(item.word_id);
+        if (!existing) {
+          vocabMap.set(item.word_id, item);
+          localHadNewer = true;
+        } else {
+          const scoreA = item.mastery_score || 0;
+          const scoreB = existing.mastery_score || 0;
+          const timeA = new Date(item.last_review || 0).getTime();
+          const timeB = new Date(existing.last_review || 0).getTime();
+          if (scoreA > scoreB || (scoreA === scoreB && timeA > timeB)) {
+            vocabMap.set(item.word_id, item);
+            localHadNewer = true;
+          }
+        }
+      }
+      const mergedVocab = Array.from(vocabMap.values());
+      await dbClear(STORES.VOCAB_PROGRESS);
+      if (mergedVocab.length > 0) await dbPutAll(STORES.VOCAB_PROGRESS, mergedVocab);
+
+      // 2. Merge Grammar Progress
+      const localGrammar = await getAllGrammarProgress();
+      const grammarMap = new Map();
+      for (const item of (cloudSync?.grammar_progress || [])) {
+        if (item?.grammar_id) grammarMap.set(item.grammar_id, item);
+      }
+      for (const item of localGrammar) {
+        if (!item?.grammar_id) continue;
+        const existing = grammarMap.get(item.grammar_id);
+        if (!existing || (item.quiz_score || 0) > (existing.quiz_score || 0)) {
+          grammarMap.set(item.grammar_id, item);
+          localHadNewer = true;
+        }
+      }
+      const mergedGrammar = Array.from(grammarMap.values());
+      await dbClear(STORES.GRAMMAR_PROGRESS);
+      if (mergedGrammar.length > 0) await dbPutAll(STORES.GRAMMAR_PROGRESS, mergedGrammar);
+
+      // 3. Merge Reading Progress
+      const localReading = await getAllReadingProgress();
+      const readingMap = new Map();
+      for (const item of (cloudSync?.reading_progress || [])) {
+        if (item?.reading_id) readingMap.set(item.reading_id, item);
+      }
+      for (const item of localReading) {
+        if (!item?.reading_id) continue;
+        const existing = readingMap.get(item.reading_id);
+        if (!existing || (item.completed && !existing.completed) || (item.score || 0) > (existing.score || 0)) {
+          readingMap.set(item.reading_id, item);
+          localHadNewer = true;
+        }
+      }
+      const mergedReading = Array.from(readingMap.values());
+      await dbClear(STORES.READING_PROGRESS);
+      if (mergedReading.length > 0) await dbPutAll(STORES.READING_PROGRESS, mergedReading);
+
+      // 4. Merge Settings (Cloud base + union of activity_log, listening_progress, achievement_unlocks, max streak)
+      const localSettingsList = await dbGetAll(STORES.SETTINGS);
+      const localSettingsMap = new Map((localSettingsList || []).map((s) => [s.key, s.value]));
+      const cloudSettingsMap = new Map((cloudSync?.settings || []).map((s) => [s.key, s.value]));
+
+      const mergedSettingsMap = new Map(localSettingsMap);
+      for (const [k, v] of cloudSettingsMap.entries()) {
+        if (k === 'activity_log' && typeof v === 'object' && v) {
+          const loc = localSettingsMap.get('activity_log') || {};
+          const combined = { ...v };
+          for (const [dateKey, entry] of Object.entries(loc)) {
+            if (!combined[dateKey]) {
+              combined[dateKey] = entry;
+              localHadNewer = true;
+            } else {
+              const c = combined[dateKey];
+              combined[dateKey] = {
+                vocab: Math.max(c.vocab || 0, entry.vocab || 0),
+                grammar: Math.max(c.grammar || 0, entry.grammar || 0),
+                reading: Math.max(c.reading || 0, entry.reading || 0),
+                listening: Math.max(c.listening || 0, entry.listening || 0),
+                total: Math.max(c.total || 0, entry.total || 0)
+              };
+            }
+          }
+          mergedSettingsMap.set(k, combined);
+        } else if (k === 'listening_progress' && typeof v === 'object' && v) {
+          const loc = localSettingsMap.get('listening_progress') || {};
+          const combined = { ...v };
+          for (const [vid, rec] of Object.entries(loc)) {
+            if (!combined[vid] || (rec?.score || 0) > (combined[vid]?.score || 0)) {
+              combined[vid] = rec;
+              localHadNewer = true;
+            }
+          }
+          mergedSettingsMap.set(k, combined);
+        } else if (k === 'achievement_unlocks' && typeof v === 'object' && v) {
+          const loc = localSettingsMap.get('achievement_unlocks') || {};
+          mergedSettingsMap.set(k, { ...loc, ...v });
+        } else if (k === 'streak_count' || k === 'longest_streak') {
+          mergedSettingsMap.set(k, Math.max(Number(v) || 0, Number(localSettingsMap.get(k)) || 0));
+        } else if (k !== 'audio_dict_meta' && k !== 'cloud_last_sync') {
+          // Cloud wins for profile/theme/level/preferences
+          mergedSettingsMap.set(k, v);
+        }
+      }
+
+      const mergedSettingsArr = Array.from(mergedSettingsMap.entries()).map(([key, value]) => ({ key, value }));
+      if (mergedSettingsArr.length > 0) {
+        await dbPutAll(STORES.SETTINGS, mergedSettingsArr);
+      }
+
+      // 5. Authoritative Profile from public.user_profiles (PP, BG, Nama, Headline, Bio, BioStyle)
+      if (cloudProfile) {
+        await this._applyProfileFromCloudRow(cloudProfile);
+      }
+
+      await this._applySettingsSideEffects();
+
+      this.lastSyncAt = cloudSync?.updated_at || cloudProfile?.updated_at || new Date().toISOString();
+      await setSetting('cloud_last_sync', this.lastSyncAt);
+
+      // Push back only if local device had new progress not yet in cloud
+      if (localHadNewer) {
+        await this.pushToCloud({ silent: true });
+      }
+      return true;
+    } catch (err) {
+      console.warn('smartSync error:', err);
+      return false;
     }
   },
 
@@ -309,7 +760,6 @@ const CloudSync = {
     const sb = await this.init();
     if (!sb || !this.user) return;
     const deviceId = this.getDeviceId();
-    // If user is running inside Installed App, disable any browser-mode subscription on this same device
     await sb
       .from('push_subscriptions')
       .update({ enabled: false, updated_at: new Date().toISOString() })
@@ -327,9 +777,11 @@ const CloudSync = {
     let hasActiveSub = false;
     if (supported) {
       try {
-        const reg = await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.getSubscription();
-        hasActiveSub = Boolean(sub);
+        const reg = await _withTimeout(navigator.serviceWorker.ready, 2500, null);
+        if (reg) {
+          const sub = await reg.pushManager.getSubscription();
+          hasActiveSub = Boolean(sub);
+        }
       } catch (e) {}
     }
     return { supported, permission, isApp, hasActiveSub, enabled: localPref.enabled && hasActiveSub, hour: localPref.hour ?? 20 };
@@ -361,10 +813,8 @@ const CloudSync = {
 
     await setSetting('push_reminder_pref', { enabled: true, hour: Number(reminderHour) });
 
-    // Save to Supabase if signed in (with Anti-Double deduplication)
     const sb = await this.init();
     if (sb && this.user && subJson?.endpoint && subJson?.keys) {
-      // If browser mode, check whether Installed App already handles push on this device
       if (!isApp) {
         const { data: appSub } = await sb
           .from('push_subscriptions')
@@ -379,7 +829,6 @@ const CloudSync = {
           return { skippedBecauseAppInstalled: true };
         }
       } else {
-        // Installed App takes priority: disable browser subscription on this device
         await this._enforceAntiDoubleForApp();
       }
 
@@ -407,8 +856,8 @@ const CloudSync = {
 
     if ('serviceWorker' in navigator) {
       try {
-        const reg = await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.getSubscription();
+        const reg = await _withTimeout(navigator.serviceWorker.ready, 2500, null);
+        const sub = reg ? await reg.pushManager.getSubscription() : null;
         if (sub) {
           const endpoint = sub.endpoint;
           await sub.unsubscribe();
@@ -469,14 +918,14 @@ function buildCloudAuthPanelHtml(prefix = 'auth') {
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <strong style="font-size:15px;color:var(--text)">${user.email}</strong>
-            <span class="badge badge-teal" style="font-size:10.5px">Akun Terverifikasi</span>
+            <span class="badge badge-teal" style="font-size:10.5px">Email Terverifikasi</span>
           </div>
           <div class="text-xs text-muted" style="margin-top:4px">Sinkronisasi terakhir: ${lastSync}</div>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="cloudUI_signOut('${prefix}')">Keluar</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="cloudUI_pushNow('${prefix}')">Unggah ke Cloud</button>
+        <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="cloudUI_pushNow('${prefix}')">Simpan ke Cloud</button>
         <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="cloudUI_pullNow('${prefix}')">Tarik dari Cloud</button>
       </div>
     `;
@@ -484,7 +933,7 @@ function buildCloudAuthPanelHtml(prefix = 'auth') {
 
   return `
     <p class="text-soft text-sm" style="line-height:1.55;margin-bottom:14px">
-      Masuk untuk menyinkronkan progres belajar, profil, heatmap, dan achievements ke Cloud secara otomatis.
+      Masuk untuk menyinkronkan foto profil, cover, bio, heatmap, achievements, dan seluruh progres belajar lintas perangkat.
     </p>
 
     <button type="button" class="btn-google" onclick="cloudUI_googleSignIn('${prefix}')">
@@ -496,13 +945,16 @@ function buildCloudAuthPanelHtml(prefix = 'auth') {
 
     <div class="profile-form">
       <input type="email" id="${prefix}-email" class="profile-input" placeholder="Email aktif (contoh: nama@gmail.com)" autocomplete="email">
-      <input type="password" id="${prefix}-password" class="profile-input" placeholder="Kata sandi (minimal 6 karakter)" autocomplete="current-password">
-      <div id="${prefix}-msg" class="text-xs" style="min-height:16px"></div>
+      <input type="password" id="${prefix}-password" class="profile-input" placeholder="Kata sandi (min 8 karakter: Huruf Besar, kecil & angka)" autocomplete="current-password">
+      <div id="${prefix}-msg" class="text-xs" style="min-height:16px;line-height:1.45"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="cloudUI_signIn('${prefix}')">Masuk</button>
         <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="cloudUI_signUp('${prefix}')">Daftar Akun Baru</button>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="${prefix}-resend" style="display:none;font-size:12px" onclick="cloudUI_resend('${prefix}')">Kirim Ulang Email Verifikasi</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px">
+        <button type="button" class="btn btn-ghost btn-sm" style="font-size:12px;padding:4px 8px" onclick="cloudUI_forgotPassword('${prefix}')">Lupa kata sandi?</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="${prefix}-resend" style="display:none;font-size:12px;padding:4px 8px;color:var(--primary)" onclick="cloudUI_resend('${prefix}')">Kirim Ulang Verifikasi</button>
+      </div>
     </div>
   `;
 }
@@ -515,7 +967,7 @@ async function cloudUI_googleSignIn(prefix) {
   } catch (err) {
     const raw = (err?.message || '').toLowerCase();
     const friendly = raw.includes('provider is not enabled') || raw.includes('unsupported provider')
-      ? 'Login Google belum diaktifkan di Supabase Dashboard (Authentication → Providers → Google). Sementara ini kamu bisa masuk pakai Email di bawah.'
+      ? 'Login Google perlu diaktifkan dulu di Supabase Dashboard (Authentication → Providers → Google) + Client ID Google Cloud. Sementara ini kamu bisa masuk pakai Email di bawah.'
       : (err?.message || 'Gagal masuk dengan Google.');
     if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = friendly; }
     if (typeof showToast === 'function') showToast(friendly, 'warning', 5000);
@@ -526,12 +978,17 @@ async function cloudUI_signUp(prefix) {
   const email = (document.getElementById(`${prefix}-email`)?.value || '').trim();
   const password = document.getElementById(`${prefix}-password`)?.value || '';
   const msgEl = document.getElementById(`${prefix}-msg`);
-  if (!email || password.length < 6) {
-    if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = 'Masukkan email valid dan kata sandi minimal 6 karakter.'; }
+  const pwErr = _validateStrongPassword(password);
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = 'Masukkan alamat email aktif yang valid.'; }
+    return;
+  }
+  if (pwErr) {
+    if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = pwErr; }
     return;
   }
   try {
-    if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'Mendaftarkan akun...'; }
+    if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'Mendaftarkan akun & mengirim email verifikasi...'; }
     await CloudSync.signUp(email, password);
     if (msgEl) {
       msgEl.style.color = 'var(--green)';
@@ -554,14 +1011,10 @@ async function cloudUI_signIn(prefix) {
     return;
   }
   try {
-    if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'Memeriksa akun & menyinkronkan data...'; }
+    if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'Memeriksa akun & menyinkronkan profil + progres...'; }
     await CloudSync.signIn(email, password);
-    if (typeof showToast === 'function') showToast('Berhasil masuk & data tersinkronisasi!', 'success');
+    if (typeof showToast === 'function') showToast('Berhasil masuk & seluruh data tersinkronisasi!', 'success');
     if (typeof closeModal === 'function') closeModal('cloud-auth-modal');
-    if (typeof renderCloudSyncSettings === 'function') await renderCloudSyncSettings();
-    if (typeof renderPushNotificationSettings === 'function') await renderPushNotificationSettings();
-    if (typeof renderAppStats === 'function') await renderAppStats();
-    if (typeof renderProfile === 'function') await renderProfile();
   } catch (err) {
     const raw = (err.message || '').toLowerCase();
     if (raw.includes('email not confirmed')) {
@@ -571,6 +1024,19 @@ async function cloudUI_signIn(prefix) {
     } else {
       if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = err.message || 'Email atau kata sandi salah.'; }
     }
+  }
+}
+
+async function cloudUI_forgotPassword(prefix) {
+  const email = (document.getElementById(`${prefix}-email`)?.value || '').trim();
+  const msgEl = document.getElementById(`${prefix}-msg`);
+  try {
+    if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'Mengirim link reset kata sandi...'; }
+    await CloudSync.sendPasswordReset(email);
+    if (msgEl) { msgEl.style.color = 'var(--green)'; msgEl.textContent = 'Link reset kata sandi telah dikirim ke email kamu.'; }
+    if (typeof showToast === 'function') showToast('Cek email untuk reset kata sandi.', 'success');
+  } catch (err) {
+    if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = err.message || 'Gagal mengirim link reset.'; }
   }
 }
 
@@ -585,27 +1051,22 @@ async function cloudUI_resend(prefix) {
   }
 }
 
-async function cloudUI_signOut(prefix) {
+async function cloudUI_signOut() {
   await CloudSync.signOut();
   if (typeof showToast === 'function') showToast('Berhasil keluar dari akun Cloud.', 'info');
   if (typeof closeModal === 'function') closeModal('cloud-auth-modal');
-  if (typeof renderCloudSyncSettings === 'function') await renderCloudSyncSettings();
-  if (typeof renderPushNotificationSettings === 'function') await renderPushNotificationSettings();
-  if (typeof renderProfile === 'function') await renderProfile();
+  CloudSync._refreshAllVisibleUI();
 }
 
 async function cloudUI_pushNow() {
   await CloudSync.pushToCloud({ silent: false });
-  if (typeof renderCloudSyncSettings === 'function') await renderCloudSyncSettings();
-  if (typeof renderProfile === 'function') await renderProfile();
+  CloudSync._refreshAllVisibleUI();
 }
 
 async function cloudUI_pullNow() {
   const ok = await CloudSync.pullFromCloud({ silent: false });
   if (ok) {
-    if (typeof renderCloudSyncSettings === 'function') await renderCloudSyncSettings();
-    if (typeof renderAppStats === 'function') await renderAppStats();
-    if (typeof renderProfile === 'function') await renderProfile();
+    CloudSync._refreshAllVisibleUI();
   }
 }
 
@@ -613,6 +1074,7 @@ window.buildCloudAuthPanelHtml = buildCloudAuthPanelHtml;
 window.cloudUI_googleSignIn = cloudUI_googleSignIn;
 window.cloudUI_signUp = cloudUI_signUp;
 window.cloudUI_signIn = cloudUI_signIn;
+window.cloudUI_forgotPassword = cloudUI_forgotPassword;
 window.cloudUI_resend = cloudUI_resend;
 window.cloudUI_signOut = cloudUI_signOut;
 window.cloudUI_pushNow = cloudUI_pushNow;

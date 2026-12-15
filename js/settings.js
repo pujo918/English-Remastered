@@ -37,11 +37,15 @@ async function renderSettings() {
     renderAudioSettingsUI();
   }
 
-  // Cloud Sync & Push Notifications
+  // Cloud Sync & Push Notifications (non-blocking so Settings never hangs on spinner)
   if (window.CloudSync) {
-    await CloudSync.init();
-    await renderCloudSyncSettings();
-    await renderPushNotificationSettings();
+    renderCloudSyncSettings();
+    CloudSync.init()
+      .then(async () => {
+        await renderCloudSyncSettings();
+        await renderPushNotificationSettings();
+      })
+      .catch(() => {});
   }
 
   // App version / stats
