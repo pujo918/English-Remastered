@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="English Master - Profil belajar, Activity Heatmap harian, dan Pencapaian (Achievements).">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Profil - English Master</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/main.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('english-master_theme');if(t&&JSON.parse(t)==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+</head>
+<body class="app">
+  <!-- Global Loader -->
+  <div id="global-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="content">
+      <!-- LinkedIn-Style Profile Header Card -->
+      <div class="card profile-card mb-md" id="profile-header-card">
+        <div class="spinner" style="margin:30px auto"></div>
+      </div>
+
+      <!-- Quick Stats Grid (Compact: 4-col desktop, 2x2 mobile) -->
+      <div class="profile-stats-compact mb-md" id="profile-quick-stats"></div>
+
+      <!-- Activity Heatmap Card -->
+      <div class="card card-pad mb-md" id="activity-heatmap-card"></div>
+
+      <!-- Achievements Showcase Card -->
+      <div class="card card-pad mb-md" id="profile-achievements-section"></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal Sheet -->
+  <div class="modal-overlay" id="edit-profile-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div id="edit-profile-content"></div>
+    </div>
+  </div>
+
+  <!-- Direct Cloud Sync / Login Modal Sheet -->
+  <div class="modal-overlay" id="cloud-auth-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title" style="margin-bottom:10px">Akun &amp; Cloud Sync</div>
+      <div id="profile-cloud-auth-content"></div>
+      <button class="btn btn-ghost btn-block mt-md" onclick="closeModal('cloud-auth-modal')">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Lightbox (Avatar & Cover Viewer) -->
+  <div class="modal-overlay lightbox-overlay" id="profile-lightbox-modal" onclick="if(event.target===this)closeModal('profile-lightbox-modal')">
+    <div class="lightbox-box" id="profile-lightbox-content"></div>
+  </div>
+
+  <!-- Interactive Image Cropper Modal (Pan & Zoom) -->
+  <div class="modal-overlay" id="image-crop-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="crop-modal-title" style="margin-bottom:8px">Sesuaikan Gambar</div>
+      <p class="text-xs text-muted" style="margin-bottom:12px">Geser gambar untuk memilih area yang ditampilkan, dan atur zoom di bawah.</p>
+      <div class="crop-stage" id="crop-stage">
+        <canvas id="crop-canvas"></canvas>
+      </div>
+      <div class="crop-controls">
+        <span class="text-xs text-soft" style="font-weight:700">Zoom</span>
+        <input type="range" id="crop-zoom-slider" min="1" max="3" step="0.02" value="1" oninput="onCropZoomChange(this.value)">
+        <span class="text-xs text-muted" id="crop-zoom-label">1.0x</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button type="button" class="btn btn-ghost" style="flex:1" onclick="closeModal('image-crop-modal')">Batal</button>
+        <button type="button" class="btn btn-primary" style="flex:1" onclick="applyCroppedImage()">Simpan Potongan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/db.js"></script>
+  <script src="./data/data_fallback.js"></script>
+  <script src="./data/listening_data.js"></script>
+  <script src="./js/csv-parser.js"></script>
+  <script src="./js/achievements.js"></script>
+  <script src="./js/cloud-sync.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/profile.js"></script>
+</body>
+</html>

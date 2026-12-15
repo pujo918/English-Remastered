@@ -16,6 +16,47 @@ let vocabState = {
   currentItemsList: []
 };
 
+function escapeJsArg(str) {
+  return String(str || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/"/g, '&quot;')
+    .replace(/\r?\n/g, ' ');
+}
+
+function renderAudioIconOnlyBtn(text, type, id, extraClass = '') {
+  const safe = escapeJsArg(text);
+  const safeId = escapeJsArg(id);
+  return `<button type="button" class="audio-btn ${extraClass}" title="Putar ulang suara" aria-label="Putar ulang suara" onclick="speakText(event, '${safe}', '${type}', '${safeId}')">${typeof AUDIO_SPEAKER_SVG !== 'undefined' ? AUDIO_SPEAKER_SVG : ''}</button>`;
+}
+
+async function setFlashcardAudioAccent(accent) {
+  if (window.AudioEngine) {
+    await AudioEngine.saveSettings({ accent });
+    if (vocabState.vocabMode === 'flashcard') {
+      await renderFlashcardMode(APP_STATE.currentLevel);
+    }
+  }
+}
+
+async function setFlashcardAudioRate(rate) {
+  if (window.AudioEngine) {
+    await AudioEngine.saveSettings({ rate });
+    if (vocabState.vocabMode === 'flashcard') {
+      await renderFlashcardMode(APP_STATE.currentLevel);
+    }
+  }
+}
+
+async function toggleFlashcardAutoPlay() {
+  if (window.AudioEngine) {
+    await AudioEngine.saveSettings({ autoPlay: !AudioEngine.settings.autoPlay });
+    if (vocabState.vocabMode === 'flashcard') {
+      await renderFlashcardMode(APP_STATE.currentLevel);
+    }
+  }
+}
+
 async function renderVocabulary() {
   await switchVocabTab(vocabState.activeTab);
 }
@@ -160,8 +201,9 @@ async function renderVocabList() {
     const isSeen = prog ? prog.seen : false;
     const masteryPercent = Math.min(100, Math.round((box / 6) * 100));
 
+    const safeWord = escapeJsArg(v.word);
     return `
-      <div class="vocab-card" onclick="openWordDetail('${v.id}', '${level}')" id="word-${key}">
+      <div class="vocab-card" onclick="speakText(event, '${safeWord}', 'vocab', '${key}')" id="word-${key}">
         <span class="lv ${level === 'beginner' ? 'N4' : level === 'english' ? 'N3' : 'N3'}" style="${level === 'toefl' ? 'background:var(--accent-soft);color:var(--accent)' : ''}">${level.toUpperCase()}</span>
         <div class="kanji" style="font-family:var(--font);font-size:24px;font-weight:800;color:var(--text);line-height:1.2">${v.word}</div>
         <div class="arti" style="font-size:14px;color:var(--text-soft);margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);line-height:1.4">${v.meaning}</div>
@@ -254,8 +296,14 @@ function filterVocab(filter) {
 
 // ─── Word Detail Modal ────────────────────────────────────────────────────────
 async function openWordDetail(wordId, level) {
-  const vocab = getVocabByLevel(level);
-  const word = vocab.find(v => v.id === wordId);
+  let list = vocabState.currentItemsList || [];
+  let index = list.findIndex(v => String(v.id) === String(wordId));
+  if (index === -1) {
+    list = getVocabByLevel(level);
+    index = list.findIndex(v => String(v.id) === String(wordId));
+    vocabState.currentItemsList = list;
+  }
+  const word = list[index];
   if (!word) return;
 
   const key = wordId + '_' + level;
@@ -276,11 +324,13 @@ async function openWordDetail(wordId, level) {
   const content = document.getElementById('word-detail-content');
   if (!modal || !content) return;
 
+  const safeWord = escapeJsArg(word.word);
   content.innerHTML = `
     <div class="word-detail-header">
-      <span class="word-detail-english">${word.word}</span>
+      <span class="word-detail-english" style="cursor:pointer" title="Klik untuk ulang suara" onclick="speakText(event, '${safeWord}', 'vocab', '${key}')">${word.word}</span>
+      <div class="phonetic-text" id="word-detail-phonetic"></div>
       <div class="word-detail-meaning">${word.meaning}</div>
-      <div style="margin-top:8px">
+      <div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
         <span class="badge ${getMasteryBadgeClass(prog.status)}">${getMasteryLabel(prog.status)}</span>
       </div>
     </div>
@@ -312,29 +362,29 @@ async function openWordDetail(wordId, level) {
     </div>
 
     <div class="flashcard-container" style="margin: 16px 0">
-      <div class="flashcard" id="detail-flashcard" onclick="flipDetailCard()">
+      <div class="flashcard" id="detail-flashcard" data-word="${safeWord}" data-key="${key}" onclick="flipDetailCard()">
         <div class="flashcard-face flashcard-front">
           <div class="flashcard-word">${word.word}</div>
           <div class="flashcard-hint">Tap untuk lihat arti</div>
         </div>
         <div class="flashcard-face flashcard-back">
           <div class="flashcard-meaning">${word.meaning}</div>
-          <div class="text-muted text-sm">Bagaimana tingkat kesulitanmu?</div>
+          <div class="fc-audio-btn">
+            ${renderAudioIconOnlyBtn(word.word, 'vocab', key)}
+          </div>
+          <div class="text-muted text-sm" style="margin-top:8px">Bagaimana tingkat kesulitanmu?</div>
         </div>
       </div>
     </div>
 
     <div class="flashcard-actions">
       <button class="srs-btn srs-hard" onclick="rateWord('${key}', '${level}', 'hard')">
-        <span class="s-emoji">😓</span>
         <span class="s-label">Sulit</span>
       </button>
       <button class="srs-btn srs-medium" onclick="rateWord('${key}', '${level}', 'medium')">
-        <span class="s-emoji">🤔</span>
         <span class="s-label">Lumayan</span>
       </button>
       <button class="srs-btn srs-easy" onclick="rateWord('${key}', '${level}', 'easy')">
-        <span class="s-emoji">😎</span>
         <span class="s-label">Mudah</span>
       </button>
     </div>
@@ -350,15 +400,34 @@ async function openWordDetail(wordId, level) {
   `;
 
   openModal('word-detail-modal');
+
+  // Instant zero-delay pronunciation on open/next/prev + prefetch adjacent words
+  if (window.AudioEngine) {
+    AudioEngine.speak(word.word, { type: 'vocab', id: key, force: true });
+    if (list[index + 1]) AudioEngine.prefetch(list[index + 1].word, { type: 'vocab', id: list[index + 1].id + '_' + level });
+    if (list[index - 1]) AudioEngine.prefetch(list[index - 1].word, { type: 'vocab', id: list[index - 1].id + '_' + level });
+
+    AudioEngine.getPhonetic(word.word).then(ph => {
+      const phEl = document.getElementById('word-detail-phonetic');
+      if (phEl && ph) phEl.textContent = ph;
+    }).catch(() => {});
+  }
 }
 
 function flipDetailCard() {
   const card = document.getElementById('detail-flashcard');
   if (card) {
     card.classList.toggle('flipped');
+    const isFlipped = card.classList.contains('flipped');
     const actions = card.closest('.modal-sheet').querySelector('.flashcard-actions');
     if (actions) {
-      actions.classList.toggle('active', card.classList.contains('flipped'));
+      actions.classList.toggle('active', isFlipped);
+    }
+    if (isFlipped && window.AudioEngine) {
+      const w = card.dataset.word;
+      const k = card.dataset.key;
+      const backBtn = card.querySelector('.flashcard-back .audio-btn');
+      if (w) AudioEngine.speak(w, { type: 'vocab', id: k, btn: backBtn, force: true });
     }
   }
 }
@@ -526,6 +595,10 @@ async function renderFlashcardMode(level) {
 
   const overallPct = totalVocab > 0 ? Math.round((studiedVocab / totalVocab) * 100) : 0;
 
+  if (window.AudioEngine) await AudioEngine.init();
+  const aSettings = window.AudioEngine?.settings || { accent: 'us', rate: 1.0, autoPlay: false };
+  const fcWordKey = word.id + '_' + level;
+
   container.innerHTML = `
     <div class="fc-header">
       <div class="fc-counter">
@@ -535,8 +608,22 @@ async function renderFlashcardMode(level) {
       </div>
       <div class="fc-pct">${overallPct}%</div>
     </div>
-    <div class="progress-bar-container" style="margin-bottom:20px">
+    <div class="progress-bar-container" style="margin-bottom:14px">
       <div class="progress-bar purple" style="width:${overallPct}%"></div>
+    </div>
+
+    <div class="audio-toolbar">
+      <div class="audio-toolbar-group">
+        <span class="text-muted" style="font-weight:600">Aksen:</span>
+        <button type="button" class="audio-chip ${aSettings.accent === 'us' ? 'active' : ''}" onclick="setFlashcardAudioAccent('us')">US</button>
+        <button type="button" class="audio-chip ${aSettings.accent === 'uk' ? 'active' : ''}" onclick="setFlashcardAudioAccent('uk')">UK</button>
+      </div>
+      <div class="audio-toolbar-group">
+        <span class="text-muted" style="font-weight:600">Speed:</span>
+        <button type="button" class="audio-chip ${aSettings.rate === 0.75 ? 'active' : ''}" onclick="setFlashcardAudioRate(0.75)">0.75x</button>
+        <button type="button" class="audio-chip ${aSettings.rate === 1 ? 'active' : ''}" onclick="setFlashcardAudioRate(1)">1x</button>
+        <button type="button" class="audio-chip ${aSettings.rate === 1.25 ? 'active' : ''}" onclick="setFlashcardAudioRate(1.25)">1.25x</button>
+      </div>
     </div>
 
     <div class="flashcard-container">
@@ -544,40 +631,71 @@ async function renderFlashcardMode(level) {
         <div class="flashcard-face flashcard-front">
           <div class="fc-level-badge">${word.level}</div>
           <div class="flashcard-word">${word.word}</div>
-          <div class="flashcard-hint">Tap kartu untuk lihat arti</div>
+          <div class="phonetic-text" id="fc-phonetic"></div>
+          <div class="flashcard-hint" style="margin-top:14px">Tap kartu untuk lihat arti</div>
         </div>
         <div class="flashcard-face flashcard-back">
           <div class="flashcard-meaning">${word.meaning}</div>
           <div class="fc-word-back">${word.word}</div>
-          <div class="text-muted text-sm" style="margin-top:12px">Seberapa mudah kata ini?</div>
+          <div class="fc-audio-btn">
+            ${renderAudioIconOnlyBtn(word.word, 'vocab', fcWordKey)}
+          </div>
+          <div class="text-muted text-sm" style="margin-top:10px">Seberapa mudah kata ini?</div>
         </div>
       </div>
     </div>
 
     <div class="flashcard-actions">
       <button class="srs-btn srs-hard" onclick="rateFC('${level}', 'hard')">
-        <span class="s-emoji">😓</span>
         <span class="s-label">Sulit</span>
       </button>
       <button class="srs-btn srs-medium" onclick="rateFC('${level}', 'medium')">
-        <span class="s-emoji">🤔</span>
         <span class="s-label">Lumayan</span>
       </button>
       <button class="srs-btn srs-easy" onclick="rateFC('${level}', 'easy')">
-        <span class="s-emoji">😎</span>
         <span class="s-label">Mudah</span>
       </button>
     </div>
+    <div class="fc-shortcuts-hint">Pintasan keyboard: <strong>Space</strong> balik kartu · <strong>R</strong> ulang suara · <strong>1 / 2 / 3</strong> nilai</div>
   `;
+
+  // Prefetch current card + next 3 cards immediately so flipping has 0ms delay!
+  if (window.AudioEngine) {
+    AudioEngine.prefetch(word.word, { type: 'vocab', id: fcWordKey });
+    for (let lookahead = 1; lookahead <= 3; lookahead++) {
+      const nextWord = queue[idx + lookahead];
+      if (nextWord) {
+        AudioEngine.prefetch(nextWord.word, { type: 'vocab', id: nextWord.id + '_' + level });
+      }
+    }
+    AudioEngine.getPhonetic(word.word).then(ph => {
+      const el = document.getElementById('fc-phonetic');
+      if (el && ph) el.textContent = ph;
+    }).catch(() => {});
+  }
 }
 
 function flipFC() {
   const card = document.getElementById('fc-card');
   if (card) {
     card.classList.toggle('flipped');
+    const isFlipped = card.classList.contains('flipped');
     const actions = document.querySelector('.flashcard-actions');
     if (actions) {
-      actions.classList.toggle('active', card.classList.contains('flipped'));
+      actions.classList.toggle('active', isFlipped);
+    }
+    // Auto-play immediately when flipped to the back (0ms delay via prefetch!)
+    if (isFlipped && window.AudioEngine) {
+      const word = vocabState.flashcardQueue[vocabState.flashcardIndex];
+      if (word) {
+        const backBtn = card.querySelector('.flashcard-back .audio-btn');
+        AudioEngine.speak(word.word, {
+          type: 'vocab',
+          id: word.id + '_' + APP_STATE.currentLevel,
+          btn: backBtn,
+          force: true
+        });
+      }
     }
   }
 }
@@ -710,7 +828,10 @@ function openIdiomDetail(id) {
 
   content.innerHTML = `
     <div class="word-detail-header">
-      <span class="word-detail-english" style="font-size:22px">${item.idiom}</span>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px">
+        <span class="word-detail-english" style="font-size:22px">${item.idiom}</span>
+        ${renderAudioIconOnlyBtn(item.idiom, 'idiom', item.id, 'idiom-replay-btn')}
+      </div>
       <div class="word-detail-meaning">${item.meaning}</div>
     </div>
     ${item.nuance ? `
@@ -719,10 +840,6 @@ function openIdiomDetail(id) {
         <p class="text-secondary text-sm" style="line-height:1.7">${item.nuance}</p>
       </div>
     ` : ''}
-    <div class="detail-section" style="margin-top:12px">
-      <h3>Kategori</h3>
-      <span class="badge badge-purple">Idiom</span>
-    </div>
 
     <div class="modal-nav-row" style="display:flex;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
       <button class="btn btn-ghost" style="flex:1;gap:4px;" ${index > 0 ? '' : 'disabled'} onclick="${index > 0 ? "openIdiomDetail('" + list[index - 1].id + "')" : ""}">
@@ -734,6 +851,14 @@ function openIdiomDetail(id) {
     </div>
   `;
   openModal('word-detail-modal');
+
+  // Auto-play immediately when opened or navigated via Next/Prev + prefetch adjacent
+  if (window.AudioEngine) {
+    const replayBtn = content.querySelector('.idiom-replay-btn');
+    AudioEngine.speak(item.idiom, { type: 'idiom', id: item.id, btn: replayBtn, force: true });
+    if (list[index + 1]) AudioEngine.prefetch(list[index + 1].idiom, { type: 'idiom', id: list[index + 1].id });
+    if (list[index - 1]) AudioEngine.prefetch(list[index - 1].idiom, { type: 'idiom', id: list[index - 1].id });
+  }
 }
 
 // ─── Slang List ───────────────────────────────────────────────────────────────
@@ -791,19 +916,21 @@ function openSlangDetail(id) {
 
   content.innerHTML = `
     <div class="word-detail-header">
-      <span class="word-detail-english" style="font-size:22px">${item.slang}</span>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px">
+        <span class="word-detail-english" style="font-size:22px">${item.slang}</span>
+        ${renderAudioIconOnlyBtn(item.slang, 'slang', item.id, 'slang-replay-btn')}
+      </div>
       <div class="word-detail-meaning">${item.meaning}</div>
     </div>
     ${item.example ? `
       <div class="detail-section" style="margin-top:16px">
-        <h3>✅ Contoh Kalimat</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <h3 style="margin:0">Contoh Kalimat</h3>
+          ${renderAudioIconOnlyBtn(item.example, 'slang_ex', item.id, 'audio-btn-sm')}
+        </div>
         <div class="example-item">${item.example}</div>
       </div>
     ` : ''}
-    <div class="detail-section" style="margin-top:12px">
-      <h3>Kategori</h3>
-      <span class="badge badge-orange">Slang</span>
-    </div>
 
     <div class="modal-nav-row" style="display:flex;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
       <button class="btn btn-ghost" style="flex:1;gap:4px;" ${index > 0 ? '' : 'disabled'} onclick="${index > 0 ? "openSlangDetail('" + list[index - 1].id + "')" : ""}">
@@ -815,4 +942,37 @@ function openSlangDetail(id) {
     </div>
   `;
   openModal('word-detail-modal');
+
+  // Auto-play immediately when opened or navigated via Next/Prev + prefetch adjacent
+  if (window.AudioEngine) {
+    const replayBtn = content.querySelector('.slang-replay-btn');
+    AudioEngine.speak(item.slang, { type: 'slang', id: item.id, btn: replayBtn, force: true });
+    if (list[index + 1]) AudioEngine.prefetch(list[index + 1].slang, { type: 'slang', id: list[index + 1].id });
+    if (list[index - 1]) AudioEngine.prefetch(list[index - 1].slang, { type: 'slang', id: list[index - 1].id });
+  }
 }
+
+// ─── Flashcard Keyboard Shortcuts ─────────────────────────────────────────────
+document.addEventListener('keydown', (e) => {
+  if (vocabState.activeTab !== 'vocabulary' || vocabState.vocabMode !== 'flashcard') return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+
+  const word = vocabState.flashcardQueue[vocabState.flashcardIndex];
+  if (!word) return;
+
+  if (e.code === 'Space') {
+    e.preventDefault();
+    flipFC();
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    if (window.AudioEngine) {
+      AudioEngine.speak(word.word, { type: 'vocab', id: word.id + '_' + APP_STATE.currentLevel });
+    }
+  } else if (e.key === '1') {
+    rateFC(APP_STATE.currentLevel, 'hard');
+  } else if (e.key === '2') {
+    rateFC(APP_STATE.currentLevel, 'medium');
+  } else if (e.key === '3') {
+    rateFC(APP_STATE.currentLevel, 'easy');
+  }
+});

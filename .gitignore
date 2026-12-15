@@ -1,0 +1,14 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+
+# Python scratch venv / cache
+__pycache__/
+*.pyc
+.venv/
+venv/

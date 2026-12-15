@@ -6,7 +6,7 @@ function getAppBase() {
   }
   const parts = path.split('/');
   const last = parts[parts.length - 1];
-  if (last.includes('.') || ['vocabulary', 'grammar', 'reading', 'weakness', 'settings'].includes(last)) {
+  if (last.includes('.') || ['vocabulary', 'grammar', 'reading', 'weakness', 'profile', 'listening', 'settings'].includes(last)) {
     parts.pop();
   }
   return parts.join('/') + '/';
@@ -154,6 +154,32 @@ async function getSetting(key, defaultValue = null) {
 
 async function setSetting(key, value) {
   await dbPut(STORES.SETTINGS, { key, value });
+  if (key === 'user_profile' && window.CloudSync) {
+    CloudSync.scheduleAutoSync();
+  }
+}
+
+// ─── Activity Heatmap Logger ─────────────────────────────────────────────────
+async function logDailyActivity(category, amount = 1) {
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    const log = (await getSetting('activity_log', {})) || {};
+    if (!log[today]) {
+      log[today] = { total: 0, vocab: 0, grammar: 0, reading: 0, listening: 0 };
+    }
+    log[today][category] = (log[today][category] || 0) + amount;
+    log[today].total = (log[today].total || 0) + amount;
+    await setSetting('activity_log', log);
+    if (window.CloudSync) {
+      CloudSync.scheduleAutoSync();
+    }
+  } catch (e) {
+    console.warn('Failed to log daily activity:', e);
+  }
+}
+
+async function getActivityLog() {
+  return (await getSetting('activity_log', {})) || {};
 }
 
 // ─── Daily Quest Randomizer & Tracker Hook ───
@@ -313,9 +339,14 @@ async function saveVocabProgress(data) {
   try {
     const oldProgress = await getVocabProgress(data.word_id);
     
-    // Check if newly studied
-    if (data.status && data.status !== 'not_started' && (!oldProgress || oldProgress.status === 'not_started')) {
+    // Check if newly studied or reviewed
+    const prevReviews = oldProgress ? (oldProgress.review_count || 0) : 0;
+    const nextReviews = data.review_count || 0;
+    const isNewlyStudied = data.status && data.status !== 'not_started' && (!oldProgress || oldProgress.status === 'not_started');
+    const isReviewed = nextReviews > prevReviews;
+    if (isNewlyStudied || isReviewed) {
       await updateDailyQuestProgress('vocab', 1);
+      await logDailyActivity('vocab', 1);
     }
     
     // Check if mastered
@@ -377,6 +408,9 @@ async function getAllGrammarProgress() {
 async function saveGrammarProgress(data) {
   if (data.quiz_score > 0 || data.status === 'mastered') {
     await updateDailyQuestProgress('grammar', 1, data.grammar_id);
+    await logDailyActivity('grammar', 10);
+  } else if (data.studied) {
+    await logDailyActivity('grammar', 2);
   }
   await dbPut(STORES.GRAMMAR_PROGRESS, {
     grammar_id: data.grammar_id,
@@ -402,6 +436,7 @@ async function getAllReadingProgress() {
 async function saveReadingProgress(data) {
   if (data.completed) {
     await updateDailyQuestProgress('reading', 1, data.reading_id);
+    await logDailyActivity('reading', 15);
   }
   await dbPut(STORES.READING_PROGRESS, {
     reading_id: data.reading_id,
@@ -414,6 +449,37 @@ async function saveReadingProgress(data) {
     bookmarked: data.bookmarked || false,
     last_attempt: data.last_attempt || null
   });
+}
+
+// ─── Listening Progress ──────────────────────────────────────────────────────
+
+async function getAllListeningProgress() {
+  const map = (await getSetting('listening_progress_map', {})) || {};
+  return Object.values(map);
+}
+
+async function getListeningProgress(listeningId) {
+  const map = (await getSetting('listening_progress_map', {})) || {};
+  return map[listeningId] || null;
+}
+
+async function saveListeningProgress(data) {
+  const map = (await getSetting('listening_progress_map', {})) || {};
+  map[data.listening_id] = {
+    listening_id: data.listening_id,
+    level: data.level,
+    completed: Boolean(data.completed),
+    score: data.score || 0,
+    last_score: data.last_score || 0,
+    mistake_count: data.mistake_count || 0,
+    last_attempt: data.last_attempt || new Date().toISOString()
+  };
+  await setSetting('listening_progress_map', map);
+  if (data.completed) {
+    await logDailyActivity('listening', 15);
+  } else {
+    await logDailyActivity('listening', 3);
+  }
 }
 
 // ─── Progress Calculation ────────────────────────────────────────────────────
@@ -505,4 +571,5 @@ async function resetAllProgress() {
   await dbClear(STORES.VOCAB_PROGRESS);
   await dbClear(STORES.GRAMMAR_PROGRESS);
   await dbClear(STORES.READING_PROGRESS);
+  await setSetting('listening_progress_map', {});
 }

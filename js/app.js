@@ -55,6 +55,7 @@ const NAV_ITEMS = [
   { href: "vocabulary.html", page: "vocabulary", label: "Vocabulary", ico: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>` },
   { href: "grammar.html", page: "grammar", label: "Grammar", ico: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>` },
   { href: "reading.html", page: "reading", label: "Reading", ico: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>` },
+  { href: "listening.html", page: "listening", label: "Listening", ico: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>` },
   { href: "weakness.html", page: "weakness", label: "Weakness", ico: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>` },
   { href: "settings.html", page: "settings", label: "Settings", ico: `<svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>` }
 ];
@@ -99,13 +100,15 @@ function buildSidebar() {
     ">×</button>
   `;
 
+  const isProfileActive = currentPage === 'profile' ? ' active' : '';
   const sidebarHTML = `
     <aside class="sidebar" id="sidebar">
       ${closeX}
-      <a class="brand" href="./index.html" style="padding-bottom:10px">
-        <span class="brand-logo">EM</span>
-        <span class="brand-text">
-          <strong>English Master</strong>
+      <a class="brand sidebar-profile-brand${isProfileActive}" id="sidebar-profile-link" href="./profile.html" title="Buka Profil & Pencapaian">
+        <span class="brand-logo sidebar-avatar-slot" id="sidebar-avatar-slot">EM</span>
+        <span class="brand-text" style="min-width:0;flex:1">
+          <strong id="sidebar-brand-name" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">English Master</strong>
+          <span id="sidebar-brand-sub" style="display:block;font-size:11px;color:var(--text-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Lihat Profil &amp; Progres</span>
         </span>
       </a>
 
@@ -195,7 +198,36 @@ function buildSidebar() {
   }
   updateMobileUI();
   window.addEventListener("resize", updateMobileUI);
+
+  // Hydrate sidebar profile preview (avatar + name) asynchronously
+  hydrateSidebarProfile();
 }
+
+async function hydrateSidebarProfile() {
+  try {
+    if (typeof getSetting !== 'function') return;
+    const prof = await getSetting('user_profile');
+    const nameEl = document.getElementById('sidebar-brand-name');
+    const subEl = document.getElementById('sidebar-brand-sub');
+    const avatarSlot = document.getElementById('sidebar-avatar-slot');
+    if (prof) {
+      if (nameEl && prof.name) nameEl.textContent = prof.name;
+      if (subEl) subEl.textContent = prof.headline || 'English Master · Profil';
+      if (avatarSlot) {
+        if (prof.avatar) {
+          avatarSlot.innerHTML = `<img src="${prof.avatar}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">`;
+          avatarSlot.style.padding = '0';
+          avatarSlot.style.overflow = 'hidden';
+        } else if (prof.name) {
+          const parts = prof.name.trim().split(/\s+/).filter(Boolean);
+          const init = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+          avatarSlot.textContent = init || 'EM';
+        }
+      }
+    }
+  } catch (e) {}
+}
+window.hydrateSidebarProfile = hydrateSidebarProfile;
 
 // ─── Initialization ───────────────────────────────────────────────────────────
 async function initApp() {
@@ -233,6 +265,11 @@ async function initApp() {
 
     APP_STATE.isLoading = false;
     hideGlobalLoader();
+
+    // Initialize CloudSync silently in background (non-blocking, offline-safe)
+    if (window.CloudSync) {
+      CloudSync.init().catch(() => {});
+    }
   } catch (err) {
     console.error('App init error:', err);
     showToast('Gagal memuat aplikasi. Coba refresh.', 'error');
@@ -245,7 +282,9 @@ function getCurrentPage() {
   if (file.includes('vocabulary')) return 'vocabulary';
   if (file.includes('grammar')) return 'grammar';
   if (file.includes('reading')) return 'reading';
+  if (file.includes('listening')) return 'listening';
   if (file.includes('weakness')) return 'weakness';
+  if (file.includes('profile')) return 'profile';
   if (file.includes('settings')) return 'settings';
   return 'home';
 }
@@ -282,8 +321,14 @@ async function initCurrentPage(page) {
         }
       }
       break;
+    case 'listening':
+      if (typeof renderListening === 'function') await renderListening();
+      break;
     case 'weakness':
       if (typeof renderWeakness === 'function') await renderWeakness();
+      break;
+    case 'profile':
+      if (typeof renderProfile === 'function') await renderProfile();
       break;
     case 'settings':
       if (typeof renderSettings === 'function') await renderSettings();
@@ -363,7 +408,8 @@ document.addEventListener('click', (e) => {
   if (e.target.classList.contains('modal-overlay')) {
     e.target.classList.remove('open');
     document.body.style.overflow = '';
-    if (window.location.pathname.includes('vocabulary') && typeof renderVocabList === 'function' && typeof vocabState !== 'undefined' && vocabState.vocabMode === 'list') {
+    if (typeof AudioEngine !== 'undefined') AudioEngine.stop();
+    if (window.location.pathname.includes('vocabulary') && typeof renderVocabList === 'function' && typeof vocabState !== 'undefined' && vocabState.activeTab === 'vocabulary' && vocabState.vocabMode === 'list') {
       renderVocabList();
     }
   }
@@ -446,7 +492,7 @@ function formatNumber(n) {
 }
 
 function getMasteryStatus(score) {
-  if (score >= 6) return 'mastered';
+  if (score >= 5) return 'mastered';
   if (score >= 1) return 'learning';
   return 'not_started';
 }
@@ -574,6 +620,11 @@ async function updateStreak() {
       } else if (diffDays === 0) {
         await setSetting('streak_last_active', today);
       }
+    }
+
+    const longest = await getSetting('longest_streak', 0);
+    if (count > longest) {
+      await setSetting('longest_streak', count);
     }
   } catch (e) {
     console.warn('Gagal memproses streak:', e);

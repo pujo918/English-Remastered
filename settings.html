@@ -42,6 +42,21 @@
         </div>
       </div>
 
+      <!-- Prominent Top Cloud Sync & Login Card -->
+      <div class="card card-pad mb-md cloud-hero-card" id="cloud-sync-card">
+        <div class="text-sm text-muted">Memuat status Akun &amp; Cloud Sync...</div>
+      </div>
+
+      <!-- Daily Reminder Push Notifications (Anti-Double) -->
+      <div class="section-title">
+        <h2>Notifikasi Pengingat Belajar</h2>
+      </div>
+      <div class="card card-pad mb-md" id="push-notif-card">
+        <div class="text-sm text-muted">Memuat status notifikasi...</div>
+      </div>
+
+      <div class="divider"></div>
+
       <!-- App Stats Section -->
       <div class="section-title">
         <h2>Statistik Belajar Anda</h2>
@@ -67,6 +82,58 @@
           </div>
         </div>
         <div class="toggle" id="theme-toggle" onclick="event.stopPropagation();toggleTheme()"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Audio & Pronunciation -->
+      <div class="section-title">
+        <h2>Audio &amp; Pengucapan</h2>
+      </div>
+      <div class="settings-item" style="cursor:default">
+        <div class="settings-item-left">
+          <div class="settings-icon" style="background:var(--primary-soft);color:var(--primary-dark);display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </div>
+          <div>
+            <div class="settings-item-title">Aksen Pengucapan</div>
+            <div class="settings-item-desc">Pilih aksen American (US) atau British (UK)</div>
+          </div>
+        </div>
+        <div class="audio-toolbar-group" id="settings-accent-group">
+          <button class="audio-chip" data-accent="us" onclick="setAudioAccentSetting('us')">US</button>
+          <button class="audio-chip" data-accent="uk" onclick="setAudioAccentSetting('uk')">UK</button>
+        </div>
+      </div>
+
+      <div class="settings-item" style="cursor:default">
+        <div class="settings-item-left">
+          <div class="settings-icon" style="background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div>
+            <div class="settings-item-title">Kecepatan Audio</div>
+            <div class="settings-item-desc">Atur kecepatan pemutaran suara</div>
+          </div>
+        </div>
+        <div class="audio-toolbar-group" id="settings-rate-group">
+          <button class="audio-chip" data-rate="0.75" onclick="setAudioRateSetting(0.75)">0.75x</button>
+          <button class="audio-chip" data-rate="1" onclick="setAudioRateSetting(1)">1x</button>
+          <button class="audio-chip" data-rate="1.25" onclick="setAudioRateSetting(1.25)">1.25x</button>
+        </div>
+      </div>
+
+      <div class="settings-item" onclick="toggleAudioAutoPlaySetting()">
+        <div class="settings-item-left">
+          <div class="settings-icon" style="background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <div>
+            <div class="settings-item-title">Putar Otomatis di Flashcard</div>
+            <div class="settings-item-desc">Otomatis membacakan kata saat kartu baru muncul</div>
+          </div>
+        </div>
+        <div class="toggle" id="audio-autoplay-toggle" onclick="event.stopPropagation();toggleAudioAutoPlaySetting()"></div>
       </div>
 
       <div class="divider"></div>
@@ -174,6 +241,8 @@
   <script src="./js/db.js"></script>
   <script src="./data/data_fallback.js"></script>
   <script src="./js/csv-parser.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/cloud-sync.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/settings.js"></script>
 </body>

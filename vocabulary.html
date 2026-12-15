@@ -77,7 +77,7 @@
       <div id="word-detail-content">
         <!-- Populated by JS -->
       </div>
-      <button class="btn btn-ghost btn-block mt-md" onclick="closeModal('word-detail-modal'); if (typeof renderVocabList === 'function' && vocabState.vocabMode === 'list') renderVocabList();">Tutup</button>
+      <button class="btn btn-ghost btn-block mt-md" onclick="closeModal('word-detail-modal'); if (typeof AudioEngine !== 'undefined') AudioEngine.stop(); if (typeof renderVocabList === 'function' && vocabState.activeTab === 'vocabulary' && vocabState.vocabMode === 'list') renderVocabList();">Tutup</button>
     </div>
   </div>
 
@@ -85,6 +85,8 @@
   <script src="./js/db.js"></script>
   <script src="./data/data_fallback.js"></script>
   <script src="./js/csv-parser.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/cloud-sync.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/vocabulary.js"></script>
   <script>

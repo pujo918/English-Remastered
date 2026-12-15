@@ -8,10 +8,10 @@
  * Handles quoted fields containing commas or newlines
  */
 function parseCSV(csvText) {
-  const lines = csvText.trim().split('\n');
+  const lines = String(csvText || '').replace(/^\uFEFF/, '').trim().split('\n');
   if (lines.length < 2) return [];
 
-  const headers = parseCSVLine(lines[0]);
+  const headers = parseCSVLine(lines[0]).map(h => h.replace(/^\uFEFF/, '').trim());
   const result = [];
 
   for (let i = 1; i < lines.length; i++) {
@@ -131,24 +131,24 @@ async function loadAllData() {
   };
 
   // Normalize vocabulary data
-  const normalizeVocab = (rows, level) => rows.map(row => ({
-    id: String(row.id || row.No || row.Nomer || '').trim(),
+  const normalizeVocab = (rows, level) => rows.map((row, idx) => ({
+    id: String(row.id || row.No || row.Nomer || row['\uFEFFNomer'] || row['\uFEFFNo'] || (idx + 1)).trim(),
     word: (row.word || row.Word || '').trim(),
     meaning: cleanSlashes((row.meaning || row.Meaning || '').trim()),
     level: level
   })).filter(r => r.word);
 
   // Normalize idiom data
-  const normalizeIdiom = (rows) => rows.map(row => ({
-    id: String(row.Nomer || row.No || row.id || '').trim(),
+  const normalizeIdiom = (rows) => rows.map((row, idx) => ({
+    id: String(row.Nomer || row['\uFEFFNomer'] || row.No || row.id || (idx + 1)).trim(),
     idiom: (row.Idioms || row.idiom || '').trim(),
     meaning: cleanSlashes((row.Arti || row.meaning || '').trim()),
     nuance: (row.Nuance || '').trim()
   })).filter(r => r.idiom);
 
   // Normalize slang data
-  const normalizeSlang = (rows) => rows.map(row => ({
-    id: String(row.No || row.id || '').trim(),
+  const normalizeSlang = (rows) => rows.map((row, idx) => ({
+    id: String(row.No || row['\uFEFFNo'] || row.id || (idx + 1)).trim(),
     slang: (row['Slang Word'] || row.slang || '').trim(),
     meaning: cleanSlashes((row.Meaning || row.meaning || '').trim()),
     example: (row['Example Sentence'] || row.example || '').trim()

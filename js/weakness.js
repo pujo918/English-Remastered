@@ -431,33 +431,48 @@ async function answerWeaknessQuiz(selectedIdx) {
     if (i === selectedIdx && !isCorrect) btn.classList.add('wrong');
   });
 
+  const DAY = 86400000;
+  const BOX_DAYS = [0, 1, 2, 4, 8, 16, 30];
+  const MAX_BOX = 6;
+  const MASTER_BOX = 5;
+
   if (isCorrect) {
     qs.correct++;
-    // If vocab question, slightly improve mastery
+    // If vocab question, slightly improve mastery (aligned with Leitner Box 0-6)
     if (q.type === 'vocab' && q.wordId) {
       const existing = await getVocabProgress(q.wordId);
       if (existing) {
+        const newScore = Math.min(MAX_BOX, (existing.mastery_score || 0) + 1);
         await saveVocabProgress({
           ...existing,
-          correct_count: existing.correct_count + 1,
-          review_count: existing.review_count + 1,
-          mastery_score: Math.min(8, existing.mastery_score + 1),
-          status: getMasteryStatus(Math.min(8, existing.mastery_score + 1))
+          seen: true,
+          correct_count: (existing.correct_count || 0) + 1,
+          review_count: (existing.review_count || 0) + 1,
+          mastery_score: newScore,
+          status: newScore >= MASTER_BOX ? 'mastered' : 'learning',
+          last_incorrect: false,
+          due: Date.now() + BOX_DAYS[newScore] * DAY,
+          last_review: new Date().toISOString()
         });
       }
     }
   } else {
     qs.wrong++;
-    // If vocab question, mark wrong
+    // If vocab question, mark wrong (aligned with Leitner Box 0-6)
     if (q.type === 'vocab' && q.wordId) {
       const existing = await getVocabProgress(q.wordId);
       if (existing) {
+        const newScore = Math.max(0, (existing.mastery_score || 0) - 1);
         await saveVocabProgress({
           ...existing,
-          wrong_count: existing.wrong_count + 1,
-          review_count: existing.review_count + 1,
-          mastery_score: Math.max(-2, existing.mastery_score - 1),
-          status: getMasteryStatus(Math.max(-2, existing.mastery_score - 1))
+          seen: true,
+          wrong_count: (existing.wrong_count || 0) + 1,
+          review_count: (existing.review_count || 0) + 1,
+          mastery_score: newScore,
+          status: newScore >= MASTER_BOX ? 'mastered' : 'learning',
+          last_incorrect: true,
+          due: Date.now() + BOX_DAYS[newScore] * DAY,
+          last_review: new Date().toISOString()
         });
       }
     }
