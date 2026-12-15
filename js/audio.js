@@ -1,13 +1,13 @@
 /**
- * English Master - Zero-Delay Natural Audio Engine
- * - In-memory preloaded Audio + Cache API ('em-audio-v1') for instant (<10ms) playback
- * - Background prefetching for flashcards & next/prev items
- * - Tier 1: Pre-generated studio/neural MP3 in ./assets/audio/
- * - Tier 2: Real human native recordings via Free Dictionary API (cached offline)
- * - Tier 3: Best Natural/Neural browser voice fallback (with strict 280ms timeout so it NEVER delays!)
+ * English Master - Consistent Natural Male Audio Engine (Mobile & Desktop Identical)
+ * - Tier 1: Pre-generated studio Neural Male MP3 (Supabase Storage CDN + local ./assets/audio/)
+ *           Cached in RAM Blob URL + Cache API ('em-audio-v2') for 0ms repeat/prefetched playback
+ * - Tier 2: Real human native recordings via Free Dictionary API (single words, cached offline)
+ * - Tier 3: Male-prioritized Natural browser voice fallback (only if offline & uncached)
  */
 
-const AUDIO_CACHE_NAME = 'em-audio-v1';
+const AUDIO_CACHE_NAME = 'em-audio-v2';
+const SUPABASE_AUDIO_BASE = 'https://tcynahxscnpxomrbvdzf.supabase.co/storage/v1/object/public/audio';
 
 const AudioEngine = {
   currentAudio: null,
@@ -15,7 +15,7 @@ const AudioEngine = {
   dictMetaCache: {},       // word -> { us, uk, any, phonetic, none }
   memBlobUrls: {},         // cacheKey -> objectURL (ready in RAM for 0ms play)
   pendingPrefetch: {},     // cacheKey -> Promise
-  missingLocalSet: new Set(),
+  missingUrlSet: new Set(),
   settings: {
     accent: 'us',          // 'us' | 'uk'
     rate: 1.0,             // 0.75 | 1.0 | 1.25
@@ -99,7 +99,7 @@ const AudioEngine = {
   },
 
   async _fetchAndCacheBlobUrl(url) {
-    if (!url) return null;
+    if (!url || this.missingUrlSet.has(url)) return null;
     if ('caches' in window) {
       try {
         const cache = await caches.open(AUDIO_CACHE_NAME);
@@ -117,23 +117,31 @@ const AudioEngine = {
             return URL.createObjectURL(blob);
           }
         }
+        if (res && (res.status === 404 || res.status === 400)) {
+          this.missingUrlSet.add(url);
+        }
       } catch (e) {}
     }
     return null;
   },
 
-  async _tryLocalMp3(type, id, accent) {
+  async _tryHostedOrLocalMp3(type, id, accent) {
     if (!type || !id) return null;
     const base = typeof getAppBase === 'function' ? getAppBase() : './';
+    const safeId = encodeURIComponent(String(id));
+
+    // Order: Supabase CDN (accent -> us fallback) then local repo assets/audio/
     const candidates = [
-      `${base}assets/audio/${type}/${accent}/${id}.mp3`,
-      `${base}assets/audio/${type}/${id}.mp3`
+      `${SUPABASE_AUDIO_BASE}/${type}/${accent}/${safeId}.mp3`,
+      ...(accent !== 'us' ? [`${SUPABASE_AUDIO_BASE}/${type}/us/${safeId}.mp3`] : []),
+      `${base}assets/audio/${type}/${accent}/${safeId}.mp3`,
+      ...(accent !== 'us' ? [`${base}assets/audio/${type}/us/${safeId}.mp3`] : [])
     ];
+
     for (const url of candidates) {
-      if (this.missingLocalSet.has(url)) continue;
+      if (this.missingUrlSet.has(url)) continue;
       const blobUrl = await this._fetchAndCacheBlobUrl(url);
       if (blobUrl) return blobUrl;
-      this.missingLocalSet.add(url);
     }
     return null;
   },
@@ -205,15 +213,15 @@ const AudioEngine = {
 
     const job = (async () => {
       try {
-        // Tier 1: Local MP3
+        // Tier 1: Hosted Supabase CDN / Local Neural Male MP3 (consistent across ALL devices!)
         if (id) {
-          const localBlob = await this._tryLocalMp3(type, id, accent);
-          if (localBlob) {
-            this.memBlobUrls[key] = localBlob;
-            return localBlob;
+          const mp3Blob = await this._tryHostedOrLocalMp3(type, id, accent);
+          if (mp3Blob) {
+            this.memBlobUrls[key] = mp3Blob;
+            return mp3Blob;
           }
         }
-        // Tier 2: Dictionary real human recording (single words)
+        // Tier 2: Dictionary real human recording (single vocab words fallback)
         if (type === 'vocab') {
           const meta = await this._lookupDictionary(text);
           if (meta && !meta.none) {
@@ -248,6 +256,7 @@ const AudioEngine = {
     const enVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
     if (enVoices.length === 0) return null;
 
+    // Strongly prefer natural male voices so fallback stays consistent with Andrew/Ryan
     const scored = enVoices.map(v => {
       const name = (v.name || '').toLowerCase();
       const lang = (v.lang || '').toLowerCase();
@@ -259,10 +268,10 @@ const AudioEngine = {
       if (name.includes('natural')) score += 100;
       if (name.includes('neural')) score += 95;
       if (name.includes('online')) score += 60;
-      if (name.includes('aria') || name.includes('jenny') || name.includes('guy') || name.includes('andrew') || name.includes('sonia') || name.includes('ryan') || name.includes('libby')) score += 45;
-      if (name.includes('google us english') || name.includes('google uk english')) score += 55;
-      if (name.includes('samantha') || name.includes('daniel') || name.includes('karen') || name.includes('moira') || name.includes('enhanced') || name.includes('premium')) score += 40;
-      if (name.includes('espeak') || name.includes('david') || name.includes('zira') || name.includes('mark')) score -= 20;
+      if (name.includes('andrew') || name.includes('guy') || name.includes('ryan') || name.includes('brian') || name.includes('christopher') || name.includes('daniel') || name.includes('male')) score += 55;
+      if (name.includes('google uk english male') || name.includes('google us english')) score += 45;
+      if (name.includes('enhanced') || name.includes('premium')) score += 35;
+      if (name.includes('espeak') || name.includes('zira')) score -= 25;
 
       return { voice: v, score };
     });
@@ -322,7 +331,7 @@ const AudioEngine = {
   },
 
   /**
-   * Instant zero-delay pronunciation.
+   * Instant pronunciation prioritizing consistent Neural Male MP3 across mobile & desktop.
    */
   speak(text, options = {}) {
     if (!text) return;
@@ -349,13 +358,12 @@ const AudioEngine = {
       return;
     }
 
-    // 2. FAST RACE PATH (max 260ms): If native MP3 resolves immediately (from Cache API or fast network),
-    // play it; otherwise speak immediately with Natural Voice while MP3 finishes caching for next time!
+    // 2. NETWORK MP3 PATH (generous 1800ms budget so mobile doesn't fall back to robotic phone TTS!)
+    this._setBtnState(btn, 'is-loading');
     const prefetchPromise = this.prefetch(text, { type, id, accent });
-    const timeoutPromise = new Promise(resolve => setTimeout(() => resolve('TIMEOUT'), 260));
+    const timeoutPromise = new Promise(resolve => setTimeout(() => resolve('TIMEOUT'), 1800));
 
     Promise.race([prefetchPromise, timeoutPromise]).then((res) => {
-      // Ignore if another speak() call already superseded this one
       if (this.activeBtn !== btn) return;
 
       if (res && res !== 'TIMEOUT') {
@@ -369,7 +377,6 @@ const AudioEngine = {
   }
 };
 
-// Start loading settings & voices immediately
 AudioEngine.init();
 
 const AUDIO_SPEAKER_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
