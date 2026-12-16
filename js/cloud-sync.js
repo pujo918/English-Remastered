@@ -697,11 +697,11 @@ const CloudSync = {
             }
           }
           mergedSettingsMap.set(k, combined);
-        } else if (k === 'listening_progress' && typeof v === 'object' && v) {
-          const loc = localSettingsMap.get('listening_progress') || {};
+        } else if (k === 'listening_progress_map' && typeof v === 'object' && v) {
+          const loc = localSettingsMap.get('listening_progress_map') || {};
           const combined = { ...v };
           for (const [vid, rec] of Object.entries(loc)) {
-            if (!combined[vid] || (rec?.score || 0) > (combined[vid]?.score || 0)) {
+            if (!combined[vid] || (rec?.completed && !combined[vid]?.completed) || (rec?.score || 0) > (combined[vid]?.score || 0)) {
               combined[vid] = rec;
               localHadNewer = true;
             }
@@ -740,6 +740,36 @@ const CloudSync = {
       return true;
     } catch (err) {
       console.warn('smartSync error:', err);
+      return false;
+    }
+  },
+
+  async resetCloudData() {
+    const sb = await this.init();
+    if (!sb || !this.user) return false;
+    try {
+      clearTimeout(this._syncTimer);
+      const uid = this.user.id;
+
+      // 1. Delete cloud sync progress & cloud profile rows
+      await Promise.all([
+        sb.from('user_sync_state').delete().eq('user_id', uid),
+        sb.from('user_profiles').delete().eq('user_id', uid)
+      ]);
+
+      // 2. Remove uploaded avatar & cover files from user-media bucket
+      try {
+        const { data: files } = await sb.storage.from('user-media').list(uid);
+        if (Array.isArray(files) && files.length > 0) {
+          const paths = files.map((f) => `${uid}/${f.name}`);
+          await sb.storage.from('user-media').remove(paths);
+        }
+      } catch (e) {}
+
+      this.lastSyncAt = null;
+      return true;
+    } catch (err) {
+      console.warn('resetCloudData error:', err);
       return false;
     }
   },

@@ -568,8 +568,21 @@ async function importAllData(jsonStr) {
 }
 
 async function resetAllProgress() {
+  // Preserve only UI theme so the screen doesn't flash abruptly
+  const savedTheme = await getSetting('theme', 'dark');
+
   await dbClear(STORES.VOCAB_PROGRESS);
   await dbClear(STORES.GRAMMAR_PROGRESS);
   await dbClear(STORES.READING_PROGRESS);
+  await dbClear(STORES.SETTINGS);
+
+  // Restore clean theme preference only; everything else (streak, activity_log,
+  // achievement_unlocks, listening_progress_map, daily_quest_state, user_profile,
+  // currentLevel, developer_mode, audio_settings, etc.) is completely wiped
+  await setSetting('theme', savedTheme);
   await setSetting('listening_progress_map', {});
+  await setSetting('activity_log', {});
+  await setSetting('achievement_unlocks', {});
+  await setSetting('streak_count', 0);
+  await setSetting('longest_streak', 0);
 }

@@ -70,90 +70,6 @@ async function renderCloudSyncSettings() {
   `;
 }
 
-async function handleCloudSignUp() {
-  const email = (document.getElementById('cloud-email')?.value || '').trim();
-  const password = document.getElementById('cloud-password')?.value || '';
-  const msgEl = document.getElementById('cloud-auth-msg');
-  if (!email || password.length < 6) {
-    if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = 'Masukkan email valid dan kata sandi minimal 6 karakter.'; }
-    return;
-  }
-  try {
-    if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'Mendaftarkan akun...'; }
-    await CloudSync.signUp(email, password);
-    if (msgEl) {
-      msgEl.style.color = 'var(--green)';
-      msgEl.textContent = 'Pendaftaran berhasil! Cek kotak masuk / folder spam email kamu dan klik link verifikasi sebelum masuk.';
-    }
-    const resendBtn = document.getElementById('btn-resend-verify');
-    if (resendBtn) resendBtn.style.display = 'inline-flex';
-    showToast('Cek email kamu untuk verifikasi akun!', 'success');
-  } catch (err) {
-    if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = err.message || 'Gagal mendaftar.'; }
-  }
-}
-
-async function handleCloudSignIn() {
-  const email = (document.getElementById('cloud-email')?.value || '').trim();
-  const password = document.getElementById('cloud-password')?.value || '';
-  const msgEl = document.getElementById('cloud-auth-msg');
-  if (!email || !password) {
-    if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = 'Isi email dan kata sandi terlebih dahulu.'; }
-    return;
-  }
-  try {
-    if (msgEl) { msgEl.style.color = 'var(--text-muted)'; msgEl.textContent = 'Memeriksa akun & menyinkronkan data...'; }
-    await CloudSync.signIn(email, password);
-    showToast('Berhasil masuk & data tersinkronisasi!', 'success');
-    await renderCloudSyncSettings();
-    await renderPushNotificationSettings();
-    await renderAppStats();
-  } catch (err) {
-    const raw = (err.message || '').toLowerCase();
-    if (raw.includes('email not confirmed')) {
-      if (msgEl) {
-        msgEl.style.color = 'var(--accent)';
-        msgEl.textContent = 'Email belum diverifikasi. Klik link verifikasi di email kamu terlebih dahulu.';
-      }
-      const resendBtn = document.getElementById('btn-resend-verify');
-      if (resendBtn) resendBtn.style.display = 'inline-flex';
-    } else {
-      if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = err.message || 'Email atau kata sandi salah.'; }
-    }
-  }
-}
-
-async function handleResendVerification() {
-  const email = (document.getElementById('cloud-email')?.value || '').trim();
-  if (!email) { showToast('Isi alamat email terlebih dahulu.', 'warning'); return; }
-  try {
-    await CloudSync.resendVerification(email);
-    showToast('Email verifikasi berhasil dikirim ulang!', 'success');
-  } catch (err) {
-    showToast('Gagal mengirim ulang: ' + (err.message || err), 'error');
-  }
-}
-
-async function handleCloudSignOut() {
-  await CloudSync.signOut();
-  showToast('Berhasil keluar dari akun Cloud.', 'info');
-  await renderCloudSyncSettings();
-  await renderPushNotificationSettings();
-}
-
-async function handleCloudPushNow() {
-  await CloudSync.pushToCloud({ silent: false });
-  await renderCloudSyncSettings();
-}
-
-async function handleCloudPullNow() {
-  const ok = await CloudSync.pullFromCloud({ silent: false });
-  if (ok) {
-    await renderCloudSyncSettings();
-    await renderAppStats();
-  }
-}
-
 // ─── Push Notification Settings UI (Anti-Double) ─────────────────────────────
 async function renderPushNotificationSettings() {
   const card = document.getElementById('push-notif-card');
@@ -262,15 +178,32 @@ async function renderAppStats() {
   const container = document.getElementById('app-stats');
   if (!container) return;
 
-  const allVocab = await getAllVocabProgress();
-  const allGrammar = await getAllGrammarProgress();
-  const allReading = await getAllReadingProgress();
+  const [allVocab, allGrammar, allReading, allListening, streakCount] = await Promise.all([
+    getAllVocabProgress(),
+    getAllGrammarProgress(),
+    getAllReadingProgress(),
+    typeof getAllListeningProgress === 'function' ? getAllListeningProgress() : Promise.resolve([]),
+    getSetting('streak_count', 0)
+  ]);
 
-  const vocabTotal = APP_DATA.beginner.vocab.length + APP_DATA.english.vocab.length + APP_DATA.toefl.vocab.length;
+  let totalXp = 0;
+  let unlockedAch = 0;
+  let totalAch = 0;
+  if (typeof evaluateUserStatsAndAchievements === 'function') {
+    try {
+      const ev = await evaluateUserStatsAndAchievements(APP_STATE.currentLevel);
+      totalXp = ev?.totalXp || 0;
+      unlockedAch = ev?.totalUnlockedAllLevels ?? ev?.unlockedCount ?? 0;
+      totalAch = ev?.totalAchievementsAllLevels ?? ev?.totalCount ?? 0;
+    } catch (e) {}
+  }
+
   const vocabLearned = allVocab.filter(v => v.status !== 'not_started').length;
   const vocabMastered = allVocab.filter(v => v.status === 'mastered').length;
   const grammarDone = allGrammar.filter(g => g.status !== 'not_started').length;
   const readingDone = allReading.filter(r => r.completed).length;
+  const listeningDone = (allListening || []).filter(l => l.completed).length;
+  const listeningTotal = (window.LISTENING_DATA || []).length;
 
   container.innerHTML = `
     <div class="stats-grid">
@@ -290,10 +223,26 @@ async function renderAppStats() {
         <div class="stat-value" style="background:var(--gradient-warning);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${readingDone}</div>
         <div class="stat-label">Reading Selesai</div>
       </div>
+      <div class="stat-card">
+        <div class="stat-value">${listeningDone}</div>
+        <div class="stat-label">Listening Selesai</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">${streakCount || 0}</div>
+        <div class="stat-label">Hari Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">${unlockedAch}${totalAch ? '/' + totalAch : ''}</div>
+        <div class="stat-label">Achievements</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">${totalXp}</div>
+        <div class="stat-label">Total XP</div>
+      </div>
     </div>
 
     <div class="detail-section" style="margin-top:12px">
-      <h3>Total Database</h3>
+      <h3>Total Database Materi</h3>
       <div style="display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;justify-content:space-between">
           <span class="text-secondary text-sm">Vocabulary Beginner</span>
@@ -322,6 +271,10 @@ async function renderAppStats() {
         <div style="display:flex;justify-content:space-between">
           <span class="text-secondary text-sm">Reading</span>
           <span class="text-sm font-bold">${APP_DATA.reading.length} teks</span>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span class="text-secondary text-sm">Listening</span>
+          <span class="text-sm font-bold">${listeningTotal} video</span>
         </div>
       </div>
     </div>
@@ -353,7 +306,7 @@ async function exportData() {
     a.download = `english-master-backup-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('✅ Data berhasil diekspor!', 'success');
+    showToast('Data cadangan berhasil diekspor!', 'success');
   } catch (err) {
     showToast('Gagal mengekspor data: ' + err.message, 'error');
   }
@@ -370,8 +323,11 @@ function importData() {
     try {
       const text = await file.text();
       await importAllData(text);
-      showToast('✅ Data berhasil diimpor! Memuat ulang...', 'success');
-      setTimeout(() => window.location.reload(), 1500);
+      if (window.CloudSync && CloudSync.user && navigator.onLine) {
+        await CloudSync.pushToCloud({ silent: true });
+      }
+      showToast('Data berhasil diimpor & disinkronkan! Memuat ulang...', 'success');
+      setTimeout(() => window.location.reload(), 1200);
     } catch (err) {
       showToast('Gagal mengimpor data: ' + err.message, 'error');
     }
@@ -385,14 +341,27 @@ function confirmReset() {
 }
 
 async function executeReset() {
+  const btn = document.getElementById('btn-confirm-reset');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Mereset...';
+  }
   try {
+    // 1. Wipe Cloud data (user_sync_state, user_profiles, uploaded avatar/cover) if signed in
+    if (window.CloudSync && CloudSync.user && navigator.onLine) {
+      await CloudSync.resetCloudData();
+    }
+    // 2. Wipe ALL local IndexedDB data (progress, streak, heatmap, achievements, listening, profile, bio, PP, BG)
     await resetAllProgress();
     closeModal('reset-confirm-modal');
-    showToast('✅ Progress berhasil direset!', 'success');
-    await renderAppStats();
-    setTimeout(() => window.location.reload(), 1500);
+    showToast('Seluruh progres, streak, achievements & profil berhasil direset total!', 'success');
+    setTimeout(() => window.location.reload(), 1100);
   } catch (err) {
-    showToast('Gagal mereset progress: ' + err.message, 'error');
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Reset Semuanya';
+    }
+    showToast('Gagal mereset data: ' + err.message, 'error');
   }
 }
 
