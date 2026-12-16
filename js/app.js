@@ -225,6 +225,23 @@ async function hydrateSidebarProfile() {
         }
       }
     }
+    // Also hydrate compact Home Topbar avatar & greeting if on Home page
+    const topAvatar = document.getElementById('home-topbar-avatar');
+    const topGreet = document.getElementById('home-topbar-greet');
+    if (prof) {
+      const rawName = (prof.name || '').trim();
+      const firstName = (rawName && rawName !== 'Pelajar English Master') ? rawName.split(/\s+/)[0] : 'Sobat English';
+      if (topGreet) topGreet.textContent = `Hai, ${firstName}!`;
+      if (topAvatar) {
+        if (prof.avatar) {
+          topAvatar.innerHTML = `<img src="${prof.avatar}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+        } else if (rawName) {
+          const parts = rawName.split(/\s+/).filter(Boolean);
+          const init = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+          topAvatar.textContent = init || 'EM';
+        }
+      }
+    }
   } catch (e) {}
 }
 window.hydrateSidebarProfile = hydrateSidebarProfile;
@@ -669,33 +686,49 @@ async function renderDailyQuests() {
       const isCompleted = m.current >= m.target;
       if (isCompleted) completedCount++;
 
-      // Show progress fractions for accumulative missions
-      const showProgress = ['vocab', 'mastery', 'weakness'].includes(m.type);
-      const progressLabel = showProgress ? ` <span class="quest-progress-val">${m.current}/${m.target}</span>` : '';
-
       let clickAttr = '';
-      let hoverStyle = '';
       if (!isCompleted) {
         if (m.type === 'grammar' && m.targetId) {
           clickAttr = `onclick="window.location.href='grammar.html#${m.targetId}'"`;
-          hoverStyle = 'cursor:pointer;transition:all 0.2s;';
         } else if (m.type === 'reading' && m.targetId) {
           clickAttr = `onclick="window.location.href='reading.html#${m.targetId}'"`;
-          hoverStyle = 'cursor:pointer;transition:all 0.2s;';
         } else if (m.type === 'vocab') {
           clickAttr = `onclick="window.location.href='vocabulary.html'"`;
-          hoverStyle = 'cursor:pointer;transition:all 0.2s;';
+        } else if (m.type === 'weakness') {
+          clickAttr = `onclick="window.location.href='weakness.html'"`;
         }
       }
 
+      const ringClass = isCompleted
+        ? 'ring-green'
+        : (m.type === 'grammar' ? 'ring-purple' : (m.type === 'reading' ? 'ring-cyan' : 'ring-amber'));
+
+      const iconSvg = isCompleted
+        ? `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+        : m.type === 'grammar'
+          ? `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`
+          : m.type === 'reading'
+            ? `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`
+            : `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>`;
+
+      const subText = isCompleted
+        ? 'Tantangan selesai!'
+        : m.type === 'vocab'
+          ? `${m.current}/${m.target} kosakata · Flashcard`
+          : m.type === 'grammar'
+            ? 'Tata Bahasa · Belum Mulai'
+            : m.type === 'reading'
+              ? 'Reading · Belum Mulai'
+              : `${m.current}/${m.target} progres`;
+
       return `
-        <div class="quest-item ${isCompleted ? 'completed' : ''}" ${clickAttr} style="${hoverStyle}" ${clickAttr ? 'title="Klik untuk langsung belajar"' : ''}>
-          <div class="quest-checkbox" style="${isCompleted ? 'background:var(--green);border-color:var(--green);color:#fff;' : ''}">
-            ${isCompleted ? '✓' : ''}
+        <div class="home-quest-card ${isCompleted ? 'completed' : ''}" ${clickAttr} ${clickAttr ? 'title="Klik untuk langsung belajar"' : ''}>
+          <span class="home-ring-ico ${ringClass}">${iconSvg}</span>
+          <div class="home-quest-body">
+            <div class="home-quest-title">${m.text}</div>
+            <div class="home-quest-sub">${subText}</div>
           </div>
-          <span class="quest-label" style="flex:1;">${m.text}</span>
-          ${progressLabel}
-          ${clickAttr ? '<span style="font-size:14px;color:var(--text-muted);margin-left:6px;transition:transform 0.2s;display:inline-block;" class="quest-arrow">→</span>' : ''}
+          <span class="home-quest-arrow">${isCompleted ? '✓' : '→'}</span>
         </div>
       `;
     }).join('');
@@ -736,12 +769,20 @@ async function renderStudyCharts() {
 
   if (chartData.length === 0) {
     chartContainer.innerHTML = `
-      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:12px;text-align:center;padding:10px">
-        <div style="margin-bottom:6px;color:var(--text-muted)">
-          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+      <div class="home-wpm-empty">
+        <div class="home-wpm-gauge">
+          <svg viewBox="0 0 64 44" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 38 A24 24 0 0 1 56 38" stroke="rgba(148,163,184,0.28)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M8 38 A24 24 0 0 1 20 17" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+            <path d="M32 36 L42 22" stroke="#93c5fd" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="32" cy="36" r="4" fill="#38bdf8"/>
+          </svg>
         </div>
-        <div style="font-weight:700;color:var(--text-soft)">Belum ada data kuis membaca</div>
-        <div style="font-size:11px;margin-top:2px">Selesaikan kuis reading untuk melacak tren kecepatan membaca Anda.</div>
+        <div class="home-wpm-empty-copy">
+          <div class="home-wpm-empty-title">Belum ada data kuis membaca</div>
+          <div class="home-wpm-empty-sub">Selesaikan kuis reading untuk melacak tren kecepatan membaca Anda.</div>
+          <a href="./reading.html" class="home-wpm-cta">Mulai Kuis Reading →</a>
+        </div>
       </div>
     `;
   } else {
@@ -851,6 +892,8 @@ async function renderStudyCharts() {
 
   setTextContent('summary-accuracy', `${averageAccuracy}%`);
   setTextContent('summary-mistakes', formatNumber(totalMistakes));
+  setTextContent('summary-accuracy-sub', totalAttemptsCount > 0 ? `Dari ${totalAttemptsCount} sesi kuis` : 'Belum ada riwayat kuis');
+  setTextContent('summary-mistakes-sub', totalMistakes > 0 ? 'Perlu latihan ulang' : 'Tidak ada kesalahan');
 }
 
 async function renderTopWeaknesses() {
@@ -864,7 +907,13 @@ async function renderTopWeaknesses() {
     .slice(0, 3);
 
   if (weakWords.length === 0) {
-    container.innerHTML = '<p class="text-muted text-sm text-center" style="padding: 16px 0">Belum ada data kelemahan. Mulai belajar!</p>';
+    container.innerHTML = `
+      <div class="home-empty-weakness">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke="var(--text-muted)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="13" cy="10" r="2.5"/><path d="M15 12l2 2"/></svg>
+        <div style="font-weight:700;font-size:13px;color:var(--text-soft);margin-top:6px">Belum ada data kelemahan</div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">Mulai belajar untuk melihat analisis kelemahanmu.</div>
+      </div>
+    `;
     return;
   }
 

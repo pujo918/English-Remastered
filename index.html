@@ -31,27 +31,34 @@
   <!-- Main Content Area -->
   <div class="main">
     <div class="content">
-      <!-- Page Header -->
-      <div class="page-head" style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:28px;width:100%">
-        <div style="display:flex;flex-direction:column;align-items:center;">
-          <div class="eyebrow" id="active-level-eyebrow" style="margin: 0 auto;">LEVEL: BEGINNER</div>
-          <h1 style="margin-top:6px;font-size:36px;font-weight:800;text-align:center">Home Dashboard</h1>
+      <!-- Compact Top User Bar -->
+      <div class="home-topbar">
+        <div class="home-topbar-left">
+          <a href="./profile.html" class="home-topbar-avatar" id="home-topbar-avatar" title="Buka Profil">EM</a>
+          <div class="home-topbar-meta">
+            <a href="./profile.html" class="home-topbar-greet" id="home-topbar-greet">Hai, Sobat English!</a>
+            <button type="button" class="home-level-pill" id="active-level-eyebrow" onclick="openModal('level-modal')" title="Ganti Level Aktif">LEVEL AKTIF: BEGINNER</button>
+          </div>
         </div>
-        <!-- Streak Badge -->
-        <div class="streak-badge pulse dashboard-streak-float" id="dashboard-streak" title="Streak Belajar Harian Anda">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="color:var(--orange)"><path d="M12 2c0 0-4.5 3.5-4.5 7.5S10 17 10 17s.5-3 2-4.5c1.5 1.5 2 4.5 2 4.5s2.5-3 2.5-7.5S12 2 12 2z"/></svg>
-          <span id="streak-count-val">0 Hari</span>
+        <div class="home-topbar-right">
+          <div class="streak-badge pulse home-streak-pill" id="dashboard-streak" title="Streak Belajar Harian Anda">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="color:#fb923c"><path d="M12 2c0 0-4.5 3.5-4.5 7.5S10 17 10 17s.5-3 2-4.5c1.5 1.5 2 4.5 2 4.5s2.5-3 2.5-7.5S12 2 12 2z"/></svg>
+            <span id="streak-count-val">0 Hari</span>
+          </div>
         </div>
       </div>
 
+      <!-- Compact Page Title -->
+      <h1 class="home-main-title">Home Dashboard</h1>
+
       <!-- Install Banner -->
-      <div id="install-banner" class="card card-pad hidden" style="background:var(--primary-soft);border-color:rgba(37,99,235,0.25);margin-bottom:20px;cursor:pointer;display:flex;align-items:center;gap:16px" onclick="triggerInstall()">
-        <span style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(37,99,235,0.1)">
-          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+      <div id="install-banner" class="card card-pad hidden" style="background:var(--primary-soft);border-color:rgba(37,99,235,0.25);margin-bottom:14px;cursor:pointer;display:flex;align-items:center;gap:14px" onclick="triggerInstall()">
+        <span style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(37,99,235,0.12)">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
         </span>
         <div style="flex:1">
-          <h3 style="color:var(--primary-dark);font-size:15px;font-weight:700">Install English Master</h3>
-          <p style="color:var(--text-soft);font-size:12px;margin-top:2px">Tambahkan ke Home Screen untuk pengalaman belajar offline penuh</p>
+          <h3 style="color:var(--primary-dark);font-size:14px;font-weight:700">Install English Master</h3>
+          <p style="color:var(--text-soft);font-size:11.5px;margin-top:2px">Tambahkan ke Home Screen untuk pengalaman belajar offline penuh</p>
         </div>
         <span style="font-size:18px;color:var(--primary-dark)">›</span>
       </div>
@@ -72,86 +79,111 @@
       </div>
 
       <!-- Dashboard Layout Grid Container -->
-      <div class="dashboard-layout">
+      <div class="dashboard-layout home-compact-grid">
         <!-- Left Column: Challenges & Analytics -->
         <div class="dashboard-col">
-          <!-- Daily Challenge Card -->
-          <div class="quest-card" id="daily-challenge-card" style="margin-bottom: 0;">
-            <div class="quest-title-row">
-              <h3 style="display:flex;align-items:center;gap:8px">
-                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          <!-- Daily Challenge Section -->
+          <div class="home-quest-section" id="daily-challenge-card">
+            <div class="home-section-head">
+              <h3 class="home-sec-title">
+                <span class="home-title-badge badge-quest">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                </span>
                 Tantangan Hari Ini
               </h3>
-              <span class="quest-progress-val" id="daily-quest-summary">0 dari 3 selesai</span>
+              <span class="home-quest-badge-pill" id="daily-quest-summary">0 dari 3 selesai</span>
             </div>
-            <div class="progress-bar-container" style="height:6px;margin-bottom:14px">
-              <div class="progress-bar teal" id="daily-quest-bar" style="width:0%"></div>
+            <div class="home-quest-track">
+              <div class="home-quest-fill" id="daily-quest-bar" style="width:0%"></div>
             </div>
-            <div class="quest-list">
+            <div class="quest-list home-quest-list">
               <!-- Rendered dynamically -->
             </div>
           </div>
 
           <!-- Visual Analytics Grid -->
-          <div class="analytics-grid" style="margin-bottom: 0; width: 100%;">
-            <!-- WPM Line Chart -->
-            <div class="chart-card">
+          <div class="home-analytics-stack">
+            <!-- WPM Vibrant Blue Gradient Card -->
+            <div class="chart-card home-wpm-card">
               <div class="chart-header">
-                <h3 style="display:flex;align-items:center;gap:7px">
-                  <svg viewBox="0 0 24 24" width="17" height="17" stroke="var(--primary)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                <h3 class="home-sec-title" style="font-size:15px">
+                  <svg viewBox="0 0 24 24" width="17" height="17" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                   Kecepatan Membaca (WPM)
                 </h3>
                 <span class="text-xs text-muted" id="wpm-average-val">Avg: 0 WPM</span>
               </div>
-              <div style="position:relative;height:120px;width:100%" id="wpm-chart-container">
-                <!-- Populated dynamically by SVG chart -->
+              <div class="home-wpm-body" id="wpm-chart-container">
+                <!-- Populated dynamically -->
               </div>
             </div>
-            <!-- Study Summary Stats -->
-            <div class="stats-summary-box">
-              <div class="stat-box-mini">
-                <div class="stat-box-mini-left">
-                  <span class="stat-box-mini-lbl">Akurasi Kuis</span>
-                  <span class="stat-box-mini-val" id="summary-accuracy">0%</span>
+
+            <!-- Compact 2-Column Accuracy & Mistakes -->
+            <div class="home-mini-stats-row">
+              <div class="home-mini-stat-card is-blue">
+                <div class="home-mini-stat-top">
+                  <span class="home-mini-lbl">
+                    <svg viewBox="0 0 24 24" width="13" height="13" stroke="#38bdf8" stroke-width="2.4" fill="none"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    AKURASI KUIS
+                  </span>
                 </div>
-                <span class="stat-box-mini-ico" style="display:flex;align-items:center;color:var(--primary)">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
-                </span>
+                <div class="home-mini-stat-mid">
+                  <span class="home-mini-val" id="summary-accuracy" style="color:#38bdf8">0%</span>
+                  <span class="home-ring-ico ring-blue">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                  </span>
+                </div>
+                <div class="home-mini-sub" id="summary-accuracy-sub">Belum ada riwayat kuis</div>
               </div>
-              <div class="stat-box-mini">
-                <div class="stat-box-mini-left">
-                  <span class="stat-box-mini-lbl">Total Kesalahan</span>
-                  <span class="stat-box-mini-val" id="summary-mistakes" style="color:var(--red)">0</span>
+
+              <div class="home-mini-stat-card is-red">
+                <div class="home-mini-stat-top">
+                  <span class="home-mini-lbl">
+                    <svg viewBox="0 0 24 24" width="13" height="13" stroke="#f87171" stroke-width="2.4" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    TOTAL KESALAHAN
+                  </span>
                 </div>
-                <span class="stat-box-mini-ico" style="display:flex;align-items:center;color:var(--red)">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-                </span>
+                <div class="home-mini-stat-mid">
+                  <span class="home-mini-val" id="summary-mistakes" style="color:#f87171">0</span>
+                  <span class="home-ring-ico ring-red">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                  </span>
+                </div>
+                <div class="home-mini-sub" id="summary-mistakes-sub">Tidak ada kesalahan</div>
               </div>
             </div>
           </div>
 
           <!-- Top Weaknesses Section -->
-          <div class="card card-pad" style="margin-top: 0;">
-            <div class="section-title" style="margin-top:0;margin-bottom:12px">
-              <h2>Top Kelemahan Kosakata</h2>
-              <a href="./weakness.html">Lihat Semua →</a>
+          <div class="card card-pad home-weakness-card">
+            <div class="section-title" style="margin-top:0;margin-bottom:10px">
+              <h2 class="home-sec-title" style="font-size:15px">
+                <svg viewBox="0 0 24 24" width="17" height="17" stroke="#a78bfa" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Top Kelemahan Kosakata
+              </h2>
+              <a href="./weakness.html" style="font-size:12.5px;font-weight:700;color:#60a5fa">Lihat Semua →</a>
             </div>
             <div id="top-weakness-list">
-              <div class="spinner" style="margin:20px auto"></div>
+              <div class="spinner" style="margin:16px auto"></div>
             </div>
           </div>
         </div>
 
         <!-- Right Column: Progress & Access -->
         <div class="dashboard-col">
-          <!-- Progress Section Card -->
-          <div class="card progress-card" style="margin-bottom: 0;">
-            <div class="section-title" style="margin-top:0;margin-bottom:16px">
-              <h2>Ringkasan Progres Level</h2>
+          <!-- Progress Section Card (Vibrant Teal-Violet Glass) -->
+          <div class="card progress-card home-progress-card">
+            <div class="section-title" style="margin-top:0;margin-bottom:12px">
+              <h2 class="home-sec-title" style="font-size:15px">
+                <svg viewBox="0 0 24 24" width="17" height="17" stroke="#2dd4bf" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Ringkasan Progres Level
+              </h2>
             </div>
-            <div class="fc-progress-bars">
+            <div class="home-prog-rows">
               <!-- Vocab Progress Row -->
-              <div class="progress-row">
+              <div class="home-prog-pill">
+                <span class="home-ring-ico ring-amber sm">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>
+                </span>
                 <span class="p-label">Vocabulary</span>
                 <div class="p-track progress-track">
                   <div class="progress-fill violet" id="vocab-progress" style="width:0%"></div>
@@ -159,7 +191,10 @@
                 <span class="p-pct" id="vocab-pct">0%</span>
               </div>
               <!-- Grammar Progress Row -->
-              <div class="progress-row">
+              <div class="home-prog-pill">
+                <span class="home-ring-ico ring-purple sm">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </span>
                 <span class="p-label">Grammar</span>
                 <div class="p-track progress-track">
                   <div class="progress-fill green" id="grammar-progress" style="width:0%"></div>
@@ -167,7 +202,10 @@
                 <span class="p-pct" id="grammar-pct">0%</span>
               </div>
               <!-- Reading Progress Row -->
-              <div class="progress-row">
+              <div class="home-prog-pill">
+                <span class="home-ring-ico ring-cyan sm">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
                 <span class="p-label">Reading</span>
                 <div class="p-track progress-track">
                   <div class="progress-fill orange" id="reading-progress" style="width:0%"></div>
@@ -177,56 +215,69 @@
             </div>
           </div>
 
-          <!-- Stats Cards -->
-          <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 0; width: 100%;">
-            <div class="stat-card" style="padding: 14px 16px;">
-              <div class="s-label" style="font-size:11px">DIPELAJARI</div>
-              <div class="s-value" id="total-learned" style="font-size: 24px;">0</div>
-              <div class="s-sub" style="font-size:11px">Total kosakata</div>
+          <!-- Vibrant Gradient Stat Cards (DIPELAJARI & DIKUASAI) -->
+          <div class="home-vivid-stats">
+            <div class="home-vivid-card vivid-blue">
+              <div class="home-vivid-top">
+                <span class="s-label">DIPELAJARI</span>
+                <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <div class="s-value" id="total-learned">0</div>
+              <div class="s-sub">Total kosakata</div>
             </div>
-            <div class="stat-card" style="padding: 14px 16px;">
-              <div class="s-label" style="font-size:11px">DIKUASAI</div>
-              <div class="s-value" id="total-mastered" style="color:var(--green); font-size: 24px;">0</div>
-              <div class="s-sub" style="font-size:11px">Kosakata master</div>
+            <div class="home-vivid-card vivid-green">
+              <div class="home-vivid-top">
+                <span class="s-label">DIKUASAI</span>
+                <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div class="s-value" id="total-mastered">0</div>
+              <div class="s-sub">Kosakata master</div>
             </div>
           </div>
 
-          <!-- Quick Access Tiles -->
-          <div class="card card-pad" style="margin-bottom: 0;">
+          <!-- Quick Access Tiles (Vibrant Neon Gradient Cards) -->
+          <div class="card card-pad home-access-card">
             <div class="section-title" style="margin-top:0;margin-bottom:12px">
-              <h2 style="font-size:15px">Akses Cepat Fitur</h2>
+              <h2 class="home-sec-title" style="font-size:15px">
+                <svg viewBox="0 0 24 24" width="17" height="17" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Akses Cepat Fitur
+              </h2>
             </div>
-            <div class="tiles-compact">
-              <a class="tile" href="vocabulary.html">
-                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:var(--primary)">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                </span>
+            <div class="home-vivid-tiles">
+              <a class="home-vtile vt-blue" href="vocabulary.html">
+                <div class="vt-top">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="#60a5fa" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  <span class="vt-arr">→</span>
+                </div>
                 <h3>Vocabulary</h3>
                 <p>Materi &amp; Flashcard.</p>
               </a>
-              <a class="tile amber" href="grammar.html">
-                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:#d97706">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                </span>
+              <a class="home-vtile vt-amber" href="grammar.html">
+                <div class="vt-top">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="#fbbf24" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                  <span class="vt-arr">→</span>
+                </div>
                 <h3>Grammar</h3>
                 <p>Tata bahasa &amp; kuis.</p>
               </a>
-              <a class="tile green" href="reading.html">
-                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:var(--green)">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                </span>
+              <a class="home-vtile vt-teal" href="reading.html">
+                <div class="vt-top">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="#2dd4bf" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                  <span class="vt-arr">→</span>
+                </div>
                 <h3>Reading</h3>
                 <p>Pemahaman teks.</p>
               </a>
-              <a class="tile violet" href="weakness.html">
-                <span class="t-ico" style="display:flex;align-items:center;height:24px;color:var(--violet)">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                </span>
+              <a class="home-vtile vt-purple" href="weakness.html">
+                <div class="vt-top">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="#c084fc" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                  <span class="vt-arr">→</span>
+                </div>
                 <h3>Weakness</h3>
                 <p>Analisis kesalahan.</p>
               </a>
             </div>
-            <button class="btn btn-primary btn-block" id="continue-card" style="font-size: 13px; padding: 10px;">
+            <button class="btn btn-primary btn-block home-cta-btn" id="continue-card">
               <span class="continue-title">Lanjutkan Belajar →</span>
             </button>
           </div>
@@ -282,6 +333,7 @@
   <script src="./data/data_fallback.js"></script>
   <script src="./js/csv-parser.js"></script>
   <script src="./js/cloud-sync.js"></script>
+  <script src="./js/mascot-dialogues.js"></script>
   <script src="./js/mascot.js"></script>
   <script src="./js/app.js"></script>
   <script>

@@ -16,11 +16,14 @@ const RobotMascot = {
   _currX: 0,
   _currY: 0,
   _tapCount: 0,
-  _quoteIdx: 0,
-  _contextQuotes: [],
+  _firstName: 'Sobat',
+  _streak: 0,
   _sulkyMode: null, // null | 'sad' | 'angry'
   _sulkyMissedDays: 0,
-  _bujukCount: 0,
+  _activePool: [],
+  _currentStory: null,
+  _stepIndex: 0,
+  _usedStoryIds: new Set(),
   _els: {},
 
   _buildSvg() {
@@ -111,30 +114,37 @@ const RobotMascot = {
             <line x1="79" y1="145.5" x2="105" y2="145.5" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
           </g>
 
-          <!-- Left Arm (short chibi arm + cute small palm, resting down) -->
+          <!-- Left Arm (100% symmetrical local-space arm + seamless unified round palm) -->
           <g class="rb-arm-left">
-            <rect x="46" y="102" width="14" height="23" rx="7" transform="rotate(18 53 113.5)" fill="url(#rb-body-grad)" stroke="#1e3a6d" stroke-width="2.3"/>
-            <rect x="45.5" y="116" width="10.5" height="4.2" rx="2.1" transform="rotate(18 50.7 118.1)" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.3"/>
-            <!-- Cute small left palm -->
-            <g transform="translate(47.5, 126) rotate(18)">
-              <circle cx="0" cy="0" r="5.2" fill="#ffffff" stroke="#1e3a6d" stroke-width="2"/>
-              <circle cx="4.2" cy="-1.5" r="2.1" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.5"/>
-              <circle cx="0" cy="0.5" r="1.8" fill="#38bdf8" opacity="0.7"/>
+            <g transform="translate(54, 105) rotate(18)">
+              <!-- Unified outer stroke layer (same depth plane for arm + palm) -->
+              <rect x="-7" y="-2" width="14" height="23" rx="7" fill="#1e3a6d" stroke="#1e3a6d" stroke-width="4.6"/>
+              <circle cx="0" cy="23" r="8" fill="#1e3a6d" stroke="#1e3a6d" stroke-width="4.6"/>
+              <!-- Unified glossy body fill (no harsh seam cutting between arm & palm) -->
+              <rect x="-7" y="-2" width="14" height="23" rx="7" fill="url(#rb-body-grad)"/>
+              <circle cx="0" cy="23" r="8" fill="url(#rb-body-grad)"/>
+              <!-- Subtle wrist cuff wrapping cleanly across the joint -->
+              <rect x="-6.6" y="12.5" width="13.2" height="4" rx="2" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.3"/>
+              <!-- Soft specular highlight -->
+              <ellipse cx="-2.4" cy="20.8" rx="2.4" ry="1.4" transform="rotate(-25 -2.4 20.8)" fill="#ffffff" opacity="0.88"/>
             </g>
           </g>
 
-          <!-- Right Arm (short chibi arm + cute small palm, resting DOWN by default; lifts up to wave on click!) -->
+          <!-- Right Arm (exact mirror of left arm; lifts up & keeps waving while clicked!) -->
           <g class="rb-arm-right" id="rb-arm-right">
-            <rect x="124" y="102" width="14" height="23" rx="7" transform="rotate(-18 131 113.5)" fill="url(#rb-body-grad)" stroke="#1e3a6d" stroke-width="2.3"/>
-            <rect x="128" y="116" width="10.5" height="4.2" rx="2.1" transform="rotate(-18 133.2 118.1)" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.3"/>
-            <!-- Cute small right palm + tiny fingers -->
-            <g transform="translate(136.5, 126) rotate(-18)">
-              <circle cx="0" cy="0" r="5.4" fill="#ffffff" stroke="#1e3a6d" stroke-width="2"/>
-              <circle cx="-4.3" cy="-1.5" r="2.1" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.5"/>
-              <circle cx="-2.4" cy="4.8" r="1.8" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.3"/>
-              <circle cx="0.6" cy="5.4" r="1.8" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.3"/>
-              <circle cx="3.4" cy="4.4" r="1.7" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.3"/>
-              <circle cx="0" cy="0.2" r="1.9" fill="#38bdf8" opacity="0.75"/>
+            <g class="rb-arm-right-wave">
+              <g transform="translate(130, 105) rotate(-18)">
+                <!-- Unified outer stroke layer (same depth plane for arm + palm) -->
+                <rect x="-7" y="-2" width="14" height="23" rx="7" fill="#1e3a6d" stroke="#1e3a6d" stroke-width="4.6"/>
+                <circle cx="0" cy="23" r="8" fill="#1e3a6d" stroke="#1e3a6d" stroke-width="4.6"/>
+                <!-- Unified glossy body fill -->
+                <rect x="-7" y="-2" width="14" height="23" rx="7" fill="url(#rb-body-grad)"/>
+                <circle cx="0" cy="23" r="8" fill="url(#rb-body-grad)"/>
+                <!-- Subtle wrist cuff wrapping cleanly across the joint -->
+                <rect x="-6.6" y="12.5" width="13.2" height="4" rx="2" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.3"/>
+                <!-- Soft specular highlight -->
+                <ellipse cx="-2.4" cy="20.8" rx="2.4" ry="1.4" transform="rotate(-25 -2.4 20.8)" fill="#ffffff" opacity="0.88"/>
+              </g>
             </g>
           </g>
 
@@ -296,6 +306,111 @@ const RobotMascot = {
     this.refreshContext();
   },
 
+  _formatLine(raw) {
+    return String(raw || '')
+      .replace(/\{name\}/g, this._firstName || 'Sobat')
+      .replace(/\{streak\}/g, String(this._streak || 0))
+      .replace(/\{missed\}/g, String(this._sulkyMissedDays || 1));
+  },
+
+  _getTimeBucket() {
+    const h = new Date().getHours();
+    if (h < 5) return 'dini_hari';
+    if (h < 11) return 'pagi';
+    if (h < 15) return 'siang';
+    if (h < 18) return 'sore';
+    if (h < 22) return 'malam';
+    return 'larut';
+  },
+
+  _pickNextStory(pool) {
+    if (!Array.isArray(pool) || pool.length === 0) return null;
+    const unseen = pool.filter((s) => !this._usedStoryIds.has(s.id));
+    const candidates = unseen.length > 0 ? unseen : pool;
+    if (unseen.length === 0) {
+      pool.forEach((s) => this._usedStoryIds.delete(s.id));
+    }
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    if (chosen?.id) this._usedStoryIds.add(chosen.id);
+    return chosen;
+  },
+
+  _applyStep(step, { animateBubble = true, allowWave = true } = {}) {
+    if (!step) return;
+    const svg = this._els.svg;
+    const text = this._formatLine(step.text);
+    this.setSpeech(text, animateBubble);
+
+    if (!svg) return;
+    clearTimeout(this._moodTimer);
+
+    const allMoodClasses = [
+      'is-winking', 'is-happy', 'is-star', 'is-love',
+      'is-surprised', 'is-cool', 'is-sad', 'is-angry', 'is-jumping', 'is-shaking'
+    ];
+    svg.classList.remove(...allMoodClasses);
+    void svg.offsetWidth;
+
+    const mood = step.mood || 'normal';
+    const classMap = {
+      wink: ['is-winking'],
+      happy: ['is-happy', 'is-jumping'],
+      star: ['is-star', 'is-jumping'],
+      love: ['is-love'],
+      surprised: ['is-surprised', 'is-jumping'],
+      cool: ['is-cool'],
+      sad: ['is-sad'],
+      angry: ['is-angry'],
+      normal: []
+    };
+    const nextClasses = classMap[mood] || [];
+    if (nextClasses.length > 0) svg.classList.add(...nextClasses);
+
+    if (step.shake) {
+      svg.classList.add('is-shaking');
+      setTimeout(() => svg.classList.remove('is-shaking'), 480);
+    }
+
+    // Keep arm raised & waving smoothly if step wants wave & user interacted
+    if (allowWave && step.wave) {
+      svg.classList.add('is-waving');
+    } else {
+      svg.classList.remove('is-waving');
+    }
+
+    // If this step forgives sulky mode, persist forgiven state & switch pool to normal!
+    if (step.forgive) {
+      this._sulkyMode = null;
+      if (typeof getSetting === 'function' && typeof setSetting === 'function') {
+        getSetting('mascot_sulky_state').then((st) => {
+          if (st) setSetting('mascot_sulky_state', { ...st, forgiven: true });
+        }).catch(() => {});
+      }
+      this._activePool = this._buildNormalPool();
+    }
+
+    // Sad & Angry stay persistent until user clicks/coaxes; positive moods relax back to calm idle after 2.4s
+    const isPersistent = mood === 'sad' || mood === 'angry';
+    if (!isPersistent) {
+      this._moodTimer = setTimeout(() => {
+        svg.classList.remove('is-winking', 'is-happy', 'is-star', 'is-love', 'is-surprised', 'is-cool', 'is-jumping', 'is-waving');
+      }, 2400);
+    }
+  },
+
+  _buildNormalPool({ questDone = false } = {}) {
+    const lib = window.MASCOT_DIALOGUES || {};
+    const bucket = this._getTimeBucket();
+    const isWeekend = [0, 6].includes(new Date().getDay());
+
+    const pool = [];
+    if (questDone && Array.isArray(lib.quest_done)) pool.push(...lib.quest_done);
+    if (Array.isArray(lib[bucket])) pool.push(...lib[bucket]);
+    if (this._streak >= 3 && Array.isArray(lib.streak)) pool.push(...lib.streak);
+    if (isWeekend && Array.isArray(lib.weekend)) pool.push(...lib.weekend);
+    return pool.length > 0 ? pool : (lib.malam || lib.pagi || []);
+  },
+
   async refreshContext() {
     try {
       const today = new Date().toISOString().split('T')[0];
@@ -310,100 +425,80 @@ const RobotMascot = {
       const rawName = (profile?.name || '').trim();
       const authMetaName = (window.CloudSync?.user?.user_metadata?.full_name || window.CloudSync?.user?.user_metadata?.name || '').trim();
       const effectiveName = (rawName && rawName !== 'Pelajar English Master') ? rawName : authMetaName;
-      const firstName = effectiveName ? effectiveName.split(/\s+/)[0] : 'Sobat English';
+      const firstName = effectiveName ? effectiveName.split(/\s+/)[0] : 'Sobat';
+
+      this._firstName = firstName;
+      this._streak = Number(streak) || 0;
 
       const greetingTitle = document.getElementById('hero-greeting-title');
       if (greetingTitle) {
-        greetingTitle.textContent = `Hai, ${firstName}!`;
+        greetingTitle.textContent = `Hai, ${firstName === 'Sobat' ? 'Sobat English' : firstName}!`;
       }
 
-      // Check if user missed >= 1 full day and hasn't studied / forgiven today yet
+      const lib = window.MASCOT_DIALOGUES || {};
       const studiedToday = (activityLog?.[today]?.total || 0) > 0;
+
+      // Priority 1: Missed 1+ full days (Sad or Angry girlfriend-style sulky arc!)
       if (sulkyState && sulkyState.date === today && (sulkyState.missedDays || 0) >= 1 && !sulkyState.forgiven && !studiedToday) {
         this._sulkyMissedDays = sulkyState.missedDays;
         this._sulkyMode = sulkyState.missedDays >= 2 ? 'angry' : 'sad';
-        this._applySulkyState(this._sulkyMode, this._sulkyMissedDays);
+        this._activePool = this._sulkyMode === 'angry' ? (lib.sulky_angry || []) : (lib.sulky_sad || []);
+        this._currentStory = this._pickNextStory(this._activePool);
+        this._stepIndex = 0;
+        if (this._currentStory?.steps?.[0]) {
+          this._applyStep(this._currentStory.steps[0], { animateBubble: true, allowWave: false });
+        }
         return;
       }
 
-      // If user studied today after missing days, auto-forgive!
+      // Auto-forgive if user already studied today
       if (sulkyState && sulkyState.date === today && !sulkyState.forgiven && studiedToday) {
         await setSetting('mascot_sulky_state', { ...sulkyState, forgiven: true });
       }
 
       this._sulkyMode = null;
-      this._els.svg?.classList.remove('is-sad', 'is-angry');
-
-      const hour = new Date().getHours();
-      const timeGreet = hour < 11 ? 'Good morning!' : (hour < 15 ? 'Good afternoon!' : (hour < 19 ? 'Good evening!' : 'Semangat belajar malam!'));
-
       const missions = Array.isArray(quest?.missions) ? quest.missions : [];
-      const doneCount = missions.filter(m => (m.current || 0) >= (m.target || 1)).length;
+      const questDone = missions.length > 0 && missions.every(m => (m.current || 0) >= (m.target || 1));
 
-      const quotes = [
-        `${timeGreet} Siap belajar hari ini?`
-      ];
+      this._activePool = this._buildNormalPool({ questDone });
+      this._currentStory = this._pickNextStory(this._activePool);
+      this._stepIndex = 0;
 
-      if (missions.length > 0 && doneCount === missions.length) {
-        quotes.push('Semua tantangan hari ini beres! Keren banget!');
-      } else if (doneCount > 0) {
-        quotes.push(`${doneCount} dari ${missions.length} tantangan selesai! Sedikit lagi!`);
-      } else {
-        quotes.push('Yuk selesaikan tantangan harianmu hari ini!');
+      // Show first line of the context-aware story with calm resting arms (waves when clicked!)
+      if (this._currentStory?.steps?.[0]) {
+        const firstStep = this._currentStory.steps[0];
+        this._applyStep(firstStep, { animateBubble: false, allowWave: false });
       }
-
-      if (streak >= 3) {
-        quotes.push(`Streak kamu sudah ${streak} hari berturut-turut! Pertahankan!`);
-      }
-
-      quotes.push(
-        'Tip: Klik kosakata atau balik flashcard untuk dengar pengucapan native.',
-        'Practice 10 minutes a day beats 2 hours once a week!',
-        'Coba tonton 1 video Listening hari ini untuk melatih telinga.',
-        'Every expert was once a beginner. Keep going!'
-      );
-
-      this._contextQuotes = quotes;
-      this._quoteIdx = 0;
-      this.setSpeech(quotes[0], false);
     } catch (e) {}
   },
 
-  _applySulkyState(mode, missedDays = 1) {
-    const svg = this._els.svg;
-    if (!svg) return;
-    clearTimeout(this._moodTimer);
-    svg.classList.remove('is-waving', 'is-winking', 'is-happy', 'is-star', 'is-love', 'is-surprised', 'is-cool', 'is-jumping', 'is-sad', 'is-angry');
-    svg.classList.add(mode === 'angry' ? 'is-angry' : 'is-sad');
-    this._bujukCount = 0;
-
-    if (mode === 'angry') {
-      this._contextQuotes = [
-        `Oh, baru inget aku? Udah ${missedDays} hari lho ngilang...`,
-        'Gpp kok, aku nggak marah. Beneran. Terserah kamu aja.',
-        'Yaudah deh sana, nggak usah belajar sekalian. Hmph!'
-      ];
-    } else {
-      this._contextQuotes = [
-        'Kemarin ke mana aja sih... aku tungguin seharian tau.',
-        'Gpp kok, aku nggak sedih. Cuma agak kecewa aja sedikit...',
-        'Sibuk banget ya sampai lupa buka aku sehari penuh?'
-      ];
+  // Helper so user can preview ANY time-of-day or mood arc anytime via console:
+  // RobotMascot.testScenario('dini_hari' | 'pagi' | 'siang' | 'sore' | 'malam' | 'larut' | 'sad' | 'angry' | 'quest_done' | 'streak')
+  testScenario(key) {
+    const lib = window.MASCOT_DIALOGUES || {};
+    const map = {
+      sad: 'sulky_sad',
+      angry: 'sulky_angry'
+    };
+    const poolKey = map[key] || key;
+    const pool = lib[poolKey];
+    if (!Array.isArray(pool) || pool.length === 0) {
+      this._sulkyMode = null;
+      this.refreshContext();
+      return;
     }
-    this.setSpeech(this._contextQuotes[0], true);
+    this._sulkyMode = (key === 'sad' || key === 'angry') ? key : null;
+    this._sulkyMissedDays = key === 'angry' ? 2 : 1;
+    this._activePool = pool;
+    this._currentStory = this._pickNextStory(pool);
+    this._stepIndex = 0;
+    if (this._currentStory?.steps?.[0]) {
+      this._applyStep(this._currentStory.steps[0], { animateBubble: true, allowWave: false });
+    }
   },
 
-  // Helper so user can preview sad/angry/normal moods anytime via console: RobotMascot.testMood('angry')
   testMood(mode) {
-    if (mode === 'sad' || mode === 'angry') {
-      this._sulkyMode = mode;
-      this._sulkyMissedDays = mode === 'angry' ? 2 : 1;
-      this._applySulkyState(mode, this._sulkyMissedDays);
-    } else {
-      this._sulkyMode = null;
-      this._els.svg?.classList.remove('is-sad', 'is-angry');
-      this.refreshContext();
-    }
+    this.testScenario(mode);
   },
 
   setSpeech(text, pop = true) {
@@ -418,85 +513,24 @@ const RobotMascot = {
     }
   },
 
-  triggerWave(mood = 'wink') {
-    const svg = this._els.svg;
-    if (!svg) return;
-    clearTimeout(this._moodTimer);
-
-    const allMoodClasses = [
-      'is-waving', 'is-winking', 'is-happy', 'is-star',
-      'is-love', 'is-surprised', 'is-cool', 'is-jumping'
-    ];
-    svg.classList.remove(...allMoodClasses);
-    void svg.offsetWidth;
-
-    const moodMap = {
-      wink: ['is-waving', 'is-winking'],
-      happy: ['is-waving', 'is-happy', 'is-jumping'],
-      star: ['is-waving', 'is-star', 'is-jumping'],
-      love: ['is-waving', 'is-love'],
-      surprised: ['is-surprised', 'is-jumping'],
-      cool: ['is-waving', 'is-cool']
-    };
-    const classes = moodMap[mood] || moodMap.wink;
-    svg.classList.add(...classes);
-
-    this._moodTimer = setTimeout(() => {
-      svg.classList.remove(...allMoodClasses);
-    }, 1900);
-  },
-
   onInteract() {
-    // Girlfriend-style sulky "bujuk 3x" mechanic when user missed 1+ full days!
-    if (this._sulkyMode) {
-      this._bujukCount++;
-      const svg = this._els.svg;
-      if (this._bujukCount === 1) {
-        this.setSpeech(
-          this._sulkyMode === 'angry'
-            ? 'Gpp kok... emang kamu peduli sama aku? Terserah.'
-            : 'Hmph... baru sekarang nyapa aku?',
-          true
-        );
-        if (svg) {
-          svg.classList.remove('is-shaking');
-          void svg.offsetWidth;
-          svg.classList.add('is-shaking');
-          setTimeout(() => svg.classList.remove('is-shaking'), 500);
-        }
-        return;
+    this._tapCount++;
+    if (!this._currentStory || !Array.isArray(this._currentStory.steps)) {
+      this._activePool = this._buildNormalPool();
+      this._currentStory = this._pickNextStory(this._activePool);
+      this._stepIndex = 0;
+    } else {
+      this._stepIndex++;
+      if (this._stepIndex >= this._currentStory.steps.length) {
+        // Finished current story arc -> seamlessly start a fresh story from the pool!
+        this._currentStory = this._pickNextStory(this._activePool);
+        this._stepIndex = 0;
       }
-      if (this._bujukCount === 2) {
-        // Softens from angry -> sad before forgiving!
-        if (this._sulkyMode === 'angry') {
-          this._sulkyMode = 'sad';
-          svg?.classList.remove('is-angry');
-          svg?.classList.add('is-sad');
-        }
-        this.setSpeech('Yaudah... janji dulu ya jangan ngilang seharian lagi?', true);
-        return;
-      }
-      // 3rd tap: Forgiven! Melts into love eyes & saves forgiven state for today
-      this._sulkyMode = null;
-      svg?.classList.remove('is-sad', 'is-angry', 'is-shaking');
-      this.triggerWave('love');
-      this.setSpeech('Hehe yaudah deh aku maafin! Ayo belajar bareng lagi!', true);
-      if (typeof getSetting === 'function' && typeof setSetting === 'function') {
-        getSetting('mascot_sulky_state').then((st) => {
-          if (st) setSetting('mascot_sulky_state', { ...st, forgiven: true });
-        }).catch(() => {});
-      }
-      return;
     }
 
-    const moods = ['wink', 'happy', 'star', 'love', 'surprised', 'cool'];
-    const mood = moods[this._tapCount % moods.length];
-    this._tapCount++;
-    this.triggerWave(mood);
-
-    if (this._contextQuotes.length > 0) {
-      this._quoteIdx = (this._quoteIdx + 1) % this._contextQuotes.length;
-      this.setSpeech(this._contextQuotes[this._quoteIdx], true);
+    const step = this._currentStory?.steps?.[this._stepIndex];
+    if (step) {
+      this._applyStep(step, { animateBubble: true, allowWave: true });
     }
   },
 
