@@ -111,18 +111,31 @@ const RobotMascot = {
             <line x1="79" y1="145.5" x2="105" y2="145.5" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
           </g>
 
-          <!-- Left Arm (short & cute chibi stub, hanging naturally) -->
+          <!-- Left Arm (short chibi arm + cute small palm, resting down) -->
           <g class="rb-arm-left">
-            <rect x="44" y="102" width="15" height="25" rx="7.5" transform="rotate(18 51.5 114.5)" fill="url(#rb-body-grad)" stroke="#1e3a6d" stroke-width="2.4"/>
-            <rect x="44" y="117" width="11" height="4.5" rx="2.2" transform="rotate(18 49.5 119.2)" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.4"/>
+            <rect x="46" y="102" width="14" height="23" rx="7" transform="rotate(18 53 113.5)" fill="url(#rb-body-grad)" stroke="#1e3a6d" stroke-width="2.3"/>
+            <rect x="45.5" y="116" width="10.5" height="4.2" rx="2.1" transform="rotate(18 50.7 118.1)" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.3"/>
+            <!-- Cute small left palm -->
+            <g transform="translate(47.5, 126) rotate(18)">
+              <circle cx="0" cy="0" r="5.2" fill="#ffffff" stroke="#1e3a6d" stroke-width="2"/>
+              <circle cx="4.2" cy="-1.5" r="2.1" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.5"/>
+              <circle cx="0" cy="0.5" r="1.8" fill="#38bdf8" opacity="0.7"/>
+            </g>
           </g>
 
-          <!-- Right Arm (short & cute chibi arm angled up to wave cleanly!) -->
+          <!-- Right Arm (short chibi arm + cute small palm, resting DOWN by default; lifts up to wave on click!) -->
           <g class="rb-arm-right" id="rb-arm-right">
-            <!-- Short chubby arm from shoulder (122,110) up-right to (138,94) -->
-            <rect x="122" y="92" width="15" height="25" rx="7.5" transform="rotate(44 129.5 104.5)" fill="url(#rb-body-grad)" stroke="#1e3a6d" stroke-width="2.4"/>
-            <!-- Small blue wrist band -->
-            <rect x="131" y="94" width="10.5" height="4.5" rx="2.2" transform="rotate(44 136.2 96.2)" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.4"/>
+            <rect x="124" y="102" width="14" height="23" rx="7" transform="rotate(-18 131 113.5)" fill="url(#rb-body-grad)" stroke="#1e3a6d" stroke-width="2.3"/>
+            <rect x="128" y="116" width="10.5" height="4.2" rx="2.1" transform="rotate(-18 133.2 118.1)" fill="url(#rb-accent-blue)" stroke="#1e3a6d" stroke-width="1.3"/>
+            <!-- Cute small right palm + tiny fingers -->
+            <g transform="translate(136.5, 126) rotate(-18)">
+              <circle cx="0" cy="0" r="5.4" fill="#ffffff" stroke="#1e3a6d" stroke-width="2"/>
+              <circle cx="-4.3" cy="-1.5" r="2.1" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.5"/>
+              <circle cx="-2.4" cy="4.8" r="1.8" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.3"/>
+              <circle cx="0.6" cy="5.4" r="1.8" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.3"/>
+              <circle cx="3.4" cy="4.4" r="1.7" fill="#ffffff" stroke="#1e3a6d" stroke-width="1.3"/>
+              <circle cx="0" cy="0.2" r="1.9" fill="#38bdf8" opacity="0.75"/>
+            </g>
           </g>
 
           <!-- Iconic Tapered Chibi Torso -->
@@ -353,11 +366,6 @@ const RobotMascot = {
       this._contextQuotes = quotes;
       this._quoteIdx = 0;
       this.setSpeech(quotes[0], false);
-
-      // Cheerful welcome wave & wink when not sulky
-      setTimeout(() => {
-        if (!this._sulkyMode) this.triggerWave('wink');
-      }, 400);
     } catch (e) {}
   },
 
@@ -498,11 +506,6 @@ const RobotMascot = {
 
     if (stage) {
       stage.addEventListener('click', () => this.onInteract());
-      stage.addEventListener('mouseenter', () => {
-        if (!this._sulkyMode && !this._els.svg?.classList.contains('is-waving')) {
-          this.triggerWave('wink');
-        }
-      });
     }
     if (bubbleBox) {
       bubbleBox.addEventListener('click', () => this.onInteract());

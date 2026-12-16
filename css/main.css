@@ -3754,31 +3754,41 @@ input, textarea, select { font-family: inherit; }
   100% { transform: scaleY(1.16) scaleX(1.06); opacity: 1; }
 }
 
-/* Left arm gentle idle sway */
+/* Left arm gentle idle sway (resting down) */
 .mascot-svg .rb-arm-left {
-  transform-origin: 55px 106px;
+  transform-origin: 58px 106px;
   animation: rb-left-sway 3.1s ease-in-out infinite;
 }
 
 @keyframes rb-left-sway {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(7deg); }
+  50% { transform: rotate(6deg); }
 }
 
-/* Short waving right arm — pivots cleanly from right shoulder (122, 106) */
+/* Right arm rests DOWN by default; lifts smoothly UP and waves when clicked! */
 .mascot-svg .rb-arm-right {
-  transform-origin: 122px 106px;
+  transform-origin: 126px 106px;
+  animation: rb-right-idle 3.1s ease-in-out infinite;
   transition: transform 0.25s ease;
 }
 
+@keyframes rb-right-idle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+
 .mascot-svg.is-waving .rb-arm-right {
-  animation: rb-wave-hand 0.38s ease-in-out 3;
+  animation: rb-wave-hand 1.55s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
 }
 
 @keyframes rb-wave-hand {
-  0%, 100% { transform: rotate(0deg); }
-  28% { transform: rotate(-24deg); }
-  68% { transform: rotate(16deg); }
+  0% { transform: rotate(0deg); }
+  18% { transform: rotate(-122deg); }
+  32% { transform: rotate(-146deg); }
+  46% { transform: rotate(-112deg); }
+  60% { transform: rotate(-146deg); }
+  74% { transform: rotate(-115deg); }
+  100% { transform: rotate(0deg); }
 }
 
 /* 8 Varied Facial Expressions (normal, blink, wink, happy, star, love, surprised, cool, sad, angry) */
@@ -3854,7 +3864,7 @@ input, textarea, select { font-family: inherit; }
 .mascot-svg.is-sad .mouth-sad { opacity: 1; }
 .mascot-svg.is-sad .rb-blush { opacity: 0.14; }
 .mascot-svg.is-sad .rb-float { animation-duration: 4.6s; }
-.mascot-svg.is-sad .rb-arm-right { transform: rotate(36deg); }
+.mascot-svg.is-sad .rb-arm-right { animation: none; transform: rotate(6deg); }
 .mascot-svg.is-sad .rb-tear {
   animation: rb-tear-drop 1.8s ease-in-out infinite;
 }
@@ -3872,7 +3882,7 @@ input, textarea, select { font-family: inherit; }
 .mascot-svg.is-angry .mouth-angry,
 .mascot-svg.is-angry .rb-anger-mark { opacity: 1; }
 .mascot-svg.is-angry .rb-blush { opacity: 0.55; }
-.mascot-svg.is-angry .rb-arm-right { transform: rotate(42deg); }
+.mascot-svg.is-angry .rb-arm-right { animation: none; transform: rotate(-10deg); }
 .mascot-svg.is-angry {
   filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.45)) drop-shadow(0 0 18px rgba(249, 115, 22, 0.32));
 }
