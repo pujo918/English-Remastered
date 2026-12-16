@@ -130,12 +130,15 @@ const AudioEngine = {
     const base = typeof getAppBase === 'function' ? getAppBase() : './';
     const safeId = encodeURIComponent(String(id));
 
-    // Order: Supabase CDN (accent -> us fallback) then local repo assets/audio/
+    // Order: same-origin GitHub Pages / local assets/audio/ (0 wasted 404s, instant Fastly CDN!)
+    // Since all 5,126 studio natural male MP3s are in /us/, check accent first then /us/ immediately
     const candidates = [
-      `${SUPABASE_AUDIO_BASE}/${type}/${accent}/${safeId}.mp3`,
-      ...(accent !== 'us' ? [`${SUPABASE_AUDIO_BASE}/${type}/us/${safeId}.mp3`] : []),
-      `${base}assets/audio/${type}/${accent}/${safeId}.mp3`,
-      ...(accent !== 'us' ? [`${base}assets/audio/${type}/us/${safeId}.mp3`] : [])
+      ...(accent === 'us'
+        ? [`${base}assets/audio/${type}/us/${safeId}.mp3`]
+        : [
+            `${base}assets/audio/${type}/${accent}/${safeId}.mp3`,
+            `${base}assets/audio/${type}/us/${safeId}.mp3`
+          ])
     ];
 
     for (const url of candidates) {

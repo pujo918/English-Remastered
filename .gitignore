@@ -12,6 +12,3 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-
-# Generated MP3 audio (hosted on Supabase Storage CDN)
-assets/audio/
