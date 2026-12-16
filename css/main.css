@@ -3725,79 +3725,74 @@ input, textarea, select { font-family: inherit; }
 
 /* Floor shadow breathes inversely with float */
 .mascot-svg .rb-shadow {
-  transform-origin: 90px 180px;
+  transform-origin: 92px 184px;
   animation: rb-shadow-pulse 3.1s ease-in-out infinite;
 }
 
 @keyframes rb-shadow-pulse {
-  0%, 100% { transform: scaleX(1); opacity: 0.34; }
+  0%, 100% { transform: scaleX(1); opacity: 0.36; }
   50% { transform: scaleX(0.76); opacity: 0.16; }
 }
 
 /* Jet thruster plasma flicker */
 .mascot-svg .rb-flame-o {
-  transform-origin: 90px 148px;
-  animation: rb-flame-flicker 0.28s ease-in-out infinite alternate;
+  transform-origin: 92px 146px;
+  animation: rb-flame-flicker 0.26s ease-in-out infinite alternate;
 }
 .mascot-svg .rb-flame-i {
-  transform-origin: 90px 148px;
-  animation: rb-flame-flicker 0.2s ease-in-out infinite alternate-reverse;
+  transform-origin: 92px 146px;
+  animation: rb-flame-flicker 0.19s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes rb-flame-flicker {
-  0% { transform: scaleY(0.86) scaleX(0.95); opacity: 0.85; }
-  100% { transform: scaleY(1.14) scaleX(1.05); opacity: 1; }
-}
-
-/* Antenna orb gentle pulse */
-.mascot-svg .rb-orb {
-  transform-origin: 90px 14px;
-  animation: rb-orb-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes rb-orb-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.16); }
+  0% { transform: scaleY(0.88) scaleX(0.95); opacity: 0.88; }
+  100% { transform: scaleY(1.16) scaleX(1.06); opacity: 1; }
 }
 
 /* Left arm gentle idle sway */
 .mascot-svg .rb-arm-left {
-  transform-origin: 60px 116px;
+  transform-origin: 55px 106px;
   animation: rb-left-sway 3.1s ease-in-out infinite;
 }
 
 @keyframes rb-left-sway {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(6deg); }
+  50% { transform: rotate(7deg); }
 }
 
-/* Waving right arm — pivots cleanly from shoulder socket (124, 116) */
+/* Short waving right arm — pivots cleanly from right shoulder (122, 106) */
 .mascot-svg .rb-arm-right {
-  transform-origin: 124px 116px;
+  transform-origin: 122px 106px;
   transition: transform 0.25s ease;
 }
 
 .mascot-svg.is-waving .rb-arm-right {
-  animation: rb-wave-hand 0.4s ease-in-out 3;
+  animation: rb-wave-hand 0.38s ease-in-out 3;
 }
 
 @keyframes rb-wave-hand {
   0%, 100% { transform: rotate(0deg); }
-  28% { transform: rotate(-18deg); }
-  68% { transform: rotate(14deg); }
+  28% { transform: rotate(-24deg); }
+  68% { transform: rotate(16deg); }
 }
 
-/* Eye expressions (normal, blink, wink, happy) */
+/* 6 Varied Facial Expressions (normal, blink, wink, happy, star, love, surprised, cool) */
 .mascot-svg .eye-wink,
 .mascot-svg .eye-happy,
-.mascot-svg .mouth-happy {
+.mascot-svg .eye-star,
+.mascot-svg .eye-love,
+.mascot-svg .eye-surprised,
+.mascot-svg .eye-cool,
+.mascot-svg .mouth-happy,
+.mascot-svg .mouth-surprised,
+.mascot-svg .mouth-cool {
   opacity: 0;
   transition: opacity 0.12s ease;
 }
 
 .mascot-svg .rb-eye-left,
 .mascot-svg .rb-eye-right {
-  transform-origin: center 63px;
+  transform-origin: center 55px;
   transition: transform 0.09s ease;
 }
 
@@ -3806,32 +3801,50 @@ input, textarea, select { font-family: inherit; }
   transform: scaleY(0.08);
 }
 
+/* Wink */
 .mascot-svg.is-winking .rb-eye-right .eye-normal,
-.mascot-svg.is-winking .mouth-normal {
-  opacity: 0;
-}
-
+.mascot-svg.is-winking .mouth-normal { opacity: 0; }
 .mascot-svg.is-winking .rb-eye-right .eye-wink,
-.mascot-svg.is-winking .mouth-happy {
-  opacity: 1;
-}
+.mascot-svg.is-winking .mouth-happy { opacity: 1; }
 
+/* Happy */
 .mascot-svg.is-happy .eye-normal,
-.mascot-svg.is-happy .mouth-normal {
-  opacity: 0;
-}
-
+.mascot-svg.is-happy .mouth-normal { opacity: 0; }
 .mascot-svg.is-happy .eye-happy,
-.mascot-svg.is-happy .mouth-happy {
-  opacity: 1;
-}
+.mascot-svg.is-happy .mouth-happy { opacity: 1; }
+
+/* Star Eyes */
+.mascot-svg.is-star .eye-normal,
+.mascot-svg.is-star .mouth-normal { opacity: 0; }
+.mascot-svg.is-star .eye-star,
+.mascot-svg.is-star .mouth-happy { opacity: 1; }
+
+/* Love Heart Eyes */
+.mascot-svg.is-love .eye-normal,
+.mascot-svg.is-love .mouth-normal { opacity: 0; }
+.mascot-svg.is-love .eye-love,
+.mascot-svg.is-love .mouth-happy { opacity: 1; }
+
+/* Surprised */
+.mascot-svg.is-surprised .eye-normal,
+.mascot-svg.is-surprised .mouth-normal { opacity: 0; }
+.mascot-svg.is-surprised .eye-surprised,
+.mascot-svg.is-surprised .mouth-surprised { opacity: 1; }
+
+/* Cool Neon Sunglasses */
+.mascot-svg.is-cool .eye-normal,
+.mascot-svg.is-cool .mouth-normal { opacity: 0; }
+.mascot-svg.is-cool .eye-cool,
+.mascot-svg.is-cool .mouth-cool { opacity: 1; }
 
 .mascot-svg.is-winking .rb-blush,
-.mascot-svg.is-happy .rb-blush {
-  opacity: 0.68;
+.mascot-svg.is-happy .rb-blush,
+.mascot-svg.is-star .rb-blush,
+.mascot-svg.is-love .rb-blush {
+  opacity: 0.72;
 }
 
-/* Sparkle burst on click/happy */
+/* Sparkle burst on click/mood */
 .mascot-svg .rb-spark {
   opacity: 0;
   transform-box: fill-box;
@@ -3839,7 +3852,10 @@ input, textarea, select { font-family: inherit; }
 }
 
 .mascot-svg.is-happy .rb-spark,
-.mascot-svg.is-winking .rb-spark {
+.mascot-svg.is-winking .rb-spark,
+.mascot-svg.is-star .rb-spark,
+.mascot-svg.is-love .rb-spark,
+.mascot-svg.is-cool .rb-spark {
   animation: rb-spark-pop 0.85s ease-out forwards;
 }
 
