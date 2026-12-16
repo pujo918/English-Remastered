@@ -252,9 +252,9 @@ const RobotMascot = {
       ]);
 
       const rawName = (profile?.name || '').trim();
-      const firstName = rawName && rawName !== 'Pelajar English Master'
-        ? rawName.split(/\s+/)[0]
-        : 'Sobat English';
+      const authMetaName = (window.CloudSync?.user?.user_metadata?.full_name || window.CloudSync?.user?.user_metadata?.name || '').trim();
+      const effectiveName = (rawName && rawName !== 'Pelajar English Master') ? rawName : authMetaName;
+      const firstName = effectiveName ? effectiveName.split(/\s+/)[0] : 'Sobat English';
 
       const greetingTitle = document.getElementById('hero-greeting-title');
       if (greetingTitle) {

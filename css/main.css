@@ -3894,12 +3894,11 @@ input, textarea, select { font-family: inherit; }
     padding-right: 4px;
   }
   .hero-mascot-title {
-    font-size: 19px;
-    margin-bottom: 4px;
+    font-size: 20px;
+    margin-bottom: 0;
   }
   .hero-mascot-sub {
-    font-size: 12px;
-    line-height: 1.42;
+    display: none;
   }
   /* Display contents lets bubble sit neatly under greeting while robot pops out at top-right! */
   .hero-mascot-right {
