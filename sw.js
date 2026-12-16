@@ -1,6 +1,6 @@
-const CACHE_NAME = 'english-master-v2.0';
-const STATIC_CACHE = 'em-static-v2.0';
-const DATA_CACHE = 'em-data-v2.0';
+const CACHE_NAME = 'english-master-v2.1';
+const STATIC_CACHE = 'em-static-v2.1';
+const DATA_CACHE = 'em-data-v2.1';
 
 const STATIC_FILES = [
   './',

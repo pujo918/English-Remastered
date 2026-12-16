@@ -3760,20 +3760,31 @@ input, textarea, select { font-family: inherit; }
   50% { transform: scale(1.16); }
 }
 
-/* Waving right arm */
+/* Left arm gentle idle sway */
+.mascot-svg .rb-arm-left {
+  transform-origin: 60px 116px;
+  animation: rb-left-sway 3.1s ease-in-out infinite;
+}
+
+@keyframes rb-left-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+
+/* Waving right arm — pivots cleanly from shoulder socket (124, 116) */
 .mascot-svg .rb-arm-right {
-  transform-origin: 120px 114px;
+  transform-origin: 124px 116px;
   transition: transform 0.25s ease;
 }
 
 .mascot-svg.is-waving .rb-arm-right {
-  animation: rb-wave-hand 0.42s ease-in-out 3;
+  animation: rb-wave-hand 0.4s ease-in-out 3;
 }
 
 @keyframes rb-wave-hand {
   0%, 100% { transform: rotate(0deg); }
-  30% { transform: rotate(-28deg) translateY(-4px); }
-  70% { transform: rotate(12deg) translateY(-2px); }
+  28% { transform: rotate(-18deg); }
+  68% { transform: rotate(14deg); }
 }
 
 /* Eye expressions (normal, blink, wink, happy) */
