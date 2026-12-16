@@ -1,6 +1,6 @@
-const CACHE_NAME = 'english-master-v1.9';
-const STATIC_CACHE = 'em-static-v1.9';
-const DATA_CACHE = 'em-data-v1.9';
+const CACHE_NAME = 'english-master-v2.0';
+const STATIC_CACHE = 'em-static-v2.0';
+const DATA_CACHE = 'em-data-v2.0';
 
 const STATIC_FILES = [
   './',
@@ -16,6 +16,7 @@ const STATIC_FILES = [
   './js/app.js',
   './js/db.js',
   './js/audio.js',
+  './js/mascot.js',
   './js/cloud-sync.js',
   './js/achievements.js',
   './js/profile.js',

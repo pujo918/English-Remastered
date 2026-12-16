@@ -56,6 +56,21 @@
         <span style="font-size:18px;color:var(--primary-dark)">›</span>
       </div>
 
+      <!-- Hero Welcome Banner with Interactive Robot Mascot -->
+      <div class="hero-mascot-banner" id="hero-mascot-banner">
+        <div class="hero-mascot-copy">
+          <h2 class="hero-mascot-title" id="hero-greeting-title">Hai, Sobat English!</h2>
+          <p class="hero-mascot-sub">Yuk selesaikan tantangan belajarmu hari ini dan tingkatkan skill Bahasa Inggrismu!</p>
+        </div>
+
+        <div class="hero-mascot-right">
+          <button type="button" class="mascot-bubble" id="mascot-bubble" title="Klik untuk sapaan & tips lainnya">
+            <span id="mascot-bubble-text">Hello! Siap belajar hari ini?</span>
+          </button>
+          <div class="mascot-stage" id="mascot-stage" role="button" tabindex="0" aria-label="Sapa maskot robot English Master" title="Klik aku!"></div>
+        </div>
+      </div>
+
       <!-- Dashboard Layout Grid Container -->
       <div class="dashboard-layout">
         <!-- Left Column: Challenges & Analytics -->
@@ -82,7 +97,10 @@
             <!-- WPM Line Chart -->
             <div class="chart-card">
               <div class="chart-header">
-                <h3>📈 Kecepatan Membaca (WPM)</h3>
+                <h3 style="display:flex;align-items:center;gap:7px">
+                  <svg viewBox="0 0 24 24" width="17" height="17" stroke="var(--primary)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                  Kecepatan Membaca (WPM)
+                </h3>
                 <span class="text-xs text-muted" id="wpm-average-val">Avg: 0 WPM</span>
               </div>
               <div style="position:relative;height:120px;width:100%" id="wpm-chart-container">
@@ -264,6 +282,7 @@
   <script src="./data/data_fallback.js"></script>
   <script src="./js/csv-parser.js"></script>
   <script src="./js/cloud-sync.js"></script>
+  <script src="./js/mascot.js"></script>
   <script src="./js/app.js"></script>
   <script>
     // Hook renderHome to update dynamic home layout details
@@ -284,6 +303,11 @@
         const check = document.getElementById(lv + '-check');
         if (check) check.style.display = (activeLvl === lv) ? 'block' : 'none';
       });
+
+      // Mount / refresh interactive robot mascot
+      if (window.RobotMascot) {
+        RobotMascot.mount('mascot-stage');
+      }
     };
   </script>
 </body>

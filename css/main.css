@@ -3579,3 +3579,298 @@ input, textarea, select { font-family: inherit; }
   flex: 1;
   accent-color: var(--primary);
 }
+
+/* ─── Hero Welcome Banner & Interactive Robot Mascot ────────────────────────── */
+.hero-mascot-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 26px;
+  margin-bottom: 22px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, rgba(37, 99, 235, 0.14) 0%, rgba(99, 102, 241, 0.16) 52%, rgba(139, 92, 246, 0.18) 100%);
+  border: 1.5px solid rgba(99, 102, 241, 0.38);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: visible;
+}
+
+[data-theme="dark"] .hero-mascot-banner {
+  background: linear-gradient(125deg, rgba(30, 64, 175, 0.32) 0%, rgba(67, 56, 202, 0.28) 55%, rgba(109, 40, 217, 0.34) 100%);
+  border-color: rgba(129, 140, 248, 0.42);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.45), 0 0 28px rgba(99, 102, 241, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hero-mascot-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-mascot-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.hero-mascot-sub {
+  font-size: 13.5px;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.5;
+  max-width: 440px;
+}
+
+.hero-mascot-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mascot-bubble {
+  position: relative;
+  max-width: 215px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mascot-bubble:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.24);
+}
+
+.mascot-bubble::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 13px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+  border-right: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.mascot-bubble.bubble-pop {
+  animation: mascot-bubble-pop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@keyframes mascot-bubble-pop {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  65% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.mascot-stage {
+  position: relative;
+  width: 126px;
+  height: 130px;
+  margin: -18px -6px -18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mascot-svg {
+  width: 132px;
+  height: 138px;
+  overflow: visible;
+  filter: drop-shadow(0 10px 18px rgba(37, 99, 235, 0.28));
+  transition: transform 0.25s ease;
+}
+
+.mascot-stage:hover .mascot-svg {
+  transform: scale(1.05);
+}
+
+/* Floating idle animation */
+.mascot-svg .rb-float {
+  animation: rb-hover-float 3.1s ease-in-out infinite;
+  transform-origin: 90px 100px;
+}
+
+.mascot-svg.is-jumping .rb-float {
+  animation: rb-happy-jump 0.65s cubic-bezier(0.25, 1.4, 0.4, 1);
+}
+
+@keyframes rb-hover-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes rb-happy-jump {
+  0% { transform: translateY(0px) scale(1); }
+  35% { transform: translateY(-16px) scale(1.05, 0.96); }
+  68% { transform: translateY(-3px) scale(0.97, 1.03); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* Floor shadow breathes inversely with float */
+.mascot-svg .rb-shadow {
+  transform-origin: 90px 180px;
+  animation: rb-shadow-pulse 3.1s ease-in-out infinite;
+}
+
+@keyframes rb-shadow-pulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.34; }
+  50% { transform: scaleX(0.76); opacity: 0.16; }
+}
+
+/* Jet thruster plasma flicker */
+.mascot-svg .rb-flame-o {
+  transform-origin: 90px 148px;
+  animation: rb-flame-flicker 0.28s ease-in-out infinite alternate;
+}
+.mascot-svg .rb-flame-i {
+  transform-origin: 90px 148px;
+  animation: rb-flame-flicker 0.2s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes rb-flame-flicker {
+  0% { transform: scaleY(0.86) scaleX(0.95); opacity: 0.85; }
+  100% { transform: scaleY(1.14) scaleX(1.05); opacity: 1; }
+}
+
+/* Antenna orb gentle pulse */
+.mascot-svg .rb-orb {
+  transform-origin: 90px 14px;
+  animation: rb-orb-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes rb-orb-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+/* Waving right arm */
+.mascot-svg .rb-arm-right {
+  transform-origin: 120px 114px;
+  transition: transform 0.25s ease;
+}
+
+.mascot-svg.is-waving .rb-arm-right {
+  animation: rb-wave-hand 0.42s ease-in-out 3;
+}
+
+@keyframes rb-wave-hand {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-28deg) translateY(-4px); }
+  70% { transform: rotate(12deg) translateY(-2px); }
+}
+
+/* Eye expressions (normal, blink, wink, happy) */
+.mascot-svg .eye-wink,
+.mascot-svg .eye-happy,
+.mascot-svg .mouth-happy {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.mascot-svg .rb-eye-left,
+.mascot-svg .rb-eye-right {
+  transform-origin: center 63px;
+  transition: transform 0.09s ease;
+}
+
+.mascot-svg.is-blinking .rb-eye-left,
+.mascot-svg.is-blinking .rb-eye-right {
+  transform: scaleY(0.08);
+}
+
+.mascot-svg.is-winking .rb-eye-right .eye-normal,
+.mascot-svg.is-winking .mouth-normal {
+  opacity: 0;
+}
+
+.mascot-svg.is-winking .rb-eye-right .eye-wink,
+.mascot-svg.is-winking .mouth-happy {
+  opacity: 1;
+}
+
+.mascot-svg.is-happy .eye-normal,
+.mascot-svg.is-happy .mouth-normal {
+  opacity: 0;
+}
+
+.mascot-svg.is-happy .eye-happy,
+.mascot-svg.is-happy .mouth-happy {
+  opacity: 1;
+}
+
+.mascot-svg.is-winking .rb-blush,
+.mascot-svg.is-happy .rb-blush {
+  opacity: 0.68;
+}
+
+/* Sparkle burst on click/happy */
+.mascot-svg .rb-spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot-svg.is-happy .rb-spark,
+.mascot-svg.is-winking .rb-spark {
+  animation: rb-spark-pop 0.85s ease-out forwards;
+}
+
+.mascot-svg .s2 { animation-delay: 0.08s; }
+.mascot-svg .s3 { animation-delay: 0.14s; }
+.mascot-svg .s4 { animation-delay: 0.2s; }
+
+@keyframes rb-spark-pop {
+  0% { opacity: 0; transform: scale(0.3) translateY(6px); }
+  35% { opacity: 1; transform: scale(1.2) translateY(-4px); }
+  100% { opacity: 0; transform: scale(0.6) translateY(-14px); }
+}
+
+@media (max-width: 720px) {
+  .hero-mascot-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 16px 14px;
+    gap: 12px;
+  }
+  .hero-mascot-title {
+    font-size: 20px;
+  }
+  .hero-mascot-sub {
+    font-size: 12.5px;
+  }
+  .hero-mascot-right {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .mascot-bubble {
+    max-width: 190px;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  .mascot-stage {
+    width: 106px;
+    height: 112px;
+    margin: -10px -4px -10px 0;
+  }
+  .mascot-svg {
+    width: 112px;
+    height: 118px;
+  }
+}
