@@ -3781,18 +3781,23 @@ input, textarea, select { font-family: inherit; }
   68% { transform: rotate(16deg); }
 }
 
-/* 6 Varied Facial Expressions (normal, blink, wink, happy, star, love, surprised, cool) */
+/* 8 Varied Facial Expressions (normal, blink, wink, happy, star, love, surprised, cool, sad, angry) */
 .mascot-svg .eye-wink,
 .mascot-svg .eye-happy,
 .mascot-svg .eye-star,
 .mascot-svg .eye-love,
 .mascot-svg .eye-surprised,
 .mascot-svg .eye-cool,
+.mascot-svg .eye-sad,
+.mascot-svg .eye-angry,
+.mascot-svg .rb-anger-mark,
 .mascot-svg .mouth-happy,
 .mascot-svg .mouth-surprised,
-.mascot-svg .mouth-cool {
+.mascot-svg .mouth-cool,
+.mascot-svg .mouth-sad,
+.mascot-svg .mouth-angry {
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity 0.14s ease;
 }
 
 .mascot-svg .rb-eye-left,
@@ -3841,6 +3846,58 @@ input, textarea, select { font-family: inherit; }
 .mascot-svg.is-cool .mouth-normal { opacity: 0; }
 .mascot-svg.is-cool .eye-cool,
 .mascot-svg.is-cool .mouth-cool { opacity: 1; }
+
+/* Sad (missed 1 full day) */
+.mascot-svg.is-sad .eye-normal,
+.mascot-svg.is-sad .mouth-normal { opacity: 0; }
+.mascot-svg.is-sad .eye-sad,
+.mascot-svg.is-sad .mouth-sad { opacity: 1; }
+.mascot-svg.is-sad .rb-blush { opacity: 0.14; }
+.mascot-svg.is-sad .rb-float { animation-duration: 4.6s; }
+.mascot-svg.is-sad .rb-arm-right { transform: rotate(36deg); }
+.mascot-svg.is-sad .rb-tear {
+  animation: rb-tear-drop 1.8s ease-in-out infinite;
+}
+
+@keyframes rb-tear-drop {
+  0%, 100% { transform: translateY(0); opacity: 0.95; }
+  70% { transform: translateY(5px); opacity: 0.4; }
+  85% { transform: translateY(0); opacity: 0; }
+}
+
+/* Angry (missed 2+ full days) */
+.mascot-svg.is-angry .eye-normal,
+.mascot-svg.is-angry .mouth-normal { opacity: 0; }
+.mascot-svg.is-angry .eye-angry,
+.mascot-svg.is-angry .mouth-angry,
+.mascot-svg.is-angry .rb-anger-mark { opacity: 1; }
+.mascot-svg.is-angry .rb-blush { opacity: 0.55; }
+.mascot-svg.is-angry .rb-arm-right { transform: rotate(42deg); }
+.mascot-svg.is-angry {
+  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.45)) drop-shadow(0 0 18px rgba(249, 115, 22, 0.32));
+}
+.mascot-svg.is-angry .rb-anger-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rb-anger-pulse 0.75s ease-in-out infinite;
+}
+
+@keyframes rb-anger-pulse {
+  0%, 100% { transform: translate(124px, 30px) scale(0.92); }
+  50% { transform: translate(124px, 30px) scale(1.18); }
+}
+
+.mascot-svg.is-shaking .rb-float {
+  animation: rb-angry-shake 0.42s ease-in-out;
+}
+
+@keyframes rb-angry-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-2deg); }
+  40% { transform: translateX(5px) rotate(2deg); }
+  60% { transform: translateX(-4px) rotate(-1.5deg); }
+  80% { transform: translateX(3px) rotate(1deg); }
+}
 
 .mascot-svg.is-winking .rb-blush,
 .mascot-svg.is-happy .rb-blush,

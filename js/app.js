@@ -613,10 +613,17 @@ async function updateStreak() {
         count += 1;
         await setSetting('streak_count', count);
         await setSetting('streak_last_active', today);
+        await setSetting('mascot_sulky_state', { date: today, missedDays: 0, forgiven: true });
       } else if (diffDays > 1) {
+        // User skipped at least 1 full day -> trigger mascot sad (1 day) or angry (2+ days) sulky mode!
         count = 1;
         await setSetting('streak_count', 1);
         await setSetting('streak_last_active', today);
+        await setSetting('mascot_sulky_state', {
+          date: today,
+          missedDays: diffDays - 1,
+          forgiven: false
+        });
       } else if (diffDays === 0) {
         await setSetting('streak_last_active', today);
       }

@@ -18,6 +18,9 @@ const RobotMascot = {
   _tapCount: 0,
   _quoteIdx: 0,
   _contextQuotes: [],
+  _sulkyMode: null, // null | 'sad' | 'angry'
+  _sulkyMissedDays: 0,
+  _bujukCount: 0,
   _els: {},
 
   _buildSvg() {
@@ -71,6 +74,13 @@ const RobotMascot = {
             </feMerge>
           </filter>
           <filter id="rb-glow-gold" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.6" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="rb-glow-red" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="2.6" result="blur"/>
             <feMerge>
               <feMergeNode in="blur"/>
@@ -173,6 +183,19 @@ const RobotMascot = {
                   <circle cx="74" cy="55" r="9.2" fill="none" stroke="#67e8f9" stroke-width="3" filter="url(#rb-glow-cyan)"/>
                   <circle cx="74" cy="55" r="3.6" fill="#ffffff"/>
                 </g>
+                <!-- Sad droopy watery eye + shiny tear drop -->
+                <g class="eye-sad">
+                  <path d="M65 56 Q73 50 82 53" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" filter="url(#rb-glow-cyan)"/>
+                  <ellipse cx="74" cy="58.5" rx="6.2" ry="5.4" fill="#38bdf8" opacity="0.9" filter="url(#rb-glow-cyan)"/>
+                  <circle cx="72" cy="56.8" r="2.2" fill="#ffffff"/>
+                  <path class="rb-tear" d="M68.5 64.5 Q66.5 68.5 68.5 70.5 Q70.5 68.5 68.5 64.5 Z" fill="#7dd3fc"/>
+                </g>
+                <!-- Angry sharp furrowed red-orange LED eye -->
+                <g class="eye-angry">
+                  <path d="M65 49 L82 56 L77 62 Q70 63 66 57 Z" fill="#f97316" filter="url(#rb-glow-red)"/>
+                  <path d="M65 49 L83 56.5" fill="none" stroke="#fecaca" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="74" cy="57.2" r="2" fill="#fff7ed"/>
+                </g>
               </g>
 
               <!-- Right Eye -->
@@ -191,6 +214,24 @@ const RobotMascot = {
                   <circle cx="110" cy="55" r="9.2" fill="none" stroke="#67e8f9" stroke-width="3" filter="url(#rb-glow-cyan)"/>
                   <circle cx="110" cy="55" r="3.6" fill="#ffffff"/>
                 </g>
+                <!-- Sad droopy watery eye + shiny tear drop -->
+                <g class="eye-sad">
+                  <path d="M102 53 Q111 50 119 56" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" filter="url(#rb-glow-cyan)"/>
+                  <ellipse cx="110" cy="58.5" rx="6.2" ry="5.4" fill="#38bdf8" opacity="0.9" filter="url(#rb-glow-cyan)"/>
+                  <circle cx="108" cy="56.8" r="2.2" fill="#ffffff"/>
+                  <path class="rb-tear" d="M115.5 64.5 Q113.5 68.5 115.5 70.5 Q117.5 68.5 115.5 64.5 Z" fill="#7dd3fc"/>
+                </g>
+                <!-- Angry sharp furrowed red-orange LED eye -->
+                <g class="eye-angry">
+                  <path d="M119 49 L102 56 L107 62 Q114 63 118 57 Z" fill="#f97316" filter="url(#rb-glow-red)"/>
+                  <path d="M119 49 L101 56.5" fill="none" stroke="#fecaca" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="110" cy="57.2" r="2" fill="#fff7ed"/>
+                </g>
+              </g>
+
+              <!-- Cute anime anger mark on upper-right forehead when angry -->
+              <g class="rb-anger-mark" transform="translate(124, 30)">
+                <path d="M-5 -2 Q-2 -2 -2 -5 M2 -5 Q2 -2 5 -2 M-5 2 Q-2 2 -2 5 M2 5 Q2 2 5 2" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" filter="url(#rb-glow-red)"/>
               </g>
 
               <!-- Cool Neon Sunglasses overlay (for 'cool' mood) -->
@@ -208,6 +249,8 @@ const RobotMascot = {
                 <path class="mouth-happy" d="M83 65.5 Q92 78 101 65.5 Z" fill="#67e8f9" filter="url(#rb-glow-cyan)"/>
                 <circle class="mouth-surprised" cx="92" cy="70.5" r="4.2" fill="none" stroke="#67e8f9" stroke-width="2.8" filter="url(#rb-glow-cyan)"/>
                 <path class="mouth-cool" d="M84 70 Q93 72 101 66.5" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" filter="url(#rb-glow-cyan)"/>
+                <path class="mouth-sad" d="M84.5 73 Q92 67 99.5 73" fill="none" stroke="#7dd3fc" stroke-width="2.8" stroke-linecap="round" filter="url(#rb-glow-cyan)"/>
+                <path class="mouth-angry" d="M83 72 L87.5 68.5 L92 72 L96.5 68.5 L101 72" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#rb-glow-red)"/>
               </g>
             </g>
           </g>
@@ -235,9 +278,6 @@ const RobotMascot = {
       this._bindEvents();
       this._startBlinkLoop();
       this._startPhysicsLoop();
-
-      // Welcome wave & wink right after mounting!
-      setTimeout(() => this.triggerWave('wink'), 450);
     }
 
     this.refreshContext();
@@ -245,10 +285,13 @@ const RobotMascot = {
 
   async refreshContext() {
     try {
-      const [profile, streak, quest] = await Promise.all([
+      const today = new Date().toISOString().split('T')[0];
+      const [profile, streak, quest, sulkyState, activityLog] = await Promise.all([
         typeof getSetting === 'function' ? getSetting('user_profile') : null,
         typeof getSetting === 'function' ? getSetting('streak_count', 0) : 0,
-        typeof getSetting === 'function' ? getSetting('daily_quest_state') : null
+        typeof getSetting === 'function' ? getSetting('daily_quest_state') : null,
+        typeof getSetting === 'function' ? getSetting('mascot_sulky_state') : null,
+        typeof getActivityLog === 'function' ? getActivityLog() : {}
       ]);
 
       const rawName = (profile?.name || '').trim();
@@ -260,6 +303,23 @@ const RobotMascot = {
       if (greetingTitle) {
         greetingTitle.textContent = `Hai, ${firstName}!`;
       }
+
+      // Check if user missed >= 1 full day and hasn't studied / forgiven today yet
+      const studiedToday = (activityLog?.[today]?.total || 0) > 0;
+      if (sulkyState && sulkyState.date === today && (sulkyState.missedDays || 0) >= 1 && !sulkyState.forgiven && !studiedToday) {
+        this._sulkyMissedDays = sulkyState.missedDays;
+        this._sulkyMode = sulkyState.missedDays >= 2 ? 'angry' : 'sad';
+        this._applySulkyState(this._sulkyMode, this._sulkyMissedDays);
+        return;
+      }
+
+      // If user studied today after missing days, auto-forgive!
+      if (sulkyState && sulkyState.date === today && !sulkyState.forgiven && studiedToday) {
+        await setSetting('mascot_sulky_state', { ...sulkyState, forgiven: true });
+      }
+
+      this._sulkyMode = null;
+      this._els.svg?.classList.remove('is-sad', 'is-angry');
 
       const hour = new Date().getHours();
       const timeGreet = hour < 11 ? 'Good morning!' : (hour < 15 ? 'Good afternoon!' : (hour < 19 ? 'Good evening!' : 'Semangat belajar malam!'));
@@ -293,7 +353,49 @@ const RobotMascot = {
       this._contextQuotes = quotes;
       this._quoteIdx = 0;
       this.setSpeech(quotes[0], false);
+
+      // Cheerful welcome wave & wink when not sulky
+      setTimeout(() => {
+        if (!this._sulkyMode) this.triggerWave('wink');
+      }, 400);
     } catch (e) {}
+  },
+
+  _applySulkyState(mode, missedDays = 1) {
+    const svg = this._els.svg;
+    if (!svg) return;
+    clearTimeout(this._moodTimer);
+    svg.classList.remove('is-waving', 'is-winking', 'is-happy', 'is-star', 'is-love', 'is-surprised', 'is-cool', 'is-jumping', 'is-sad', 'is-angry');
+    svg.classList.add(mode === 'angry' ? 'is-angry' : 'is-sad');
+    this._bujukCount = 0;
+
+    if (mode === 'angry') {
+      this._contextQuotes = [
+        `Oh, baru inget aku? Udah ${missedDays} hari lho ngilang...`,
+        'Gpp kok, aku nggak marah. Beneran. Terserah kamu aja.',
+        'Yaudah deh sana, nggak usah belajar sekalian. Hmph!'
+      ];
+    } else {
+      this._contextQuotes = [
+        'Kemarin ke mana aja sih... aku tungguin seharian tau.',
+        'Gpp kok, aku nggak sedih. Cuma agak kecewa aja sedikit...',
+        'Sibuk banget ya sampai lupa buka aku sehari penuh?'
+      ];
+    }
+    this.setSpeech(this._contextQuotes[0], true);
+  },
+
+  // Helper so user can preview sad/angry/normal moods anytime via console: RobotMascot.testMood('angry')
+  testMood(mode) {
+    if (mode === 'sad' || mode === 'angry') {
+      this._sulkyMode = mode;
+      this._sulkyMissedDays = mode === 'angry' ? 2 : 1;
+      this._applySulkyState(mode, this._sulkyMissedDays);
+    } else {
+      this._sulkyMode = null;
+      this._els.svg?.classList.remove('is-sad', 'is-angry');
+      this.refreshContext();
+    }
   },
 
   setSpeech(text, pop = true) {
@@ -337,6 +439,48 @@ const RobotMascot = {
   },
 
   onInteract() {
+    // Girlfriend-style sulky "bujuk 3x" mechanic when user missed 1+ full days!
+    if (this._sulkyMode) {
+      this._bujukCount++;
+      const svg = this._els.svg;
+      if (this._bujukCount === 1) {
+        this.setSpeech(
+          this._sulkyMode === 'angry'
+            ? 'Gpp kok... emang kamu peduli sama aku? Terserah.'
+            : 'Hmph... baru sekarang nyapa aku?',
+          true
+        );
+        if (svg) {
+          svg.classList.remove('is-shaking');
+          void svg.offsetWidth;
+          svg.classList.add('is-shaking');
+          setTimeout(() => svg.classList.remove('is-shaking'), 500);
+        }
+        return;
+      }
+      if (this._bujukCount === 2) {
+        // Softens from angry -> sad before forgiving!
+        if (this._sulkyMode === 'angry') {
+          this._sulkyMode = 'sad';
+          svg?.classList.remove('is-angry');
+          svg?.classList.add('is-sad');
+        }
+        this.setSpeech('Yaudah... janji dulu ya jangan ngilang seharian lagi?', true);
+        return;
+      }
+      // 3rd tap: Forgiven! Melts into love eyes & saves forgiven state for today
+      this._sulkyMode = null;
+      svg?.classList.remove('is-sad', 'is-angry', 'is-shaking');
+      this.triggerWave('love');
+      this.setSpeech('Hehe yaudah deh aku maafin! Ayo belajar bareng lagi!', true);
+      if (typeof getSetting === 'function' && typeof setSetting === 'function') {
+        getSetting('mascot_sulky_state').then((st) => {
+          if (st) setSetting('mascot_sulky_state', { ...st, forgiven: true });
+        }).catch(() => {});
+      }
+      return;
+    }
+
     const moods = ['wink', 'happy', 'star', 'love', 'surprised', 'cool'];
     const mood = moods[this._tapCount % moods.length];
     this._tapCount++;
@@ -355,7 +499,7 @@ const RobotMascot = {
     if (stage) {
       stage.addEventListener('click', () => this.onInteract());
       stage.addEventListener('mouseenter', () => {
-        if (!this._els.svg?.classList.contains('is-waving')) {
+        if (!this._sulkyMode && !this._els.svg?.classList.contains('is-waving')) {
           this.triggerWave('wink');
         }
       });
@@ -393,7 +537,7 @@ const RobotMascot = {
       const delay = 2600 + Math.random() * 2800;
       this._blinkTimer = setTimeout(() => {
         const svg = this._els.svg;
-        const busy = svg && ['is-happy', 'is-winking', 'is-star', 'is-love', 'is-surprised', 'is-cool'].some(c => svg.classList.contains(c));
+        const busy = svg && ['is-happy', 'is-winking', 'is-star', 'is-love', 'is-surprised', 'is-cool', 'is-sad', 'is-angry'].some(c => svg.classList.contains(c));
         if (svg && !document.hidden && !busy) {
           svg.classList.add('is-blinking');
           setTimeout(() => {
